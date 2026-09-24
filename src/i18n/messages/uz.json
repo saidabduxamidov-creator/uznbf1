@@ -53,7 +53,8 @@
     "previous": "Oldingi",
     "next": "Keyingi",
     "all": "Barchasi",
-    "templateNotice": "Bu sahifa namunasi. Federatsiya uni rasmiy maʼlumotlar bilan almashtiradi."
+    "templateNotice": "Bu sahifa namunasi. Federatsiya uni rasmiy maʼlumotlar bilan almashtiradi.",
+    "viewFullProfile": "Toʻliq profil"
   },
   "status": {
     "announced": "Eʼlon qilingan",
@@ -160,7 +161,10 @@
     },
     "leadership": {
       "label": "Rahbariyat",
-      "title": "Federatsiya rahbariyati",
+      "title": [
+        "Federatsiya",
+        "rahbariyati"
+      ],
       "lede": "Federatsiya rahbariyati Nizomga muvofiq shakllantiriladi. Profillar rasmiy tasdiqlanganidan soʻng eʼlon qilinadi.",
       "cta": "Rahbariyat bilan tanishing"
     },
@@ -359,12 +363,23 @@
       "label": "Boshqaruv",
       "title": "Federatsiya rahbariyati",
       "lede": "Federatsiya strategiyasi, sport dasturi va hakamlik uchun masʼul shaxslar.",
-      "responsibilities": "Vakolatlari",
+      "responsibilities": "Federatsiyadagi vakolatlari",
       "experience": "Sport tajribasi",
-      "achievements": "Yutuqlar va tajriba",
+      "achievements": "Yutuqlari",
       "biography": "Tarjimai hol",
       "links": "Havolalar",
-      "others": "Rahbariyatning boshqa aʼzolari"
+      "others": "Rahbariyatning boshqa aʼzolari",
+      "keyAchievements": "Asosiy yutuqlari",
+      "yearsOfExperience": "Tajriba (yil)",
+      "professionalExperience": "Kasbiy tajriba",
+      "coachingExperience": "Murabbiylik tajribasi",
+      "judgingExperience": "Hakamlik tajribasi",
+      "nationalTeam": "Terma jamoa boʻyicha masʼuliyat",
+      "qualifications": "Malakasi",
+      "gallery": "Fotogalereya",
+      "specialization": "Masʼuliyat sohasi",
+      "nationalTeamLink": "Terma jamoa sportchilari",
+      "position": "Lavozimi"
     },
     "competitions": {
       "label": "Taqvim",

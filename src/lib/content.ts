@@ -15,7 +15,7 @@ import { leaders } from "@/content/leadership";
 import { news } from "@/content/news";
 import { partners } from "@/content/partners";
 import { regions } from "@/content/regions";
-import type { Localized } from "@/content/types";
+import type { Leader, Localized } from "@/content/types";
 
 /** Resolve a localized field for the given locale. */
 export function l<T>(value: Localized<T>, locale: Locale): T;
@@ -27,6 +27,9 @@ export function l<T>(value: Localized<T> | null | undefined, locale: Locale): T 
 /* Leadership */
 export async function getLeaders() {
   return [...leaders].sort((a, b) => a.order - b.order);
+}
+export async function getLeaderByRole(role: Leader["role"]) {
+  return leaders.find((p) => p.role === role) ?? null;
 }
 export async function getLeader(slug: string) {
   return leaders.find((p) => p.slug === slug) ?? null;

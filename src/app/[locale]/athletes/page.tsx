@@ -1,7 +1,8 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { AthleteCard } from "@/components/athletes/AthleteCard";
 import { Reveal } from "@/components/motion/Reveal";
-import { getAthletes, getRegions } from "@/lib/content";
+import { getAthletes, getLeaderByRole, getRegions } from "@/lib/content";
+import { HeadCoachLink } from "@/components/leadership/HeadCoachLink";
 import { resolveLocale } from "@/lib/page";
 import { routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/athletes
 export default async function AthletesPage({ params }: PageProps<"/[locale]/athletes">) {
   const { locale, t } = await resolveLocale(params);
   const p = t.pages.athletes;
-  const [athletes, regions] = await Promise.all([getAthletes(), getRegions()]);
+  const [athletes, regions, headCoach] = await Promise.all([getAthletes(), getRegions(), getLeaderByRole("head-coach")]);
   const published = athletes.filter((a) => !a.placeholder);
 
   return (
@@ -26,7 +27,9 @@ export default async function AthletesPage({ params }: PageProps<"/[locale]/athl
         title={p.title}
         lede={p.lede}
         crumbs={[{ name: t.nav.athletes, path: routes.athletes }]}
-      />
+      >
+        {headCoach && <HeadCoachLink coach={headCoach} locale={locale} t={t} />}
+      </PageHero>
       <section className="bg-ink-950 pb-[var(--section-y)]">
         <div className="shell">
           {/* Filters become active once real profiles exist (categories / regions come from data). */}

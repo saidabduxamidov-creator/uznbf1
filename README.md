@@ -70,7 +70,7 @@ shows a designed placeholder rather than inventing a value.
 | File | What |
 | --- | --- |
 | `organization.ts` | Official names, address, legal form, contacts, social accounts |
-| `leadership.ts` | President, 2 Vice Presidents, Head Coach, Head of Judges |
+| `leadership.ts` | Five separate objects: `president`, `vicePresident1`, `vicePresident2`, `headCoach`, `headOfJudges` |
 | `competitions.ts` | Events. `featured: true` → homepage "Next competition" |
 | `athletes.ts` | Athlete profiles and results |
 | `regions.ts` | 14 regions; set `branch` when a regional department is established |
@@ -88,6 +88,23 @@ them when real content arrives.
 ```ts
 portrait: { src: "/media/leadership/president.jpg", alt: { uz: "…", ru: "…", en: "…" }, focus: "50% 25%" }
 ```
+
+### Leadership profiles
+
+Each of the five positions is its own object in `src/content/leadership.ts`,
+with its own text in every language. Fields: `name`, `title`, `subtitle`,
+`portrait` (with `focus` for per-person framing, e.g. `"50% 22%"`), `shortBio`
+(shown on the homepage: President 3–5 sentences, others 2–3), `fullBio`,
+`specialization`, `yearsOfExperience`, `professionalExperience`,
+`sportsExperience`, `coachingExperience` + `nationalTeamResponsibility` (Head
+Coach), `judgingExperience` (Head of Judges), `responsibilities`,
+`achievements`, `qualifications`, `gallery`, `links`. **Any field set to `null`
+(or `[]`) is not rendered**, so publish only what has been provided.
+
+Layout: the President is a full-width featured card (large portrait left,
+biography right). The other four sit in one row on desktop, two columns on
+tablet and one per row on mobile. Each has a profile at
+`/[locale]/leadership/[slug]`.
 
 ### Connecting a CMS
 

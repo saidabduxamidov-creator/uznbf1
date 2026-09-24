@@ -16,7 +16,7 @@ Share the Charter to fill in the items below word for word.
 | Official address (legal address) | `src/content/organization.ts` → `address` |
 | Legal form (organisational-legal form) | `organization.ts` → `legalForm` |
 | Official **Russian** name (a working translation is shown and marked unverified) | `organization.ts` → `officialName.ru`, then set `officialNameVerified.ru = true` |
-| Exact titles of the governing positions (e.g. "Prezident" vs "Rais") | `src/content/leadership.ts` → `title` |
+| Exact titles of the governing positions. The titles you provided are in use now: Federatsiya Prezidenti / Vitse-prezident / Bosh trener / Bosh hakam (Hakamlar hayʼati raisi); Президент Федерации / Вице-президент / Главный тренер / Председатель судейской коллегии; Federation President / Vice President / Head Coach / Head of Judges (Chairman of the Judges Panel) | `src/content/leadership.ts` → `title`, `subtitle` |
 | Charter file (PDF), adoption date, languages | `src/content/documents.ts` → `charter` + `public/documents/` |
 
 Verified from the **official emblem**: the Uzbek and English official names, the
@@ -43,7 +43,7 @@ present them as Charter language.
 
 ## 3. Content still to supply
 
-- **Leadership**: names, portraits (4:5 or larger, ≥1200 px wide), bios (President 3–5 sentences, others 2–4), plus responsibilities, experience and achievements
+- **Leadership** (`src/content/leadership.ts`, five separate objects): for each of President, Vice President ×2, Head Coach and Head of Judges, supply the name, a portrait (4:5, ≥1200 px wide), a short bio (President 3–5 sentences, others 2–3) and a full bio in UZ / RU / EN. Optional: years of experience, area of responsibility, professional / sports / coaching / judging experience, national-team responsibility, federation responsibilities, achievements, qualifications, gallery and official links. Delete any optional item you do not want shown.
 - **Photography** (`src/content/media.ts`): hero (male and female natural athletes, controlled light), statement (training / backstage), final CTA (stage / arena)
 - **Competitions**: first official event (name, dates, city, venue, deadline, categories, registration link)
 - **Athletes**: consented profiles only

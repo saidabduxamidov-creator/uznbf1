@@ -45,8 +45,9 @@ export function Portrait({
   const dark = tone === "dark";
   return (
     <div
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       className={cn("relative overflow-hidden", dark ? "bg-ink-800" : "bg-bone-200", className)}
     >
       <div
@@ -75,7 +76,7 @@ export function Portrait({
           <path d="M86 116h28l4 20c26 6 52 16 64 34 8 12 10 50 10 80H8c0-30 2-68 10-80 12-18 38-28 64-34z" />
         </g>
       </svg>
-      <span
+      {label && <span
         className={cn(
           "absolute left-4 top-4 text-[0.6rem] font-medium uppercase tracking-[0.2em]",
           compactLabel && "max-sm:hidden",
@@ -83,7 +84,7 @@ export function Portrait({
         )}
       >
         {label}
-      </span>
+      </span>}
     </div>
   );
 }

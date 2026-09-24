@@ -1,16 +1,16 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Leader } from "@/content/types";
-import { LeadershipGrid } from "@/components/leadership/LeaderCards";
-import { Reveal } from "@/components/motion/Reveal";
+import { LeadershipShowcase } from "@/components/leadership/LeadershipShowcase";
 import { TextLink } from "@/components/ui/Button";
 import { SectionIntro } from "@/components/ui/SectionIntro";
 import { href, routes } from "@/lib/paths";
 
+/** Homepage leadership: featured President + Vice President ×2, Head Coach, Head of Judges. */
 export function LeadershipSection({ leaders, locale, t }: { leaders: Leader[]; locale: Locale; t: Dictionary }) {
   const s = t.home.leadership;
   return (
-    <section className="surface-light section-y">
+    <section id="leadership" className="surface-light section-y">
       <div className="shell">
         <SectionIntro
           tone="light"
@@ -23,9 +23,9 @@ export function LeadershipSection({ leaders, locale, t }: { leaders: Leader[]; l
             </TextLink>
           }
         />
-        <Reveal className="mt-16 lg:mt-24">
-          <LeadershipGrid leaders={leaders} locale={locale} t={t} />
-        </Reveal>
+        <div className="mt-16 lg:mt-24">
+          <LeadershipShowcase leaders={leaders} locale={locale} t={t} />
+        </div>
       </div>
     </section>
   );

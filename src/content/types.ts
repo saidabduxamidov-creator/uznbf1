@@ -39,20 +39,45 @@ export type LeadershipRole =
   | "head-coach"
   | "head-of-judges";
 
+/**
+ * One leadership profile. Every optional field is rendered only when it is
+ * provided (non-null / non-empty) — nothing is shown for missing data.
+ * Portrait framing is adjusted per person with `portrait.focus`
+ * (CSS object-position, e.g. "50% 20%") without editing the image.
+ */
 export interface Leader {
   slug: string;
   role: LeadershipRole;
-  /** Display order within the leadership block (president = 1). */
+  /** Display order (president = 1). */
   order: number;
   name: Localized | null;
+  /** Official position title. */
   title: Localized;
+  /** Secondary / long-form title, e.g. "Chairman of the Judges Panel". */
+  subtitle: Localized | null;
   portrait: MediaAsset | null;
+  /** Visible on cards: President 3–5 sentences, others 2–3. */
   shortBio: Localized | null;
+  /** Detail page biography, one string per paragraph. */
   fullBio: Localized<string[]> | null;
+  /** One-line area of responsibility / specialisation shown on cards. */
+  specialization: Localized | null;
+  /** Free text so it works in every language, e.g. "15+". */
+  yearsOfExperience: string | null;
+  professionalExperience: Localized<string[]> | null;
   sportsExperience: Localized<string[]> | null;
+  /** Head Coach. */
+  coachingExperience: Localized<string[]> | null;
+  /** Head Coach. */
+  nationalTeamResponsibility: Localized<string[]> | null;
+  /** Head of Judges. */
+  judgingExperience: Localized<string[]> | null;
+  /** Federation responsibilities. */
   responsibilities: Localized<string[]> | null;
   achievements: Localized<string[]> | null;
-  /** Only links the person has agreed to publish. */
+  qualifications: Localized<string[]> | null;
+  gallery: MediaAsset[];
+  /** Official links only, and only with the person's consent. */
   links: ExternalLink[];
   placeholder: boolean;
 }

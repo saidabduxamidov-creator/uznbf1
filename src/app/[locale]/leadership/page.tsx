@@ -1,6 +1,5 @@
 import { PageHero } from "@/components/layout/PageHero";
-import { LeadershipGrid } from "@/components/leadership/LeaderCards";
-import { Reveal } from "@/components/motion/Reveal";
+import { LeadershipShowcase } from "@/components/leadership/LeadershipShowcase";
 import { getLeaders } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { routes } from "@/lib/paths";
@@ -27,9 +26,7 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/le
       <section className="surface-light section-y">
         <div className="shell">
           <h2 className="sr-only">{t.pages.leadership.title}</h2>
-          <Reveal>
-            <LeadershipGrid leaders={leaders} locale={locale} t={t} />
-          </Reveal>
+          <LeadershipShowcase leaders={leaders} locale={locale} t={t} />
           <p className="mt-16 max-w-2xl border-t border-ink-950/10 pt-8 t-small text-stone-600">
             {t.home.leadership.lede}
           </p>

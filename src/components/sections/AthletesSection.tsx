@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Athlete, Region } from "@/content/types";
+import type { Athlete, Leader, Region } from "@/content/types";
+import { HeadCoachLink } from "@/components/leadership/HeadCoachLink";
 import { AthleteCard } from "@/components/athletes/AthleteCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextLink } from "@/components/ui/Button";
@@ -10,9 +11,11 @@ import { href, routes } from "@/lib/paths";
 export function AthletesSection({
   athletes,
   regions,
+  headCoach,
   locale,
   t,
 }: {
+  headCoach: Leader | null;
   athletes: Athlete[];
   regions: Region[];
   locale: Locale;
@@ -28,6 +31,11 @@ export function AthletesSection({
           lede={s.lede}
           action={<TextLink href={href(locale, routes.athletes)}>{s.cta}</TextLink>}
         />
+        {headCoach && (
+          <Reveal className="mt-12">
+            <HeadCoachLink coach={headCoach} locale={locale} t={t} />
+          </Reveal>
+        )}
       </div>
       <ul className="no-scrollbar shell mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
         {athletes.slice(0, 4).map((a, i) => (

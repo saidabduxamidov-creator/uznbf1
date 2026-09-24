@@ -53,7 +53,8 @@
     "previous": "Previous",
     "next": "Next",
     "all": "All",
-    "templateNotice": "This is a layout template. The Federation will replace it with official information."
+    "templateNotice": "This is a layout template. The Federation will replace it with official information.",
+    "viewFullProfile": "View full profile"
   },
   "status": {
     "announced": "Announced",
@@ -160,7 +161,10 @@
     },
     "leadership": {
       "label": "Our leadership",
-      "title": "Federation leadership",
+      "title": [
+        "Federation",
+        "leadership"
+      ],
       "lede": "The Federation's leadership is formed in accordance with the Charter. Profiles are published once officially confirmed.",
       "cta": "Meet the leadership"
     },
@@ -359,12 +363,23 @@
       "label": "Governance",
       "title": "Federation leadership",
       "lede": "The people responsible for the Federation's strategy, sporting programme and judging.",
-      "responsibilities": "Responsibilities",
+      "responsibilities": "Federation responsibilities",
       "experience": "Sports experience",
-      "achievements": "Achievements & experience",
+      "achievements": "Achievements",
       "biography": "Biography",
       "links": "Links",
-      "others": "Other members of the leadership"
+      "others": "Other members of the leadership",
+      "keyAchievements": "Key achievements",
+      "yearsOfExperience": "Years of experience",
+      "professionalExperience": "Professional experience",
+      "coachingExperience": "Coaching experience",
+      "judgingExperience": "Judging experience",
+      "nationalTeam": "National team responsibility",
+      "qualifications": "Qualifications",
+      "gallery": "Gallery",
+      "specialization": "Area of responsibility",
+      "nationalTeamLink": "National team athletes",
+      "position": "Position"
     },
     "competitions": {
       "label": "Calendar",
