@@ -98,7 +98,13 @@ export function Editor({
     e.preventDefault();
     if (pending) return;
     start(async () => {
-      const res = await save(values);
+      let res: Awaited<ReturnType<SaveFn>>;
+      try {
+        res = await save(values);
+      } catch {
+        setStatus({ tone: "error", text: t("Saqlab boʻlmadi. Aloqani tekshirib, qayta urinib koʻring.") });
+        return;
+      }
       if (!res.ok) {
         setErrors(res.fieldErrors ?? {});
         setStatus({ tone: "error", text: res.error });

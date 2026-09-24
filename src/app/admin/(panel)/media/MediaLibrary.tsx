@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition } from "react";
 import { deleteMediaFile, type MediaItem } from "@/admin/actions/upload";
-import { button } from "@/admin/components/ui";
 import { useUpload } from "@/admin/components/upload";
 import { useT } from "@/admin/i18n/client";
 import { cn } from "@/lib/cn";
 
 type Item = MediaItem & { usage: Array<{ href: string; label: string }> };
+
+const cardBtn =
+  "inline-flex min-h-8 items-center justify-center px-2 py-1 text-center text-[12px] font-semibold leading-tight text-ink-950/75 transition-colors hover:bg-ink-950/5 hover:text-ink-950 disabled:pointer-events-none disabled:opacity-40";
 
 const fmtSize = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -144,10 +146,10 @@ function MediaCard({ m, t }: { m: Item; t: ReturnType<typeof useT> }) {
         ) : (
           <p className="text-[12px] text-stone-500">{t("Hech qayerda ishlatilmagan")}</p>
         )}
-        <div className="mt-auto flex gap-1 pt-2">
+        <div className="mt-auto grid grid-cols-[1fr_auto] gap-1 pt-2">
           <button
             type="button"
-            className={button("ghost", "h-8 flex-1 px-2 text-[12px]")}
+            className={cardBtn}
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(new URL(m.src, window.location.origin).href);
@@ -163,7 +165,7 @@ function MediaCard({ m, t }: { m: Item; t: ReturnType<typeof useT> }) {
             type="button"
             disabled={pending || used}
             title={used ? t("Ishlatilayotgan faylni oʻchirib boʻlmaydi") : undefined}
-            className={button("ghost", "h-8 px-2 text-[12px] text-crimson-500")}
+            className={cn(cardBtn, "text-crimson-500")}
             onClick={() => {
               if (!window.confirm(t("«{name}» faylini butunlay oʻchirasizmi?", { name: m.filename }))) return;
               start(async () => {

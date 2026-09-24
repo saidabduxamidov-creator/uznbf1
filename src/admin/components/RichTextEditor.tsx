@@ -40,7 +40,9 @@ export function RichTextEditor({
       Placeholder.configure({ placeholder: t("Matnni shu yerga yozing yoki joylashtiring…") }),
     ],
     content: value ?? "",
-    onUpdate: ({ editor }) => onChange(editor.isEmpty ? null : (editor.getJSON() as RichDoc)),
+    // ProseMirror builds attrs with null prototypes; a JSON round-trip gives
+    // plain objects that server actions can serialise.
+    onUpdate: ({ editor }) => onChange(editor.isEmpty ? null : (JSON.parse(JSON.stringify(editor.getJSON())) as RichDoc)),
     editorProps: {
       attributes: {
         class: "rich-text admin-rte min-h-72 px-4 py-4 text-[15px] leading-[1.75] text-ink-950/85 outline-none",
@@ -149,7 +151,7 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
         <Btn label={t("Bekor qilish")} shortcut="Ctrl+Z" disabled={!s.canUndo} onClick={() => chain().undo().run()}>
           <Icon d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
         </Btn>
-        <Btn label={t("Qaytarish")} shortcut="Ctrl+Shift+Z" disabled={!s.canRedo} onClick={() => chain().redo().run()}>
+        <Btn label={t("Qayta bajarish")} shortcut="Ctrl+Shift+Z" disabled={!s.canRedo} onClick={() => chain().redo().run()}>
           <Icon d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
         </Btn>
       </div>

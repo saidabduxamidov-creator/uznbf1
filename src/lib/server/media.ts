@@ -36,7 +36,8 @@ export function storageDriver(): "disk" | "database" {
   return process.env.VERCEL ? "database" : "disk";
 }
 
-const mediaDir = () => path.resolve(process.env.MEDIA_DIR || path.join(process.cwd(), ".data", "uploads"));
+// Runtime data directory: excluded from build-time file tracing (turbopackIgnore).
+const mediaDir = () => path.resolve(/* turbopackIgnore: true */ process.env.MEDIA_DIR || path.join(/* turbopackIgnore: true */ process.cwd(), ".data", "uploads"));
 
 /** Absolute path of a stored file; refuses anything outside MEDIA_DIR. */
 function diskPath(relative: string) {

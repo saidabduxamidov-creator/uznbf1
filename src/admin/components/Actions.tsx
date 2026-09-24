@@ -25,6 +25,7 @@ export function ActionButton({
   className?: string;
   successText?: string;
 }) {
+  const t = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -38,7 +39,12 @@ export function ActionButton({
         onClick={() => {
           if (confirm && !window.confirm(confirm)) return;
           start(async () => {
-            const res = await action();
+            let res: Awaited<ReturnType<typeof action>>;
+            try {
+              res = await action();
+            } catch {
+              return setMsg({ ok: false, text: t("Amalni bajarib boʻlmadi. Qayta urinib koʻring.") });
+            }
             if (!res.ok) return setMsg({ ok: false, text: res.error });
             if (successText) setMsg({ ok: true, text: successText });
             // "{id}" in redirectTo is replaced with the id returned by the action (e.g. a new copy).

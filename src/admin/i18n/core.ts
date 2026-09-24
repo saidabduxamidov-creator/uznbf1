@@ -5,7 +5,7 @@
  * lookup key, so the code stays readable and a missing translation falls back
  * to Uzbek instead of showing a key. `npm run i18n:check` lists missing ones.
  *
- * Placeholders use braces: t("{n} ta yozuv", { n: 3 }).
+ * Placeholders use braces, e.g. t('Kamida {n}', { n: 3 }).
  */
 import { ru } from "./ru";
 

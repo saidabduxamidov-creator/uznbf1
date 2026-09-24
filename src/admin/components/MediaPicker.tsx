@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { listMedia, type MediaItem } from "../actions/upload";
 import { useT } from "../i18n/client";
@@ -50,9 +51,15 @@ export function MediaPicker({ open, onClose, onSelect }: { open: boolean; onClos
   }, [open, onClose]);
 
   if (!open) return null;
+  const search = () => {
+    setPage(1);
+    load(q, 1);
+  };
   const pages = data ? Math.max(1, Math.ceil(data.total / data.perPage)) : 1;
 
-  return (
+  // Rendered in a portal and without a <form>: the picker is opened from inside
+  // editor forms, and a nested form would submit (save) the editor.
+  return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panelRef}
@@ -88,17 +95,24 @@ export function MediaPicker({ open, onClose, onSelect }: { open: boolean; onClos
             </button>
           </div>
         </div>
-        <form
-          className="flex gap-2 border-b border-ink-950/10 px-5 py-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            setPage(1);
-            load(q, 1);
-          }}
-        >
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Fayl nomi boʻyicha qidirish")} className={cn(inputClass, "h-10 py-0")} aria-label={t("Qidirish")} />
-          <button className={button("secondary")}>{t("Qidirish")}</button>
-        </form>
+        <div role="search" className="flex gap-2 border-b border-ink-950/10 px-5 py-3">
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                search();
+              }
+            }}
+            placeholder={t("Fayl nomi boʻyicha qidirish")}
+            className={cn(inputClass, "h-10 py-0")}
+            aria-label={t("Qidirish")}
+          />
+          <button type="button" className={button("secondary")} onClick={search}>
+            {t("Qidirish")}
+          </button>
+        </div>
         {err && <p className="px-5 pt-3 text-[13px] font-medium text-crimson-500">{err}</p>}
         <div className={cn("min-h-40 flex-1 overflow-y-auto p-5", loading && "opacity-60")}>
           {data && data.items.length === 0 ? (
@@ -139,6 +153,7 @@ export function MediaPicker({ open, onClose, onSelect }: { open: boolean; onClos
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -6,8 +6,11 @@ Official website and administration panel of the **Uzbekistan Natural Bodybuildi
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion · PostgreSQL (Drizzle ORM) · Zod.
 
 - Public site in three languages: **Uzbek (default)**, Russian, English — `/uz`, `/ru`, `/en`
-- Admin panel at **`/admin`**: membership applications → member registry, contact inbox, and all
-  site content (leadership, news, competitions, athletes, regions, documents, partners, settings)
+- Admin panel at **`/admin`** (interface in Uzbek or Russian): membership applications → member
+  registry, contact inbox, and all site content (leadership, news, competitions, athletes, regions,
+  documents, partners, settings)
+- Formatted text editor for news and competitions, file library with reusable images, draft preview
+  on the real site, trash with restore, search / filters / pagination in every list
 
 > 🇺🇿 **Oʻzbek tilidagi toʻliq qoʻllanma (ishga tushirish va Admin panel): [`QOLLANMA.md`](./QOLLANMA.md)**
 
@@ -18,7 +21,8 @@ npm run dev                        # http://localhost:3000  ·  admin: /admin
 ```
 
 Without `DATABASE_URL` an embedded PostgreSQL (PGlite) is created in `.data/` — no setup needed for
-local development. In production set `DATABASE_URL` (Neon, Supabase, Vercel Postgres, own server).
+local development. Uploaded files go to `.data/uploads` (`MEDIA_STORAGE` / `MEDIA_DIR`; stored in the
+database automatically on Vercel). In production set `DATABASE_URL` (Neon, Supabase, Vercel Postgres, own server).
 Migrations and default content are applied automatically on first start.
 
 | Script | Purpose |
@@ -28,6 +32,7 @@ Migrations and default content are applied automatically on first start.
 | `npm run db:migrate` | Apply migrations + default content now (optional; also runs on first request) |
 | `npm run db:generate` | Generate a new SQL migration after editing `src/db/schema.ts` |
 | `npm run admin:create -- email "Password123" "Name"` | Create an admin / reset a password |
+| `npm run i18n:check` | List admin interface strings without a Russian translation |
 
 ## Architecture
 
@@ -39,6 +44,8 @@ src/
   proxy.ts              Locale redirects + admin sign-in redirect
   db/                   schema.ts · client.ts (Postgres or PGlite, auto-migrate) · seed.ts
   admin/                fields.ts (declarative forms) · entities.ts · actions/ · components/
+  admin/i18n/           Admin interface translations (Uzbek source strings → ru.ts)
+  lib/rich-text.ts      Rich text document model + sanitiser (rendered by components/ui/RichText)
   lib/content.ts        Content repository used by every public page
   lib/server/           auth (sessions, scrypt), rate limiting, audit log, uploads, notifications
   lib/actions/forms.ts  Public form server actions → database (+ Telegram / webhook notify)
@@ -48,8 +55,17 @@ drizzle/                SQL migrations
 ```
 
 **Content flow.** Admin saves → database → `updateTag("content")` → public pages show the change on the
-next request. Unpublished records never reach the public repository; unannounced leadership positions
-render as "coming soon" without personal data.
+next request. Unpublished and trashed records never reach the public repository; unannounced leadership
+positions render as "coming soon" without personal data. "Preview" in the editor turns on Draft Mode for a
+signed-in admin, so the single-record pages also return drafts for that browser only.
+
+**Rich text.** Stored as a validated JSON document tree (Tiptap / ProseMirror format), never as HTML, and
+rendered with React; links and image sources are allow-listed on save and again on render. Older
+content stored as paragraph arrays still renders and opens in the editor.
+
+**Admin translations.** Gettext-style: `t("Uzbek text")` looks the string up in `admin/i18n/ru.ts` and
+falls back to Uzbek. Server components use `getT()`, client components `useT()`; the language is a
+cookie set from the sidebar.
 
 **Forms.** Membership (individual / collective, 4 steps) and contact forms validate on the client and
 again on the server with the same Zod schemas, include a honeypot and IP rate limiting, and store

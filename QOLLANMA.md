@@ -9,6 +9,42 @@ Barcha maʼlumotlar PostgreSQL maʼlumotlar bazasida saqlanadi. Admin panelda qi
 
 ---
 
+## 0. Kompyuterda ishga tushirish (sinab koʻrish uchun)
+
+Saytni internetga joylashdan oldin oʻz kompyuteringizda (Windows, macOS yoki Linux) toʻliq ishlatib koʻrishingiz mumkin. Hech qanday server yoki bazani oldindan sozlash shart emas.
+
+1. **Node.js** (20-versiya yoki yangiroq, «LTS») oʻrnating: [nodejs.org](https://nodejs.org).
+2. Loyihani yuklab oling (GitHub → **Code → Download ZIP** yoki `git clone`) va papkasini oching.
+3. Papkada terminal (Windows’da **PowerShell**) oching va bir marta bajaring:
+
+   ```bash
+   npm install
+   ```
+
+4. Papkada `.env.local` nomli fayl yarating va ichiga birinchi administrator maʼlumotlarini yozing:
+
+   ```
+   ADMIN_EMAIL=admin@uznbf.com
+   ADMIN_PASSWORD=KuchliParol2026
+   ```
+
+5. Saytni ishga tushiring:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Brauzerda oching: sayt — **http://localhost:3000**, admin panel — **http://localhost:3000/admin** (4-banddagi email va parol bilan kiring).
+
+Barcha maʼlumotlar loyiha ichidagi **`.data`** papkasida saqlanadi: baza (`.data/pglite`) va yuklangan rasm/hujjatlar (`.data/uploads`).
+
+- **Zaxira nusxa:** saytni toʻxtatib (terminalda `Ctrl+C`), `.data` papkasidan nusxa oling.
+- **Boshidan boshlash:** saytni toʻxtatib, `.data` papkasini oʻchiring. Keyingi ishga tushirishda boʻsh baza yaratiladi.
+
+> Tezroq ishlashi uchun: `npm run build`, soʻng `npm start` (bu «production» rejimi, xuddi haqiqiy serverdagidek).
+
+---
+
 ## 1. Internetga joylash (Vercel + bepul maʼlumotlar bazasi)
 
 ### 1.1. Maʼlumotlar bazasini yaratish (5 daqiqa)
@@ -45,6 +81,8 @@ Jadvallar birinchi ishga tushirishda **avtomatik** yaratiladi. Hech qanday SQL y
 > Muhim: Vercel’da `DATABASE_URL` albatta kiritilishi kerak. Busiz saytni saqlab boʻlmaydi.
 >
 > Sayt serveri Frankfurtda ishlaydi (`vercel.json`). Tezlik uchun bazani ham Frankfurt hududida yarating.
+>
+> Vercel’da doimiy disk yoʻq, shuning uchun yuklangan rasm va hujjatlar avtomatik ravishda maʼlumotlar bazasida saqlanadi. Hech narsa sozlash shart emas.
 
 ### 1.3. Birinchi kirish
 
@@ -65,6 +103,8 @@ DATABASE_URL=... ADMIN_EMAIL=... ADMIN_PASSWORD=... npm start   # 3000-port
 
 Jarayonni `pm2` bilan doimiy ishlaydigan qiling. Nginx orqali domenni 3000-portga yoʻnaltiring.
 
+Yuklangan rasm va hujjatlar serverning diskida saqlanadi: sukut boʻyicha `.data/uploads` papkasida (boshqa joy kerak boʻlsa, `MEDIA_DIR` oʻzgaruvchisida koʻrsating). Bu papkani ham zaxiralang (5-boʻlim).
+
 Administrator yaratish yoki parolni tiklash uchun:
 
 ```bash
@@ -77,17 +117,18 @@ npm run admin:create -- email@uznbf.com "KuchliParol2026" "Ism Familiya"
 
 | Boʻlim | Nima qiladi |
 | --- | --- |
-| **Bosh panel** | Yangi arizalar, faol aʼzolar, oʻqilmagan xabarlar soni. Soʻnggi arizalar va harakatlar. |
+| **Bosh panel** | Yangi arizalar, faol aʼzolar, oʻqilmagan xabarlar soni. Soʻnggi arizalar va harakatlar. «+ Yangilik qoʻshish» va «+ Musobaqa qoʻshish» tugmalari. |
 | **Arizalar** | Saytdagi «UZNBF’ga qoʻshiling» formasidan kelgan arizalar. Holat boʻyicha filtr va qidiruv bor. |
 | **Aʼzolar reyestri** | Barcha aʼzolar (`UZNBF-000001` shaklidagi raqam bilan). Qidiruv, hudud va tur boʻyicha filtr, **Excel (CSV) eksport**, qoʻlda qoʻshish va tahrirlash. |
 | **Xabarlar** | «Aloqa» formasidan kelgan murojaatlar: javob yozish, arxivlash, ichki izoh. |
 | **Rahbariyat** | 5 ta rasmiy lavozim: Prezident, 2 ta Vitse-prezident, Bosh trener, Bosh hakam. |
-| **Yangiliklar** | Maqolalar, rasm bilan. Uch tilda. |
+| **Yangiliklar** | Maqolalar: formatlangan matn (sarlavha, qalin, roʻyxat, havola, matn ichida rasm), asosiy rasm. Uch tilda. Qidiruv, «Saytda / Qoralamalar / Savat» boʻyicha saralash. |
 | **Musobaqalar** | Musobaqalar taqvimi. «Bosh sahifada koʻrsatish» belgilansa, «Navbatdagi musobaqa» boʻlimida chiqadi. |
 | **Sportchilar** | Sportchi profillari va musobaqa natijalari. |
 | **Hududlar** | 14 ta hudud. Hududiy boʻlinma tashkil etilganda vakil va aloqa maʼlumotlari kiritiladi. |
 | **Hujjatlar** | Nizom va boshqa hujjatlar (PDF yuklanadi). |
 | **Hamkorlar** | Hamkor tashkilotlar logotiplari. |
+| **Fayllar kutubxonasi** | Yuklangan barcha rasm va PDF’lar. Bir nechta faylni birdaniga yuklash, qidirish, har bir fayl qayerda ishlatilganini koʻrish. Ishlatilayotgan faylni tasodifan oʻchirib boʻlmaydi. |
 | **Sozlamalar** | Rasmiy nom, manzil, telefon, email, ijtimoiy tarmoqlar va bosh sahifa rasmlari. |
 | **Foydalanuvchilar** | Xodimlar hisoblari va ularning rollari. |
 | **Harakatlar jurnali** | Kim, qachon va nimani oʻzgartirgani. |
@@ -104,13 +145,36 @@ npm run admin:create -- email@uznbf.com "KuchliParol2026" "Ism Familiya"
 3. Arizachi **Aʼzolar reyestri**ga avtomatik qoʻshiladi va unga raqam beriladi.
 4. Kerak boʻlsa «Koʻrib chiqilmoqda» yoki «Rad etish» holatlarini ishlating. «Ichki izoh» maydoniga eslatma yozish mumkin.
 
+### Admin panel tili
+
+Chap menyuning pastida (va kirish sahifasida) **Oʻzbekcha / Русский** tugmalari bor. Tanlangan til shu brauzerda eslab qolinadi. Bu faqat admin panel tilini oʻzgartiradi; sayt kontenti uch tilda alohida kiritiladi.
+
+### Yangilik qoʻshish (qadam-baqadam)
+
+1. **Yangiliklar → «+ Yangilik qoʻshish»** (yoki Bosh paneldagi tugma).
+2. Sarlavha va qisqacha mazmunni yozing.
+3. **Maqola matni** — Word’ga oʻxshash muharrir. Asboblar paneli: *Matn / H2 / H3* (sarlavhalar), **qalin**, *kursiv*, roʻyxatlar, iqtibos, havola, rasm. Word yoki Telegram’dan matnni nusxalab joylashtirsangiz, formati saqlanadi.
+4. **Asosiy rasm** — yangi rasm yuklang yoki **«Kutubxonadan tanlash»** orqali avval yuklangan rasmni tanlang.
+5. **Saqlash** (yoki `Ctrl+S`). Hozircha bu — qoralama, saytda koʻrinmaydi.
+6. **«Koʻrib chiqish»** — maqola saytda qanday koʻrinishini oching (faqat siz koʻrasiz, sariq «Koʻrib chiqish rejimi» belgisi chiqadi).
+7. Hammasi joyida boʻlsa, **«Saytda koʻrsatilsin»**ni yoqib saqlang — yoki roʻyxatdagi **«Eʼlon qilish»** tugmasini bosing.
+
+### Oʻchirish va savat
+
+Yangilik, musobaqa, sportchi, hujjat yoki hamkorni oʻchirsangiz, u **savatga** tushadi: saytda darhol yoʻqoladi, lekin roʻyxatdagi **«Savat»** tabidan **«Qaytarish»** mumkin. Savatdagi yozuvlar **30 kundan** keyin avtomatik oʻchiriladi. Administrator ularni darhol «Butunlay oʻchirish» ham mumkin.
+
+### Nusxa olish
+
+Yangilik yoki musobaqada **«Nusxa olish»** tugmasi bor. Masalan, har yili oʻtadigan musobaqaning oʻtgan yilgi yozuvidan nusxa olib, faqat sana va tafsilotlarni oʻzgartiring. Nusxa qoralama sifatida yaratiladi.
+
 ### Kontent kiritish
 
 - **Uch til.** Formaning yuqorisida **Oʻzbekcha / Русский / English** tablari bor. Tab yonidagi rangli nuqta shu tilning qanchalik toʻldirilganini koʻrsatadi. Tarjima kiritilmagan tilda sayt avtomatik oʻzbekcha matnni koʻrsatadi.
 - **Eʼlon qilish.** «Saytda koʻrsatilsin» tugmasi oʻchiq boʻlsa, yozuv qoralama boʻlib qoladi va saytda koʻrinmaydi.
 - **Rasmlar.** Rasmni tanlang yoki maydonga tashlab qoʻying. Katta rasmlar avtomatik kichraytiriladi. Kadr fokusini belgilash uchun rasm ustiga bosing: masalan, portretda yuz markazda qolishi uchun.
 - **Roʻyxatlar** (yutuqlar, toifalar va h.k.) — har bir bandni yangi qatorga yozing.
-- **Uzun matnlar** — xatboshilarni boʻsh qator bilan ajrating.
+- **Uzun matnlar** (tarjimai hol va h.k.) — xatboshilarni boʻsh qator bilan ajrating. Yangilik va musobaqa matni esa formatlangan muharrirda yoziladi.
+- **«Bosh sahifada koʻrsatish»** faqat bitta musobaqada yoqilgan boʻladi: boshqasida yoqsangiz, avvalgisidan avtomatik olinadi.
 - **Bo'sh maydonlar** saytda koʻrinmaydi. Faqat mavjud maʼlumotni kiriting.
 
 ### Rahbariyatni toʻldirish
@@ -147,4 +211,6 @@ Har bir yangi ariza va xabar haqida Telegram guruhingizga darhol xabar keladi.
 
 ## 5. Zaxira nusxa
 
-Neon va Supabase avtomatik zaxira nusxa yaratadi. Qoʻshimcha ravishda aʼzolar reyestrini vaqti-vaqti bilan **Aʼzolar reyestri → Excel (CSV)** orqali yuklab oling.
+Neon va Supabase avtomatik zaxira nusxa yaratadi. Oʻz serveringizda esa maʼlumotlar bazasini (`pg_dump`) va yuklangan fayllar papkasini (`.data/uploads` yoki `MEDIA_DIR`) muntazam zaxiralang. Kompyuterda ishlatayotgan boʻlsangiz, butun `.data` papkasidan nusxa oling.
+
+Qoʻshimcha ravishda aʼzolar reyestrini vaqti-vaqti bilan **Aʼzolar reyestri → Excel (CSV)** orqali yuklab oling.
