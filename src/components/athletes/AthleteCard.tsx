@@ -1,0 +1,69 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import type { Athlete, Region } from "@/content/types";
+import { TemplateChip } from "@/components/ui/Chip";
+import { ArrowUpRight } from "@/components/ui/icons";
+import { Portrait } from "@/components/ui/Portrait";
+import { l } from "@/lib/content";
+import { href, routes } from "@/lib/paths";
+
+export function AthleteCard({
+  athlete,
+  index,
+  region,
+  locale,
+  t,
+}: {
+  athlete: Athlete;
+  index: number;
+  region: Region | null;
+  locale: Locale;
+  t: Dictionary;
+}) {
+  const s = t.home.athletes;
+  const name = l(athlete.name, locale);
+  return (
+    <article className="group relative">
+      <div className="relative">
+        <Portrait
+          media={athlete.portrait}
+          locale={locale}
+          tone="dark"
+          label={t.common.portraitPending}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 75vw"
+          className="aspect-[3/4]"
+        />
+        <span
+          aria-hidden
+          className="absolute bottom-3 right-4 font-display text-6xl font-extrabold leading-none text-bone-50/10 tabular"
+        >
+          {String(index).padStart(2, "0")}
+        </span>
+      </div>
+      <div className="mt-5 flex items-center justify-between gap-3">
+        <p className="t-label text-stone-500">{s.profile}</p>
+        {athlete.placeholder && <TemplateChip label={t.common.template} className="text-stone-500" />}
+      </div>
+      <h3 className="mt-3 flex items-start justify-between gap-3 t-display-sm">
+        <Link
+          href={href(locale, `${routes.athletes}/${athlete.slug}`)}
+          className={`after:absolute after:inset-0 after:content-[''] ${name ? "text-bone-50" : "text-bone-50/45"}`}
+        >
+          {name ?? s.nameTba}
+        </Link>
+        <ArrowUpRight className="mt-0.5 shrink-0 text-stone-600 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-azure-400" />
+      </h3>
+      <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-bone-50/10 pt-4 t-small">
+        <div>
+          <dt className="text-[0.66rem] uppercase tracking-[0.16em] text-stone-500">{t.pages.athletes.category}</dt>
+          <dd className="mt-1 text-bone-100/80">{l(athlete.category, locale) ?? "—"}</dd>
+        </div>
+        <div>
+          <dt className="text-[0.66rem] uppercase tracking-[0.16em] text-stone-500">{t.pages.athletes.region}</dt>
+          <dd className="mt-1 text-bone-100/80">{region ? l(region.name, locale) : "—"}</dd>
+        </div>
+      </dl>
+    </article>
+  );
+}

@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "siteName": "UZNBF — Uzbekistan Natural Bodybuilding Federation",
+    "titleTemplate": "%s — UZNBF",
+    "homeTitle": "UZNBF — Uzbekistan Natural Bodybuilding Federation",
+    "description": "The official website of the Uzbekistan Natural Bodybuilding Federation (UZNBF): competitions, athletes, membership, regional departments and Federation news."
+  },
+  "nav": {
+    "home": "Home",
+    "federation": "Federation",
+    "leadership": "Leadership",
+    "competitions": "Competitions",
+    "athletes": "Athletes",
+    "membership": "Membership",
+    "regions": "Regions",
+    "education": "Education",
+    "news": "News",
+    "documents": "Documents",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "join": "Join UZNBF",
+    "search": "Search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content",
+    "primary": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "federationSubtitle": "Natural Bodybuilding Federation"
+  },
+  "common": {
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "viewProfile": "View profile",
+    "back": "Back",
+    "template": "Template",
+    "tbc": "To be confirmed",
+    "tba": "To be announced",
+    "comingSoon": "Coming soon",
+    "notPublished": "Not yet published",
+    "pendingCharter": "To be confirmed from the Charter",
+    "imagePending": "Photograph to be supplied",
+    "portraitPending": "Portrait to be supplied",
+    "soon": "Soon",
+    "established": "Est.",
+    "official": "Official",
+    "download": "Download",
+    "fileSoon": "File to be published",
+    "languages": "Languages",
+    "date": "Date",
+    "updated": "Updated",
+    "share": "Share",
+    "previous": "Previous",
+    "next": "Next",
+    "all": "All",
+    "templateNotice": "This is a layout template. The Federation will replace it with official information."
+  },
+  "status": {
+    "announced": "Announced",
+    "upcoming": "Upcoming",
+    "registration-open": "Registration open",
+    "registration-closed": "Registration closed",
+    "completed": "Completed",
+    "tba": "To be announced"
+  },
+  "levels": {
+    "national": {
+      "title": "National",
+      "text": "National championships and cups of the Republic of Uzbekistan."
+    },
+    "regional": {
+      "title": "Regional",
+      "text": "Competitions organised with the Federation's regional departments."
+    },
+    "international": {
+      "title": "International",
+      "text": "Participation of Uzbekistan's athletes in international events."
+    },
+    "federation": {
+      "title": "Training camps & Federation events",
+      "text": "Training camps, seminars and official Federation events."
+    }
+  },
+  "hero": {
+    "eyebrow": "Natural Bodybuilding Federation of Uzbekistan",
+    "lines": [
+      "Natural.",
+      "Strong.",
+      "Uzbekistan."
+    ],
+    "lede": "The Uzbekistan Natural Bodybuilding Federation develops natural bodybuilding nationwide — uniting athletes, coaches, judges and clubs around fair competition and a healthy way of life.",
+    "ctaPrimary": "Join UZNBF",
+    "ctaSecondary": "View competitions",
+    "scroll": "Scroll",
+    "languagesNote": "UZ · RU · EN"
+  },
+  "home": {
+    "mission": {
+      "label": "01 / Federation",
+      "title": [
+        "Building the future",
+        "of natural bodybuilding."
+      ],
+      "lede": "UZNBF brings together athletes, coaches, judges and clubs of natural bodybuilding in Uzbekistan. Its objectives, activities and structure are defined by the Federation Charter.",
+      "cta": "About the Federation",
+      "principles": [
+        {
+          "title": "Sport development",
+          "text": "Developing and popularising natural bodybuilding across the country."
+        },
+        {
+          "title": "Athlete development",
+          "text": "Supporting athletes, coaches and judges through training, seminars and educational events."
+        },
+        {
+          "title": "Community",
+          "text": "Uniting individual and collective members around shared goals."
+        },
+        {
+          "title": "Cooperation",
+          "text": "Working with national and international partners in the interests of the sport."
+        }
+      ]
+    },
+    "statement": {
+      "label": "Discipline · Health · Integrity",
+      "title": [
+        "More than",
+        "a sport."
+      ],
+      "text": "Natural bodybuilding is years of preparation, discipline and respect for one's own body. It is a sport where the result is earned honestly.",
+      "caption": "Training · Preparation · Stage"
+    },
+    "next": {
+      "label": "02 / Competitions",
+      "title": "Next competition",
+      "emptyTitle": "Upcoming events will be announced",
+      "emptyText": "The Federation's competition calendar will be published here. Dates, venues and registration details are announced officially.",
+      "fields": {
+        "name": "Competition",
+        "date": "Date",
+        "city": "City",
+        "venue": "Venue",
+        "deadline": "Registration deadline",
+        "categories": "Categories",
+        "registration": "Registration"
+      },
+      "register": "Register as athlete",
+      "view": "View event",
+      "calendar": "View competitions"
+    },
+    "competitions": {
+      "label": "Competition structure",
+      "title": [
+        "Every stage",
+        "of competition."
+      ],
+      "lede": "From regional stages to international appearances — each event is organised in line with the Federation's official regulations.",
+      "cta": "All competitions"
+    },
+    "leadership": {
+      "label": "Our leadership",
+      "title": "Federation leadership",
+      "lede": "The Federation's leadership is formed in accordance with the Charter. Profiles are published once officially confirmed.",
+      "cta": "Meet the leadership"
+    },
+    "athletes": {
+      "label": "03 / Athletes",
+      "title": [
+        "Representing",
+        "Uzbekistan."
+      ],
+      "lede": "Profiles of the Federation's athletes — categories, regions, coaches and competition results.",
+      "cta": "Discover athletes",
+      "profile": "Athlete profile",
+      "nameTba": "Name to be announced"
+    },
+    "membership": {
+      "label": "04 / Membership",
+      "title": [
+        "Become",
+        "part of UZNBF."
+      ],
+      "lede": "Membership in the Federation is individual or collective. Individual membership is subject to the requirements set out in the Charter.",
+      "types": {
+        "individual": {
+          "title": "Individual membership",
+          "text": "For persons who meet the Charter's requirements for individual members."
+        },
+        "collective": {
+          "title": "Collective membership",
+          "text": "For organisations joining the Federation as collective members."
+        }
+      },
+      "steps": [
+        {
+          "title": "Application",
+          "text": "Submit an application for individual or collective membership."
+        },
+        {
+          "title": "Review",
+          "text": "The Federation reviews the application in accordance with the Charter."
+        },
+        {
+          "title": "Approval",
+          "text": "The applicant is notified of the decision on admission."
+        },
+        {
+          "title": "Member access",
+          "text": "Members receive access to Federation information and digital services."
+        }
+      ],
+      "platformNote": "Online applications and member profiles are services of this website. Admission itself follows the procedure established by the Charter.",
+      "cta": "Apply for membership"
+    },
+    "benefits": {
+      "label": "Member rights",
+      "title": "What membership means",
+      "lede": "Members' rights and responsibilities are established by the Federation Charter.",
+      "items": [
+        {
+          "title": "Participate",
+          "text": "Take part in the Federation's activities, sporting and educational events."
+        },
+        {
+          "title": "Community",
+          "text": "Be part of a national community of athletes, coaches, judges and clubs."
+        },
+        {
+          "title": "Initiative",
+          "text": "Put forward proposals on the Federation's work and development."
+        },
+        {
+          "title": "Information",
+          "text": "Receive information about the Federation's activities and decisions."
+        }
+      ],
+      "note": "The full list of rights and responsibilities is set out in the Charter."
+    },
+    "regions": {
+      "label": "Regions",
+      "title": [
+        "One federation.",
+        "One country."
+      ],
+      "lede": "Under its Charter, the Federation may establish regional departments. Information on each regional department is published once it is officially established.",
+      "cta": "All regions",
+      "hint": "Select a region on the map",
+      "representative": "Representative",
+      "clubs": "Clubs",
+      "athletes": "Athletes",
+      "events": "Events",
+      "center": "Administrative centre",
+      "branchPending": "Regional department — information coming soon",
+      "open": "Open region"
+    },
+    "education": {
+      "label": "Education",
+      "title": [
+        "Learn.",
+        "Train.",
+        "Grow."
+      ],
+      "lede": "The Federation organises training, seminars, conferences, meetings and other sporting and educational events.",
+      "items": [
+        {
+          "title": "Training",
+          "text": "Training programmes for athletes and coaches."
+        },
+        {
+          "title": "Seminars",
+          "text": "Seminars on preparation, judging and the rules of the sport."
+        },
+        {
+          "title": "Conferences",
+          "text": "Conferences and professional meetings for the sporting community."
+        },
+        {
+          "title": "Federation events",
+          "text": "Official sporting and educational events of the Federation."
+        }
+      ],
+      "cta": "Education & events"
+    },
+    "news": {
+      "label": "Latest news",
+      "title": "News & updates",
+      "cta": "All news"
+    },
+    "partners": {
+      "label": "Partners",
+      "title": [
+        "Together we",
+        "build the sport."
+      ],
+      "lede": "The Federation welcomes cooperation with organisations that share its goals.",
+      "slot": "Partner",
+      "cta": "Become a partner"
+    },
+    "final": {
+      "title": [
+        "Your journey",
+        "starts here."
+      ],
+      "roles": [
+        "Athlete.",
+        "Coach.",
+        "Judge.",
+        "Partner.",
+        "Member."
+      ],
+      "ctaPrimary": "Join UZNBF",
+      "ctaSecondary": "View competitions"
+    }
+  },
+  "footer": {
+    "tagline": "The national federation for natural bodybuilding in Uzbekistan.",
+    "officialName": "Official name",
+    "address": "Official address",
+    "contact": "Contact",
+    "navigation": "Federation",
+    "resources": "Resources",
+    "follow": "Follow",
+    "rights": "All rights reserved.",
+    "mapCredit": "Map data: @svg-maps/uzbekistan, CC BY 4.0",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "pages": {
+    "federation": {
+      "label": "About",
+      "title": "The Federation",
+      "lede": "The Uzbekistan Natural Bodybuilding Federation (UZNBF) — the national federation for the development of natural bodybuilding.",
+      "identityTitle": "Official identity",
+      "names": "Official names",
+      "established": "Established",
+      "legalForm": "Legal form",
+      "address": "Official address",
+      "missionTitle": "Mission",
+      "activitiesTitle": "Activities",
+      "activitiesLede": "Activities provided for by the Charter include:",
+      "activities": [
+        "Training",
+        "Seminars",
+        "Conferences",
+        "Meetings",
+        "Sporting events",
+        "Educational events"
+      ],
+      "structureTitle": "Structure",
+      "structureText": "The Federation's governing bodies, their powers and procedures are established by the Charter. The Federation may establish regional departments (branches).",
+      "structureLeadership": "Federation leadership",
+      "structureRegions": "Regional departments",
+      "charterTitle": "The Charter",
+      "charterText": "The Charter is the Federation's founding document and the primary source for its objectives, membership rules and structure.",
+      "charterCta": "View documents"
+    },
+    "leadership": {
+      "label": "Governance",
+      "title": "Federation leadership",
+      "lede": "The people responsible for the Federation's strategy, sporting programme and judging.",
+      "responsibilities": "Responsibilities",
+      "experience": "Sports experience",
+      "achievements": "Achievements & experience",
+      "biography": "Biography",
+      "links": "Links",
+      "others": "Other members of the leadership"
+    },
+    "competitions": {
+      "label": "Calendar",
+      "title": "Competitions",
+      "lede": "Official competitions and events of the Uzbekistan Natural Bodybuilding Federation.",
+      "levelsTitle": "Types of events",
+      "listTitle": "Events",
+      "empty": "No events have been announced yet.",
+      "details": "Event details",
+      "about": "About the event",
+      "categories": "Categories",
+      "registration": "Registration",
+      "registrationClosed": "Registration details will be published with the official announcement.",
+      "regulations": "Competition regulations"
+    },
+    "athletes": {
+      "label": "National team",
+      "title": "Athletes",
+      "lede": "Athletes representing Uzbekistan and its regions in natural bodybuilding.",
+      "filterCategory": "Category",
+      "filterRegion": "Region",
+      "empty": "Athlete profiles will be published soon.",
+      "category": "Category",
+      "region": "Region",
+      "coach": "Coach",
+      "results": "Competition results",
+      "noResults": "Results will be added after official competitions.",
+      "bio": "About the athlete"
+    },
+    "membership": {
+      "label": "Join",
+      "title": "Membership",
+      "lede": "Become part of the national natural bodybuilding community.",
+      "typesTitle": "Types of membership",
+      "processTitle": "Admission process",
+      "rightsTitle": "Member rights",
+      "applyTitle": "Membership application",
+      "applyLede": "Complete the form — it takes about three minutes. The Federation will contact you after reviewing your application."
+    },
+    "regions": {
+      "label": "Across Uzbekistan",
+      "title": "Regions",
+      "lede": "The Federation's regional departments across the Republic of Uzbekistan.",
+      "listTitle": "All regions",
+      "branchTitle": "Regional department",
+      "notEstablished": "Information on this regional department will be published after it is officially established.",
+      "contactTitle": "Regional contact",
+      "clubsTitle": "Clubs",
+      "athletesTitle": "Athletes",
+      "eventsTitle": "Events",
+      "joinCta": "Apply for membership"
+    },
+    "education": {
+      "label": "Education & events",
+      "title": "Learn. Train. Grow.",
+      "lede": "Training, seminars, conferences and meetings for athletes, coaches and judges.",
+      "programmeTitle": "Programme",
+      "programmeEmpty": "The programme of educational events will be announced by the Federation."
+    },
+    "news": {
+      "label": "Newsroom",
+      "title": "News",
+      "lede": "Official news and updates from the Federation.",
+      "related": "More news",
+      "categories": {
+        "federation": "Federation",
+        "competitions": "Competitions",
+        "athletes": "Athletes",
+        "education": "Education",
+        "regions": "Regions"
+      }
+    },
+    "documents": {
+      "label": "Official",
+      "title": "Documents",
+      "lede": "The Charter and official documents of the Federation.",
+      "charterBadge": "Founding document",
+      "note": "Documents are published in their officially approved wording."
+    },
+    "contact": {
+      "label": "Get in touch",
+      "title": "Contact",
+      "lede": "Questions about membership, competitions, partnership or the press.",
+      "officialTitle": "Official details",
+      "channelsTitle": "Channels",
+      "formTitle": "Send a message",
+      "noChannels": "Official contact channels will be published soon. Please use the form in the meantime."
+    },
+    "privacy": {
+      "label": "Legal",
+      "title": "Privacy Policy",
+      "lede": "How the Federation handles personal data submitted through this website.",
+      "draft": "Draft — to be reviewed and approved by the Federation.",
+      "sections": [
+        {
+          "title": "Who we are",
+          "text": [
+            "This website is operated by the Uzbekistan Natural Bodybuilding Federation (UZNBF). Official details are published on the Contact page."
+          ]
+        },
+        {
+          "title": "What we collect",
+          "text": [
+            "We collect only the data you submit through the membership application and contact forms: your name, contact details, region, and the information you choose to provide about your sporting background or organisation.",
+            "We do not ask for passport data, health information or other sensitive personal data through this website."
+          ]
+        },
+        {
+          "title": "Why we use it",
+          "text": [
+            "To review membership applications, respond to enquiries and communicate with you about Federation activities you have asked about."
+          ]
+        },
+        {
+          "title": "Storage and access",
+          "text": [
+            "Submitted data is accessible only to authorised Federation staff and is kept only as long as necessary for the purpose it was collected for, in accordance with the legislation of the Republic of Uzbekistan on personal data."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "text": [
+            "You may request access to, correction of, or deletion of your personal data at any time through the Contact page."
+          ]
+        },
+        {
+          "title": "Cookies",
+          "text": [
+            "The website uses a single functional cookie to remember your language choice. No advertising or tracking cookies are used."
+          ]
+        }
+      ]
+    },
+    "notFound": {
+      "label": "404",
+      "title": "Page not found",
+      "text": "The page you are looking for does not exist or has been moved.",
+      "cta": "Back to home"
+    }
+  },
+  "search": {
+    "title": "Search the site",
+    "placeholder": "Search pages, regions, leadership…",
+    "empty": "No results found.",
+    "hint": "Start typing to search",
+    "close": "Close search",
+    "groups": {
+      "pages": "Pages",
+      "regions": "Regions",
+      "leadership": "Leadership",
+      "news": "News",
+      "documents": "Documents"
+    }
+  },
+  "forms": {
+    "required": "Required",
+    "optional": "optional",
+    "submit": "Submit",
+    "sending": "Sending…",
+    "next": "Continue",
+    "back": "Back",
+    "step": "Step",
+    "of": "of",
+    "errorTitle": "Something went wrong",
+    "errorText": "The form could not be submitted. Please check your connection and try again.",
+    "fixErrors": "Please correct the highlighted fields.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number, e.g. +998 90 123 45 67.",
+      "date": "Enter a valid date.",
+      "age": "Please check the date of birth.",
+      "consent": "Your consent is required to submit the form.",
+      "tooLong": "The text is too long."
+    },
+    "membership": {
+      "steps": [
+        "Membership type",
+        "Your details",
+        "Background",
+        "Confirm"
+      ],
+      "type": "Membership type",
+      "types": {
+        "individual": {
+          "title": "Individual",
+          "text": "For a person applying in their own name."
+        },
+        "collective": {
+          "title": "Collective",
+          "text": "For a club, organisation or institution."
+        }
+      },
+      "fullName": "Full name",
+      "orgName": "Organisation name",
+      "contactPerson": "Contact person (full name)",
+      "birthDate": "Date of birth",
+      "phone": "Phone",
+      "email": "Email",
+      "region": "Region",
+      "regionPlaceholder": "Select a region",
+      "role": "Your role in the sport",
+      "roles": {
+        "athlete": "Athlete",
+        "coach": "Coach",
+        "judge": "Judge",
+        "enthusiast": "Enthusiast / supporter",
+        "other": "Other"
+      },
+      "orgType": "Type of organisation",
+      "orgTypes": {
+        "club": "Sports club / gym",
+        "school": "Sports school / educational institution",
+        "other": "Other organisation"
+      },
+      "club": "Club or organisation",
+      "clubHint": "Where you train or work, if applicable.",
+      "experience": "Sports background",
+      "experienceHint": "Years in the sport, competitions, qualifications — briefly.",
+      "message": "Message",
+      "messageHint": "Anything else you would like the Federation to know.",
+      "consent": "I consent to the processing of my personal data for the purpose of reviewing this application, in accordance with the Privacy Policy.",
+      "review": "Please review your application before submitting.",
+      "submit": "Submit application",
+      "successTitle": "Application received",
+      "successText": "Thank you. Your application has been submitted to the Federation for review. We will contact you using the details provided.",
+      "reference": "Reference",
+      "again": "Submit another application"
+    },
+    "contact": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "topic": "Topic",
+      "topics": {
+        "membership": "Membership",
+        "competitions": "Competitions",
+        "partnership": "Partnership",
+        "press": "Press",
+        "other": "Other"
+      },
+      "message": "Message",
+      "consent": "I consent to the processing of my personal data in order to receive a reply, in accordance with the Privacy Policy.",
+      "submit": "Send message",
+      "successTitle": "Message sent",
+      "successText": "Thank you. The Federation will reply as soon as possible.",
+      "again": "Send another message"
+    }
+  }
+}

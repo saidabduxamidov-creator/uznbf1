@@ -1,0 +1,43 @@
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import type { Competition } from "@/content/types";
+import { l } from "@/lib/content";
+import { formatDate, formatDateRange } from "@/lib/format";
+import { cn } from "@/lib/cn";
+
+/** Key facts grid. Missing values render as "To be announced" — never invented. */
+export function EventFacts({
+  event,
+  locale,
+  t,
+  className,
+}: {
+  event: Competition | null;
+  locale: Locale;
+  t: Dictionary;
+  className?: string;
+}) {
+  const f = t.home.next.fields;
+  const tba = t.common.tba;
+  const rows: Array<[string, string | null]> = [
+    [f.date, event ? formatDateRange(event.startDate, event.endDate, locale) : null],
+    [f.city, event ? l(event.city, locale) : null],
+    [f.venue, event ? l(event.venue, locale) : null],
+    [f.deadline, event ? formatDate(event.registrationDeadline, locale) : null],
+    [f.categories, event ? (l(event.categories, locale)?.join(" · ") ?? null) : null],
+    [f.registration, event ? t.status[event.status] : null],
+  ];
+
+  return (
+    <dl className={cn("grid grid-cols-1 gap-px bg-bone-50/10 xs:grid-cols-2", className)}>
+      {rows.map(([label, value]) => (
+        <div key={label} className="bg-ink-900 px-0 py-5 xs:px-5">
+          <dt className="t-label text-stone-500">{label}</dt>
+          <dd className={cn("mt-2.5 text-lg leading-snug", value ? "text-bone-50" : "text-stone-500")}>
+            {value ?? tba}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
