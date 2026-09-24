@@ -115,7 +115,7 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
       {/* Structure */}
       <section className="bg-ink-950 section-y">
         <div className="shell">
-          <SectionIntro label={p.structureTitle} title={p.structureTitle} lede={p.structureText} size="lg" />
+          <SectionIntro label={t.nav.federation} title={p.structureTitle} lede={p.structureText} size="lg" />
           <div className="mt-16 grid gap-4 md:grid-cols-2">
             {(
               [

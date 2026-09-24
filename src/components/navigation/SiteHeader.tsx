@@ -120,7 +120,7 @@ export function SiteHeader({
               <span className="font-display text-[1.35rem] font-extrabold leading-none tracking-[0.04em] text-bone-50">
                 UZNBF
               </span>
-              <span className="mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400 xl:block">
+              <span className="mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400 2xl:block">
                 {labels.federationSubtitle}
               </span>
             </span>
@@ -168,12 +168,11 @@ export function SiteHeader({
               <SearchIcon />
             </button>
             <LanguageSwitcher locale={locale} label={labels.language} className="hidden lg:flex" />
-            <Link
-              href={joinHref}
-              className={buttonClass({ size: "sm", className: "ml-1 hidden sm:inline-flex lg:ml-3" })}
-            >
-              {labels.join}
-            </Link>
+            <span className="ml-1 hidden sm:block lg:ml-3">
+              <Link href={joinHref} className={buttonClass({ size: "sm" })}>
+                {labels.join}
+              </Link>
+            </span>
             <button
               ref={menuButton}
               type="button"

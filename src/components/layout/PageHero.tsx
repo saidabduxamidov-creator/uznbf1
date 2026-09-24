@@ -42,7 +42,9 @@ export function PageHero({
               "radial-gradient(50% 70% at 85% 0%, rgba(243,240,234,0.09), transparent 70%), radial-gradient(30% 50% at 100% 80%, rgba(25,167,203,0.08), transparent 70%)",
           }}
         />
-        <GlobeMotif className="absolute -right-[22rem] top-1/2 w-[48rem] -translate-y-1/2 text-bone-50 opacity-[0.07] animate-fade-in [animation-duration:2s] lg:-right-40" />
+        <div className="absolute -right-[22rem] top-1/2 w-[48rem] -translate-y-1/2 animate-fade-in [animation-duration:2s] lg:-right-40">
+          <GlobeMotif className="w-full text-bone-50 opacity-[0.08]" />
+        </div>
       </div>
       <div className="shell">
         <PageHeroCrumbsOnly locale={locale} t={t} crumbs={crumbs} />

@@ -26,6 +26,7 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/le
       />
       <section className="surface-light section-y">
         <div className="shell">
+          <h2 className="sr-only">{t.pages.leadership.title}</h2>
           <Reveal>
             <LeadershipGrid leaders={leaders} locale={locale} t={t} />
           </Reveal>

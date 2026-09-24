@@ -45,6 +45,7 @@ export default async function AthletesPage({ params }: PageProps<"/[locale]/athl
               ))}
             </div>
           </div>
+          <h2 className="sr-only">{p.title}</h2>
           <ul className="mt-14 grid gap-x-6 gap-y-16 xs:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
             {athletes.map((a, i) => (
               <li key={a.slug}>

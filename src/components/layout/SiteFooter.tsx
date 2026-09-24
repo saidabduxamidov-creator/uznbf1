@@ -182,7 +182,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
         {/* Wordmark band */}
         <p
           aria-hidden
-          className="mt-24 select-none font-display text-[clamp(5rem,29.5vw,30rem)] font-extrabold uppercase leading-[0.78] tracking-[-0.01em] text-bone-50/[0.05]"
+          className="mt-24 select-none font-display text-[clamp(5rem,37vw,40rem)] font-extrabold uppercase leading-[0.78] tracking-[-0.01em] text-bone-50/[0.05]"
         >
           UZNBF
         </p>
