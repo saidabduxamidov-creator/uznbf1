@@ -1,5 +1,6 @@
 import type { BadgeTone } from "./components/ui";
 import { defaultRegions } from "@/content/regions";
+import type { AdminLang } from "./i18n/core";
 
 export const appStatus: Record<string, { label: string; tone: BadgeTone }> = {
   new: { label: "Yangi", tone: "blue" },
@@ -33,7 +34,7 @@ export const topicLabel: Record<string, string> = {
   press: "Matbuot",
   other: "Boshqa",
 };
-export const regionName = (slug: string | null) => defaultRegions.find((r) => r.slug === slug)?.name.uz ?? slug ?? "—";
+export const regionName = (slug: string | null, lang: AdminLang = "uz") => defaultRegions.find((r) => r.slug === slug)?.name[lang] ?? slug ?? "—";
 export const entityLabel: Record<string, string> = {
   competitions: "Musobaqa",
   athletes: "Sportchi",
@@ -57,4 +58,6 @@ export const actionLabel: Record<string, string> = {
   login: "kirdi",
   upload: "yukladi",
   publish: "eʼlon holatini oʻzgartirdi",
+  trash: "savatga oʻtkazdi",
+  restore: "savatdan qaytardi",
 };

@@ -4,9 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
 import type { ActionResult } from "../actions/result";
+import { useT } from "../i18n/client";
 import { btn, button, inputClass } from "./ui";
 
-/** Button that runs a server action (optionally after confirmation) and refreshes the page. */
+/** Button that runs a server action (optionally after confirmation), then refreshes or navigates. */
 export function ActionButton({
   action,
   children,
@@ -40,7 +41,8 @@ export function ActionButton({
             const res = await action();
             if (!res.ok) return setMsg({ ok: false, text: res.error });
             if (successText) setMsg({ ok: true, text: successText });
-            if (redirectTo) router.push(redirectTo);
+            // "{id}" in redirectTo is replaced with the id returned by the action (e.g. a new copy).
+            if (redirectTo) router.push(redirectTo.replace("{id}", typeof res.id === "string" ? res.id : ""));
             else router.refresh();
           });
         }}
@@ -54,6 +56,7 @@ export function ActionButton({
 
 /** Internal notes box (applications, messages). */
 export function NotesForm({ initial, save }: { initial: string; save: (notes: string) => Promise<ActionResult> }) {
+  const t = useT();
   const [value, setValue] = useState(initial);
   const [saved, setSaved] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -66,9 +69,9 @@ export function NotesForm({ initial, save }: { initial: string; save: (notes: st
           setValue(e.target.value);
           setSaved(null);
         }}
-        placeholder="Faqat adminlar koʻradigan izoh…"
+        placeholder={t("Faqat adminlar koʻradigan izoh…")}
         className={inputClass}
-        aria-label="Ichki izoh"
+        aria-label={t("Ichki izoh")}
       />
       <div className="mt-2 flex items-center gap-3">
         <button
@@ -78,13 +81,13 @@ export function NotesForm({ initial, save }: { initial: string; save: (notes: st
           onClick={() =>
             start(async () => {
               const r = await save(value);
-              setSaved(r.ok ? "Saqlandi" : r.error);
+              setSaved(r.ok ? t("Saqlandi") : r.error);
             })
           }
         >
-          {pending ? "Saqlanmoqda…" : "Izohni saqlash"}
+          {pending ? t("Saqlanmoqda…") : t("Izohni saqlash")}
         </button>
-        {saved && <span className="text-[12px] font-medium text-verdant-700">{saved}</span>}
+        {saved && <span role="status" className="text-[12px] font-medium text-verdant-700">{saved}</span>}
       </div>
     </div>
   );

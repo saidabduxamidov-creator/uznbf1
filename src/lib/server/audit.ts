@@ -5,7 +5,7 @@ import type { SessionUser } from "./auth";
 /** Records an admin action in the activity log. Never throws. */
 export async function audit(
   user: SessionUser | null,
-  action: "create" | "update" | "delete" | "status" | "login" | "upload" | "publish",
+  action: "create" | "update" | "delete" | "status" | "login" | "upload" | "publish" | "trash" | "restore",
   entity: string,
   entityId: string | null,
   summary?: string,

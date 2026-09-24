@@ -13,6 +13,7 @@
  *   the layout. Template records are excluded from the sitemap and noindexed.
  */
 import type { Locale } from "@/i18n/config";
+import type { RichBody } from "@/lib/rich-text";
 
 export type Localized<T = string> = Record<Locale, T>;
 
@@ -107,7 +108,8 @@ export interface Competition {
   regionSlug: string | null;
   categories: Localized<string[]> | null;
   summary: Localized | null;
-  body: Localized<string[]> | null;
+  /** Rich text (Admin editor); older records hold plain paragraphs. */
+  body: Localized<RichBody | null> | null;
   image: MediaAsset | null;
   registrationUrl: string | null;
   /** Featured as "Next competition" on the homepage. */
@@ -165,7 +167,8 @@ export interface NewsArticle {
   date: string | null;
   title: Localized;
   excerpt: Localized;
-  body: Localized<string[]>;
+  /** Rich text (Admin editor); older records hold plain paragraphs. */
+  body: Localized<RichBody | null>;
   image: MediaAsset | null;
   placeholder: boolean;
 }

@@ -2,9 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
+import { setAdminLang } from "../actions/account";
+import { useAdminLang, useT } from "../i18n/client";
+import { ADMIN_LANGS } from "../i18n/core";
 
 export interface NavGroup {
   label: string;
@@ -12,6 +15,7 @@ export interface NavGroup {
 }
 
 export function Sidebar({ groups, user, logout }: { groups: NavGroup[]; user: { name: string; role: string }; logout: () => Promise<void> }) {
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -30,7 +34,7 @@ export function Sidebar({ groups, user, logout }: { groups: NavGroup[]; user: { 
           <span className="font-display text-lg font-extrabold tracking-[0.04em]">UZNBF Admin</span>
         </Link>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="admin-nav" className="h-10 px-3 text-[13px] font-semibold">
-          {open ? "Yopish" : "Menyu"}
+          {open ? t("Yopish") : t("Menyu")}
         </button>
       </div>
 
@@ -45,7 +49,7 @@ export function Sidebar({ groups, user, logout }: { groups: NavGroup[]; user: { 
           <Image src="/brand/uznbf-emblem.png" alt="" width={40} height={40} className="rounded-full" />
           <span>
             <span className="block font-display text-xl font-extrabold leading-none tracking-[0.04em]">UZNBF</span>
-            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">Boshqaruv paneli</span>
+            <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">{t("Boshqaruv paneli")}</span>
           </span>
         </Link>
         <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Admin">
@@ -79,19 +83,57 @@ export function Sidebar({ groups, user, logout }: { groups: NavGroup[]; user: { 
           ))}
         </nav>
         <div className="border-t border-white/10 p-4">
+          <LangSwitch />
           <p className="truncate text-[13px] font-semibold">{user.name}</p>
-          <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">{user.role === "admin" ? "Administrator" : "Muharrir"}</p>
+          <p className="text-[11px] uppercase tracking-[0.14em] text-white/50">{user.role === "admin" ? t("Administrator") : t("Muharrir")}</p>
           <div className="mt-3 flex gap-2">
             <Link href="/uz" target="_blank" className="flex-1 border border-white/15 px-2 py-1.5 text-center text-[12px] text-white/80 hover:bg-white/10">
-              Sayt ↗
+              {t("Sayt ↗")}
             </Link>
             <form action={logout} className="flex-1">
-              <button className="w-full border border-white/15 px-2 py-1.5 text-[12px] text-white/80 hover:bg-white/10">Chiqish</button>
+              <button className="w-full border border-white/15 px-2 py-1.5 text-[12px] text-white/80 hover:bg-white/10">{t("Chiqish")}</button>
             </form>
           </div>
         </div>
       </aside>
-      {open && <button type="button" aria-label="Menyuni yopish" className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
+      {open && <button type="button" aria-label={t("Menyuni yopish")} className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
     </>
+  );
+}
+
+/** Interface language switch (Oʻzbekcha / Русский), remembered in a cookie. */
+export function LangSwitch({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const lang = useAdminLang();
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  return (
+    <div role="group" aria-label="Til / Язык" className={cn("mb-3 flex", pending && "opacity-60")}>
+      {ADMIN_LANGS.map((l) => (
+        <button
+          key={l}
+          type="button"
+          aria-pressed={lang === l}
+          disabled={pending}
+          onClick={() =>
+            start(async () => {
+              await setAdminLang(l);
+              router.refresh();
+            })
+          }
+          className={cn(
+            "flex-1 border px-2 py-1 text-[11px] font-bold uppercase tracking-[0.14em]",
+            tone === "dark"
+              ? lang === l
+                ? "border-white bg-white text-ink-950"
+                : "border-white/15 text-white/70 hover:bg-white/10"
+              : lang === l
+                ? "border-ink-950 bg-ink-950 text-white"
+                : "border-ink-950/15 text-ink-950/70 hover:bg-ink-950/5",
+          )}
+        >
+          {l === "uz" ? "Oʻzbekcha" : "Русский"}
+        </button>
+      ))}
+    </div>
   );
 }

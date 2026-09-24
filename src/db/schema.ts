@@ -82,17 +82,26 @@ export const auditLog = pgTable(
 
 /* ------------------------------------------------------------------ Files */
 
-export const media = pgTable("media", {
-  id: uuid().primaryKey().defaultRandom(),
-  filename: text().notNull(),
-  mime: text().notNull(),
-  size: integer().notNull(),
-  width: integer(),
-  height: integer(),
-  data: bytea().notNull(),
-  createdAt: now(),
-  uploadedBy: uuid("uploaded_by").references(() => adminUsers.id, { onDelete: "set null" }),
-});
+/**
+ * Uploaded files. The bytes live either on disk (`storagePath`, relative to
+ * MEDIA_DIR) or in the database (`data`, for hosts without a persistent disk).
+ */
+export const media = pgTable(
+  "media",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    filename: text().notNull(),
+    mime: text().notNull(),
+    size: integer().notNull(),
+    width: integer(),
+    height: integer(),
+    data: bytea(),
+    storagePath: text("storage_path"),
+    createdAt: now(),
+    uploadedBy: uuid("uploaded_by").references(() => adminUsers.id, { onDelete: "set null" }),
+  },
+  (t) => [index("media_created_idx").on(t.createdAt)],
+);
 
 /* ---------------------------------------------------------------- Content */
 
@@ -122,6 +131,8 @@ export const competitions = pgTable(
     data: jsonb().notNull(),
     createdAt: now(),
     updatedAt: now(),
+    /** Set when moved to the trash; trashed rows never reach the public site. */
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },
   (t) => [index("competitions_start_idx").on(t.startDate)],
 );
@@ -134,6 +145,8 @@ export const athletes = pgTable("athletes", {
   data: jsonb().notNull(),
   createdAt: now(),
   updatedAt: now(),
+  /** Set when moved to the trash; trashed rows never reach the public site. */
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
 
 export const news = pgTable(
@@ -146,6 +159,8 @@ export const news = pgTable(
     data: jsonb().notNull(),
     createdAt: now(),
     updatedAt: now(),
+    /** Set when moved to the trash; trashed rows never reach the public site. */
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
   },
   (t) => [index("news_date_idx").on(t.date)],
 );
@@ -165,6 +180,8 @@ export const documents = pgTable("documents", {
   data: jsonb().notNull(),
   createdAt: now(),
   updatedAt: now(),
+  /** Set when moved to the trash; trashed rows never reach the public site. */
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
 
 export const partners = pgTable("partners", {
@@ -175,6 +192,8 @@ export const partners = pgTable("partners", {
   data: jsonb().notNull(),
   createdAt: now(),
   updatedAt: now(),
+  /** Set when moved to the trash; trashed rows never reach the public site. */
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
 
 /* ------------------------------------------------------- Members & inbox */

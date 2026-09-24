@@ -3,8 +3,10 @@
 import { useActionState } from "react";
 import { loginAction, type LoginState } from "@/admin/actions/account";
 import { button, inputClass } from "@/admin/components/ui";
+import { useT } from "@/admin/i18n/client";
 
 export function LoginForm() {
+  const t = useT();
   const [state, action, pending] = useActionState<LoginState, FormData>(loginAction, {});
   return (
     <form action={action} className="space-y-5">
@@ -16,7 +18,7 @@ export function LoginForm() {
       </div>
       <div>
         <label htmlFor="password" className="mb-1.5 block text-[13px] font-semibold">
-          Parol
+          {t("Parol")}
         </label>
         <input id="password" name="password" type="password" autoComplete="current-password" required className={inputClass} />
       </div>
@@ -26,7 +28,7 @@ export function LoginForm() {
         </p>
       )}
       <button type="submit" disabled={pending} className={button("primary", "h-12 w-full")}>
-        {pending ? "Tekshirilmoqda…" : "Kirish"}
+        {pending ? t("Tekshirilmoqda…") : t("Kirish")}
       </button>
     </form>
   );

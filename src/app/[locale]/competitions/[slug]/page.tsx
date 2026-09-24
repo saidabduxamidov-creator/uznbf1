@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { MediaFrame } from "@/components/ui/MediaFrame";
+import { RichText } from "@/components/ui/RichText";
 import { getCompetition, getOrganization, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { absoluteUrl, href, routes } from "@/lib/paths";
@@ -96,11 +97,7 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
             />
             <Reveal className="mt-14">
               <h2 className="t-display-md">{p.about}</h2>
-              <div className="mt-6 space-y-5 t-lede text-bone-100/70">
-                {(l(event.body, locale) ?? []).map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
-              </div>
+              <RichText body={l(event.body, locale)} tone="dark" className="mt-6 t-lede text-bone-100/70" />
             </Reveal>
             {categories.length > 0 && (
               <Reveal className="mt-14">

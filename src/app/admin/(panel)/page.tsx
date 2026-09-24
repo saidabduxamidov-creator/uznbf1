@@ -1,14 +1,18 @@
 import Link from "next/link";
-import { count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, isNull } from "drizzle-orm";
 import { getDb, schema } from "@/db/client";
 import { actionLabel, appStatus, entityLabel, regionName, typeLabel } from "@/admin/labels";
 import { Badge, button, Card, EmptyState, fmtDateTime, PageHeader } from "@/admin/components/ui";
+import { getAdminLang, getT } from "@/admin/i18n/server";
 import { requireUser } from "@/lib/server/auth";
 
-export const metadata = { title: "Bosh panel" };
+export async function generateMetadata() {
+  return { title: (await getT())("Bosh panel") };
+}
 
 export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
   const user = await requireUser();
+  const [t, lang] = await Promise.all([getT(), getAdminLang()]);
   const denied = (await searchParams).denied;
   const db = await getDb();
   const c = async (q: Promise<Array<{ n: number }>>) => (await q)[0].n;
@@ -17,7 +21,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
     c(db.select({ n: count() }).from(schema.applications).where(eq(schema.applications.status, "new"))),
     c(db.select({ n: count() }).from(schema.members).where(eq(schema.members.status, "active"))),
     c(db.select({ n: count() }).from(schema.messages).where(eq(schema.messages.status, "new"))),
-    c(db.select({ n: count() }).from(schema.news).where(eq(schema.news.published, true))),
+    c(db.select({ n: count() }).from(schema.news).where(and(eq(schema.news.published, true), isNull(schema.news.deletedAt)))),
     c(db.select({ n: count() }).from(schema.leaders).where(eq(schema.leaders.published, true))),
     db.select().from(schema.applications).orderBy(desc(schema.applications.createdAt)).limit(6),
     db.select().from(schema.messages).orderBy(desc(schema.messages.createdAt)).limit(5),
@@ -25,19 +29,32 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
   ]);
 
   const stats = [
-    { label: "Yangi arizalar", value: newApps, href: "/admin/applications?status=new", accent: "bg-azure-500" },
-    { label: "Faol aʼzolar", value: members, href: "/admin/members", accent: "bg-verdant-500" },
-    { label: "Oʻqilmagan xabarlar", value: newMsgs, href: "/admin/messages?status=new", accent: "bg-[#f5b301]" },
-    { label: "Eʼlon qilingan yangiliklar", value: news, href: "/admin/content/news", accent: "bg-ink-950" },
+    { label: t("Yangi arizalar"), value: newApps, href: "/admin/applications?status=new", accent: "bg-azure-500" },
+    { label: t("Faol aʼzolar"), value: members, href: "/admin/members", accent: "bg-verdant-500" },
+    { label: t("Oʻqilmagan xabarlar"), value: newMsgs, href: "/admin/messages?status=new", accent: "bg-[#f5b301]" },
+    { label: t("Eʼlon qilingan yangiliklar"), value: news, href: "/admin/content/news", accent: "bg-ink-950" },
   ];
 
   return (
     <>
-      <PageHeader title={`Xush kelibsiz, ${user.name.split(" ")[0]}`} description="Federatsiya saytining boshqaruv paneli: arizalar, aʼzolar va sayt kontenti." />
+      <PageHeader
+        title={t("Xush kelibsiz, {name}", { name: user.name.split(" ")[0] })}
+        description={t("Federatsiya saytining boshqaruv paneli: arizalar, aʼzolar va sayt kontenti.")}
+        actions={
+          <>
+            <Link href="/admin/content/news/new" className={button("primary")}>
+              {t("+ Yangilik qoʻshish")}
+            </Link>
+            <Link href="/admin/content/competitions/new" className={button("secondary")}>
+              {t("+ Musobaqa qoʻshish")}
+            </Link>
+          </>
+        }
+      />
 
       {denied && (
         <p className="mb-6 border border-crimson-500/30 bg-crimson-500/5 px-4 py-3 text-[14px] text-crimson-500">
-          Bu boʻlim faqat administratorlar uchun.
+          {t("Bu boʻlim faqat administratorlar uchun.")}
         </p>
       )}
 
@@ -54,18 +71,18 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
       {leadersPublished < 5 && (
         <div className="mt-6 flex flex-col gap-3 border border-[#f5b301]/50 bg-[#f5b301]/10 p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[14px] text-[#6b4600]">
-            <b>Rahbariyat:</b> 5 lavozimdan {leadersPublished} tasi eʼlon qilingan. Ism, portret va tarjimai holni kiriting.
+            <b>{t("Rahbariyat:")}</b> {t("5 lavozimdan {n} tasi eʼlon qilingan. Ism, portret va tarjimai holni kiriting.", { n: leadersPublished })}
           </p>
           <Link href="/admin/leadership" className={button("secondary")}>
-            Rahbariyatni toʻldirish →
+            {t("Rahbariyatni toʻldirish →")}
           </Link>
         </div>
       )}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-5">
-        <Card title="Soʻnggi arizalar" className="lg:col-span-3" actions={<Link href="/admin/applications" className="text-[13px] font-semibold text-azure-700">Barchasi →</Link>}>
+        <Card title={t("Soʻnggi arizalar")} className="lg:col-span-3" actions={<Link href="/admin/applications" className="text-[13px] font-semibold text-azure-700">{t("Barchasi →")}</Link>}>
           {recentApps.length === 0 ? (
-            <EmptyState title="Hali arizalar yoʻq" text="Saytdagi aʼzolik formasi orqali yuborilgan arizalar shu yerda chiqadi." />
+            <EmptyState title={t("Hali arizalar yoʻq")} text={t("Saytdagi aʼzolik formasi orqali yuborilgan arizalar shu yerda chiqadi.")} />
           ) : (
             <ul className="divide-y divide-ink-950/[0.06]">
               {recentApps.map((a) => (
@@ -74,10 +91,10 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-semibold">{a.name}</span>
                       <span className="block text-[12px] text-stone-600">
-                        {typeLabel[a.type]} · {regionName(a.region)} · {fmtDateTime(a.createdAt)}
+                        {t(typeLabel[a.type])} · {regionName(a.region, lang)} · {fmtDateTime(a.createdAt)}
                       </span>
                     </span>
-                    <Badge tone={appStatus[a.status].tone}>{appStatus[a.status].label}</Badge>
+                    <Badge tone={appStatus[a.status].tone}>{t(appStatus[a.status].label)}</Badge>
                   </Link>
                 </li>
               ))}
@@ -85,9 +102,9 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
           )}
         </Card>
 
-        <Card title="Xabarlar" className="lg:col-span-2" actions={<Link href="/admin/messages" className="text-[13px] font-semibold text-azure-700">Barchasi →</Link>}>
+        <Card title={t("Xabarlar")} className="lg:col-span-2" actions={<Link href="/admin/messages" className="text-[13px] font-semibold text-azure-700">{t("Barchasi →")}</Link>}>
           {recentMsgs.length === 0 ? (
-            <EmptyState title="Xabarlar yoʻq" />
+            <EmptyState title={t("Xabarlar yoʻq")} />
           ) : (
             <ul className="divide-y divide-ink-950/[0.06]">
               {recentMsgs.map((m) => (
@@ -106,16 +123,24 @@ export default async function Dashboard({ searchParams }: PageProps<"/admin">) {
         </Card>
       </div>
 
-      <Card title="Soʻnggi harakatlar" className="mt-6" actions={<Link href="/admin/activity" className="text-[13px] font-semibold text-azure-700">Jurnal →</Link>}>
+      <Card title={t("Soʻnggi harakatlar")} className="mt-6" actions={<Link href="/admin/activity" className="text-[13px] font-semibold text-azure-700">{t("Jurnal →")}</Link>}>
         {activity.length === 0 ? (
-          <EmptyState title="Hali harakatlar yoʻq" />
+          <EmptyState title={t("Hali harakatlar yoʻq")} />
         ) : (
           <ul className="divide-y divide-ink-950/[0.06] text-[14px]">
             {activity.map((a) => (
               <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-2 px-5 py-3">
                 <span>
-                  <b>{a.userName ?? "Tizim"}</b> {entityLabel[a.entity] ?? a.entity} {actionLabel[a.action] ?? a.action}
-                  {a.summary && <span className="text-stone-600"> — {a.summary}</span>}
+                  {lang === "ru" ? (
+                    <>
+                      <b>{a.userName ?? t("Tizim")}</b>: {t(actionLabel[a.action] ?? a.action)} — {t(entityLabel[a.entity] ?? a.entity)}
+                    </>
+                  ) : (
+                    <>
+                      <b>{a.userName ?? t("Tizim")}</b> {t(entityLabel[a.entity] ?? a.entity)} {t(actionLabel[a.action] ?? a.action)}
+                    </>
+                  )}
+                  {a.summary && <span className="text-stone-600"> — {t(a.summary)}</span>}
                 </span>
                 <span className="text-[12px] text-stone-600">{fmtDateTime(a.createdAt)}</span>
               </li>

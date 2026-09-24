@@ -4,17 +4,21 @@ import { asc } from "drizzle-orm";
 import { getDb, schema } from "@/db/client";
 import type { Leader } from "@/content/types";
 import { Badge, Card, PageHeader } from "@/admin/components/ui";
+import { getAdminLang, getT } from "@/admin/i18n/server";
 
-export const metadata = { title: "Rahbariyat" };
+export async function generateMetadata() {
+  return { title: (await getT())("Rahbariyat") };
+}
 
 export default async function LeadershipAdmin() {
+  const [t, lang] = await Promise.all([getT(), getAdminLang()]);
   const db = await getDb();
   const rows = await db.select().from(schema.leaders).orderBy(asc(schema.leaders.sortOrder));
   return (
     <>
       <PageHeader
-        title="Rahbariyat"
-        description="Federatsiyaning 5 ta rasmiy lavozimi. Har birini oching, ism, portret va tarjimai holni kiriting, soʻng «Saytda eʼlon qilish»ni yoqing."
+        title={t("Rahbariyat")}
+        description={t("Federatsiyaning 5 ta rasmiy lavozimi. Har birini oching, ism, portret va tarjimai holni kiriting, soʻng «Saytda eʼlon qilish»ni yoqing.")}
       />
       <div className="grid gap-3">
         {rows.map((r) => {
@@ -30,13 +34,13 @@ export default async function LeadershipAdmin() {
                   )}
                 </div>
                 <div className="min-w-0 flex-1 basis-40">
-                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-azure-700">{d.title?.uz}</p>
-                  <p className="mt-1 truncate text-[17px] font-semibold">{d.name?.uz || <span className="text-stone-500">Ism kiritilmagan</span>}</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-azure-700">{d.title?.[lang] || d.title?.uz}</p>
+                  <p className="mt-1 truncate text-[17px] font-semibold">{d.name?.[lang] || d.name?.uz || <span className="text-stone-500">{t("Ism kiritilmagan")}</span>}</p>
                   <p className="mt-0.5 text-[13px] text-stone-600">
-                    {[d.portrait ? "Portret ✓" : "Portret yoʻq", d.shortBio?.uz ? "Tarjimai hol ✓" : "Tarjimai hol yoʻq"].join(" · ")}
+                    {[d.portrait ? t("Portret ✓") : t("Portret yoʻq"), d.shortBio?.uz ? t("Tarjimai hol ✓") : t("Tarjimai hol yoʻq")].join(" · ")}
                   </p>
                 </div>
-                {r.published ? <Badge tone="green">Eʼlon qilingan</Badge> : <Badge tone="amber">Tez orada</Badge>}
+                {r.published ? <Badge tone="green">{t("Eʼlon qilingan")}</Badge> : <Badge tone="amber">{t("Tez orada")}</Badge>}
                 <span className="hidden text-stone-500 transition-transform group-hover:translate-x-1 sm:inline">→</span>
               </Card>
             </Link>

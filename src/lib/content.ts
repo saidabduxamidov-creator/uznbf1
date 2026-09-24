@@ -3,16 +3,22 @@
  *
  * Reads from the database (managed in the Admin panel) and caches results
  * under the "content" tag; every Admin save invalidates that tag, so changes
- * appear on the site immediately. Unpublished records are never returned,
- * and unpublished leadership positions are returned without personal data.
+ * appear on the site immediately. Unpublished and trashed records are never
+ * returned, and unpublished leadership positions are returned without
+ * personal data.
+ *
+ * Preview: when a signed-in admin opens a record via "Preview" (Draft Mode),
+ * the single-record getters also return drafts, straight from the database.
  */
 import "server-only";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
+import { draftMode } from "next/headers";
 import { getDb, schema } from "@/db/client";
 import type { Locale } from "@/i18n/config";
 import { defaultMedia, type MediaSlots } from "@/content/media";
 import { defaultOrganization, type OrganizationSettings } from "@/content/organization";
+import { getSessionUser } from "@/lib/server/auth";
 import type {
   Athlete,
   Competition,
@@ -41,6 +47,12 @@ export function l<T>(value: Localized<T> | null | undefined, locale: Locale): T 
 const cached = <A extends unknown[], R>(key: string, fn: (...args: A) => Promise<R>) =>
   unstable_cache(fn, [key], { tags: [CONTENT_TAG], revalidate: 3600 });
 
+/** True while a signed-in admin previews drafts (Draft Mode). */
+export async function isPreview() {
+  if (!(await draftMode()).isEnabled) return false;
+  return !!(await getSessionUser());
+}
+
 /* ------------------------------------------------------------- Settings */
 
 export const getOrganization = cached("organization", async (): Promise<OrganizationSettings> => {
@@ -59,10 +71,10 @@ export const getMediaSlots = cached("media-slots", async (): Promise<MediaSlots>
 
 type LeaderRow = typeof schema.leaders.$inferSelect;
 
-function toLeader(row: LeaderRow): Leader {
+function toLeader(row: LeaderRow, preview = false): Leader {
   const data = row.data as Omit<Leader, "slug" | "role" | "order" | "placeholder">;
   const base = { ...data, slug: row.slug, role: row.role as Leader["role"], order: row.sortOrder };
-  if (row.published) return { ...base, placeholder: false };
+  if (row.published || (preview && data.name)) return { ...base, placeholder: false };
   // Vacant / not yet announced: expose only the position.
   return {
     ...base,
@@ -89,9 +101,14 @@ function toLeader(row: LeaderRow): Leader {
 export const getLeaders = cached("leaders", async () => {
   const db = await getDb();
   const rows = await db.select().from(schema.leaders).orderBy(asc(schema.leaders.sortOrder));
-  return rows.map(toLeader);
+  return rows.map((r) => toLeader(r));
 });
 export async function getLeader(slug: string) {
+  if (await isPreview()) {
+    const db = await getDb();
+    const [row] = await db.select().from(schema.leaders).where(eq(schema.leaders.slug, slug));
+    return row ? toLeader(row, true) : null;
+  }
   return (await getLeaders()).find((p) => p.slug === slug) ?? null;
 }
 export async function getLeaderByRole(role: Leader["role"]) {
@@ -105,11 +122,23 @@ export const getCompetitions = cached("competitions", async (): Promise<Competit
   const rows = await db
     .select()
     .from(schema.competitions)
-    .where(eq(schema.competitions.published, true))
+    .where(and(eq(schema.competitions.published, true), isNull(schema.competitions.deletedAt)))
     .orderBy(desc(schema.competitions.startDate));
-  return rows.map((r) => ({ ...(r.data as Competition), slug: r.slug, featured: r.featured, placeholder: false }));
+  return rows.map(toCompetition);
+});
+const toCompetition = (r: typeof schema.competitions.$inferSelect): Competition => ({
+  ...(r.data as Competition),
+  slug: r.slug,
+  featured: r.featured,
+  placeholder: false,
 });
 export async function getCompetition(slug: string) {
+  if (await isPreview()) {
+    const db = await getDb();
+    const t = schema.competitions;
+    const [row] = await db.select().from(t).where(and(eq(t.slug, slug), isNull(t.deletedAt)));
+    return row ? toCompetition(row) : null;
+  }
   return (await getCompetitions()).find((c) => c.slug === slug) ?? null;
 }
 /** The featured event, otherwise the nearest upcoming one. */
@@ -132,11 +161,18 @@ export const getAthletes = cached("athletes", async (): Promise<Athlete[]> => {
   const rows = await db
     .select()
     .from(schema.athletes)
-    .where(eq(schema.athletes.published, true))
+    .where(and(eq(schema.athletes.published, true), isNull(schema.athletes.deletedAt)))
     .orderBy(asc(schema.athletes.sortOrder), asc(schema.athletes.createdAt));
-  return rows.map((r) => ({ ...(r.data as Athlete), slug: r.slug, placeholder: false }));
+  return rows.map(toAthlete);
 });
+const toAthlete = (r: typeof schema.athletes.$inferSelect): Athlete => ({ ...(r.data as Athlete), slug: r.slug, placeholder: false });
 export async function getAthlete(slug: string) {
+  if (await isPreview()) {
+    const db = await getDb();
+    const t = schema.athletes;
+    const [row] = await db.select().from(t).where(and(eq(t.slug, slug), isNull(t.deletedAt)));
+    return row ? toAthlete(row) : null;
+  }
   return (await getAthletes()).find((a) => a.slug === slug) ?? null;
 }
 
@@ -158,11 +194,23 @@ export const getNews = cached("news", async (): Promise<NewsArticle[]> => {
   const rows = await db
     .select()
     .from(schema.news)
-    .where(eq(schema.news.published, true))
+    .where(and(eq(schema.news.published, true), isNull(schema.news.deletedAt)))
     .orderBy(desc(schema.news.date), desc(schema.news.createdAt));
-  return rows.map((r) => ({ ...(r.data as NewsArticle), slug: r.slug, date: r.date, placeholder: false }));
+  return rows.map(toArticle);
+});
+const toArticle = (r: typeof schema.news.$inferSelect): NewsArticle => ({
+  ...(r.data as NewsArticle),
+  slug: r.slug,
+  date: r.date,
+  placeholder: false,
 });
 export async function getArticle(slug: string) {
+  if (await isPreview()) {
+    const db = await getDb();
+    const t = schema.news;
+    const [row] = await db.select().from(t).where(and(eq(t.slug, slug), isNull(t.deletedAt)));
+    return row ? toArticle(row) : null;
+  }
   return (await getNews()).find((n) => n.slug === slug) ?? null;
 }
 
@@ -173,7 +221,7 @@ export const getDocuments = cached("documents", async (): Promise<FederationDocu
   const rows = await db
     .select()
     .from(schema.documents)
-    .where(eq(schema.documents.published, true))
+    .where(and(eq(schema.documents.published, true), isNull(schema.documents.deletedAt)))
     .orderBy(asc(schema.documents.sortOrder));
   return rows.map((r) => ({ ...(r.data as FederationDocument), slug: r.slug }));
 });
@@ -183,7 +231,7 @@ export const getPartners = cached("partners", async (): Promise<Partner[]> => {
   const rows = await db
     .select()
     .from(schema.partners)
-    .where(and(eq(schema.partners.published, true)))
+    .where(and(eq(schema.partners.published, true), isNull(schema.partners.deletedAt)))
     .orderBy(asc(schema.partners.sortOrder));
   return rows.map((r) => ({ ...(r.data as Partner), slug: r.slug, placeholder: false }));
 });

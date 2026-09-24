@@ -4,6 +4,7 @@ import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { NewsCard } from "@/components/news/NewsCard";
 import { TextLink } from "@/components/ui/Button";
 import { MediaFrame } from "@/components/ui/MediaFrame";
+import { RichText } from "@/components/ui/RichText";
 import { getArticle, getNews, getOrganization, l } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { resolveLocale } from "@/lib/page";
@@ -89,11 +90,10 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
               sizes="(min-width: 1520px) 1400px, 100vw"
               className="mx-auto aspect-[16/9] max-w-6xl -translate-y-0 lg:aspect-[21/9]"
             />
-            <div className="mx-auto mt-14 max-w-2xl space-y-6 text-[1.125rem] leading-[1.8] text-ink-950/80 lg:mt-20">
-              {l(article.body, locale).map((para, i) => (
-                <p key={i}>{para}</p>
-              ))}
-            </div>
+            <RichText
+              body={l(article.body, locale)}
+              className="mx-auto mt-14 max-w-2xl text-[1.125rem] leading-[1.8] text-ink-950/80 lg:mt-20"
+            />
           </div>
         </div>
       </article>

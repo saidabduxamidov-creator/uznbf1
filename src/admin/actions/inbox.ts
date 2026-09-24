@@ -7,6 +7,7 @@ import { audit } from "@/lib/server/audit";
 import { requireUser } from "@/lib/server/auth";
 import { memberFields, memberNumber } from "../memberFields";
 import { normalize, type Values } from "../fields";
+import { getT } from "../i18n/server";
 import type { ActionResult } from "./result";
 
 const APP_STATUSES: ApplicationStatus[] = ["new", "reviewing", "approved", "rejected"];
@@ -16,14 +17,15 @@ const MSG_STATUSES: MessageStatus[] = ["new", "read", "archived"];
 
 export async function setApplicationStatus(id: string, status: ApplicationStatus): Promise<ActionResult> {
   const user = await requireUser();
-  if (!APP_STATUSES.includes(status) || status === "approved") return { ok: false, error: "Notoʻgʻri holat." };
+  const t = await getT();
+  if (!APP_STATUSES.includes(status) || status === "approved") return { ok: false, error: t("Notoʻgʻri holat.") };
   const db = await getDb();
   const [row] = await db
     .update(schema.applications)
     .set({ status, reviewedBy: user.name, updatedAt: new Date() })
     .where(eq(schema.applications.id, id))
     .returning({ reference: schema.applications.reference });
-  if (!row) return { ok: false, error: "Ariza topilmadi." };
+  if (!row) return { ok: false, error: t("Ariza topilmadi.") };
   await audit(user, "status", "applications", id, `${row.reference} → ${status}`);
   return { ok: true };
 }
@@ -42,10 +44,11 @@ export async function saveApplicationNotes(id: string, notes: string): Promise<A
 /** Approves an application and registers the applicant as a member. */
 export async function approveApplication(id: string): Promise<ActionResult<{ memberId: string; number: string }>> {
   const user = await requireUser();
+  const t = await getT();
   const db = await getDb();
   const [app] = await db.select().from(schema.applications).where(eq(schema.applications.id, id));
-  if (!app) return { ok: false, error: "Ariza topilmadi." };
-  if (app.memberId) return { ok: false, error: "Bu ariza boʻyicha aʼzo allaqachon roʻyxatga olingan." };
+  if (!app) return { ok: false, error: t("Ariza topilmadi.") };
+  if (app.memberId) return { ok: false, error: t("Bu ariza boʻyicha aʼzo allaqachon roʻyxatga olingan.") };
 
   const [member] = await db
     .insert(schema.members)
@@ -74,12 +77,13 @@ export async function approveApplication(id: string): Promise<ActionResult<{ mem
 
 export async function deleteApplication(id: string): Promise<ActionResult> {
   const user = await requireUser("admin");
+  const t = await getT();
   const db = await getDb();
   const [row] = await db
     .delete(schema.applications)
     .where(eq(schema.applications.id, id))
     .returning({ reference: schema.applications.reference });
-  if (!row) return { ok: false, error: "Ariza topilmadi." };
+  if (!row) return { ok: false, error: t("Ariza topilmadi.") };
   await audit(user, "delete", "applications", id, row.reference);
   return { ok: true };
 }
@@ -88,8 +92,9 @@ export async function deleteApplication(id: string): Promise<ActionResult> {
 
 export async function saveMember(id: string | null, input: Values): Promise<ActionResult<{ id: string }>> {
   const user = await requireUser();
-  const { data, errors } = normalize(memberFields, input);
-  if (Object.keys(errors).length) return { ok: false, error: "Belgilangan maydonlarni tekshiring.", fieldErrors: errors };
+  const t = await getT();
+  const { data, errors } = normalize(memberFields, input, t);
+  if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
 
   const row = {
     type: data.type as "individual" | "collective",
@@ -110,7 +115,7 @@ export async function saveMember(id: string | null, input: Values): Promise<Acti
   let savedId = id;
   if (id) {
     const res = await db.update(schema.members).set(row).where(eq(schema.members.id, id)).returning({ id: schema.members.id });
-    if (!res.length) return { ok: false, error: "Aʼzo topilmadi." };
+    if (!res.length) return { ok: false, error: t("Aʼzo topilmadi.") };
   } else {
     const [created] = await db.insert(schema.members).values(row).returning({ id: schema.members.id });
     savedId = created.id;
@@ -121,9 +126,10 @@ export async function saveMember(id: string | null, input: Values): Promise<Acti
 
 export async function deleteMember(id: string): Promise<ActionResult> {
   const user = await requireUser("admin");
+  const t = await getT();
   const db = await getDb();
   const [row] = await db.delete(schema.members).where(eq(schema.members.id, id)).returning({ name: schema.members.name });
-  if (!row) return { ok: false, error: "Aʼzo topilmadi." };
+  if (!row) return { ok: false, error: t("Aʼzo topilmadi.") };
   await db.update(schema.applications).set({ memberId: null }).where(eq(schema.applications.memberId, id));
   await audit(user, "delete", "members", id, row.name);
   return { ok: true };
@@ -133,7 +139,8 @@ export async function deleteMember(id: string): Promise<ActionResult> {
 
 export async function setMessageStatus(id: string, status: MessageStatus): Promise<ActionResult> {
   const user = await requireUser();
-  if (!MSG_STATUSES.includes(status)) return { ok: false, error: "Notoʻgʻri holat." };
+  const t = await getT();
+  if (!MSG_STATUSES.includes(status)) return { ok: false, error: t("Notoʻgʻri holat.") };
   const db = await getDb();
   await db.update(schema.messages).set({ status }).where(eq(schema.messages.id, id));
   if (status === "archived") await audit(user, "status", "messages", id, "Arxivlandi");

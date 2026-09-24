@@ -6,7 +6,9 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
-import { getOrganization } from "@/lib/content";
+import { getT } from "@/admin/i18n/server";
+import { PreviewBanner } from "@/components/layout/PreviewBanner";
+import { getOrganization, isPreview } from "@/lib/content";
 import { getNavigation, getSearchIndex } from "@/lib/navigation";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata, metadataBase } from "@/lib/seo";
@@ -50,7 +52,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   const t = getDictionary(locale);
   const { primary, secondary } = getNavigation(locale, t);
-  const [searchIndex, org] = await Promise.all([getSearchIndex(locale, t), getOrganization()]);
+  const [searchIndex, org, preview] = await Promise.all([getSearchIndex(locale, t), getOrganization(), isPreview()]);
+  const ta = preview ? await getT() : null;
 
   return (
     <html lang={htmlLang[locale]} className={`${display.variable} ${sans.variable}`}>
@@ -89,6 +92,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </main>
           <SiteFooter locale={locale} t={t} org={org} />
         </MotionProvider>
+        {ta && <PreviewBanner label={ta("Koʻrib chiqish rejimi: qoralamalar ham koʻrinadi")} exitLabel={ta("Chiqish")} />}
       </body>
     </html>
   );

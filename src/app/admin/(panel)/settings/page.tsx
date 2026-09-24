@@ -7,12 +7,16 @@ import { Editor } from "@/admin/components/Editor";
 import { FilterTabs, PageHeader } from "@/admin/components/ui";
 import { mediaFields, organizationFields } from "@/admin/entities";
 import { toFormValues } from "@/admin/fields";
+import { getT } from "@/admin/i18n/server";
 import { requireUser } from "@/lib/server/auth";
 
-export const metadata = { title: "Sozlamalar" };
+export async function generateMetadata() {
+  return { title: (await getT())("Sozlamalar") };
+}
 
 export default async function SettingsPage({ searchParams }: PageProps<"/admin/settings">) {
   await requireUser("admin");
+  const t = await getT();
   const tab = (await searchParams).tab === "media" ? "media" : "organization";
   const db = await getDb();
   const rows = await db.select().from(schema.settings).where(eq(schema.settings.key, tab));
@@ -20,12 +24,12 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
 
   return (
     <>
-      <PageHeader title="Sozlamalar" description="Saytdagi rasmiy maʼlumotlar va bosh sahifa rasmlari." />
+      <PageHeader title={t("Sozlamalar")} description={t("Saytdagi rasmiy maʼlumotlar va bosh sahifa rasmlari.")} />
       <div className="mb-6 border border-ink-950/10 bg-white">
         <FilterTabs
           items={[
-            { label: "Tashkilot maʼlumotlari", href: "/admin/settings", active: tab === "organization" },
-            { label: "Bosh sahifa rasmlari", href: "/admin/settings?tab=media", active: tab === "media" },
+            { label: t("Tashkilot maʼlumotlari"), href: "/admin/settings", active: tab === "organization" },
+            { label: t("Bosh sahifa rasmlari"), href: "/admin/settings?tab=media", active: tab === "media" },
           ]}
         />
       </div>

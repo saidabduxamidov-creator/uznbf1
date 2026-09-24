@@ -126,17 +126,37 @@ export function FilterTabs({ items }: { items: Array<{ label: string; href: stri
   );
 }
 
-export function SearchForm({ defaultValue, placeholder, hidden }: { defaultValue?: string; placeholder: string; hidden?: Record<string, string | undefined> }) {
+export function SearchForm({
+  defaultValue,
+  placeholder,
+  hidden,
+  submitLabel,
+}: {
+  defaultValue?: string;
+  placeholder: string;
+  hidden?: Record<string, string | undefined>;
+  submitLabel: string;
+}) {
   return (
     <form className="flex gap-2 p-3" role="search">
       {Object.entries(hidden ?? {}).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
       <input name="q" defaultValue={defaultValue} placeholder={placeholder} className={cn(inputClass, "h-10 py-0")} aria-label={placeholder} />
-      <button className={button("secondary")}>Qidirish</button>
+      <button className={button("secondary")}>{submitLabel}</button>
     </form>
   );
 }
 
-export function Pagination({ page, pages, hrefFor }: { page: number; pages: number; hrefFor: (p: number) => string }) {
+export function Pagination({
+  page,
+  pages,
+  hrefFor,
+  labels,
+}: {
+  page: number;
+  pages: number;
+  hrefFor: (p: number) => string;
+  labels: { prev: string; next: string };
+}) {
   if (pages <= 1) return null;
   return (
     <div className="flex items-center justify-between gap-4 px-4 py-3 text-[13px] text-stone-600">
@@ -146,12 +166,12 @@ export function Pagination({ page, pages, hrefFor }: { page: number; pages: numb
       <div className="flex gap-2">
         {page > 1 && (
           <Link className={button("secondary", "h-8")} href={hrefFor(page - 1)}>
-            ← Oldingi
+            {labels.prev}
           </Link>
         )}
         {page < pages && (
           <Link className={button("secondary", "h-8")} href={hrefFor(page + 1)}>
-            Keyingi →
+            {labels.next}
           </Link>
         )}
       </div>

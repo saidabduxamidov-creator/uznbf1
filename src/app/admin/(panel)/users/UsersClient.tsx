@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { createUser, deleteUser, resetUserPassword, updateUser } from "@/admin/actions/account";
 import { Badge, button, inputClass } from "@/admin/components/ui";
+import { useT } from "@/admin/i18n/client";
 
 interface UserRow {
   id: string;
@@ -22,6 +23,7 @@ function generatePassword() {
 }
 
 export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
+  const t = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -30,7 +32,7 @@ export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>, success: string) =>
     start(async () => {
       const r = await fn();
-      setMsg(r.ok ? { ok: true, text: success } : { ok: false, text: r.error ?? "Xatolik" });
+      setMsg(r.ok ? { ok: true, text: success } : { ok: false, text: r.error ?? t("Xatolik") });
       if (r.ok) router.refresh();
     });
 
@@ -43,46 +45,46 @@ export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
       )}
 
       <section className="border border-ink-950/10 bg-white">
-        <h2 className="border-b border-ink-950/10 px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-950/70">Foydalanuvchilar</h2>
+        <h2 className="border-b border-ink-950/10 px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-950/70">{t("Foydalanuvchilar")}</h2>
         <ul className="divide-y divide-ink-950/[0.06]">
           {users.map((u) => (
             <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
               <div className="min-w-0">
                 <p className="font-semibold">
-                  {u.name} {u.id === me && <span className="text-[12px] font-normal text-stone-600">(siz)</span>}
+                  {u.name} {u.id === me && <span className="text-[12px] font-normal text-stone-600">{t("(siz)")}</span>}
                 </p>
                 <p className="text-[13px] text-stone-600">
-                  {u.email} · oxirgi kirish: {u.lastLoginAt ?? "—"}
+                  {u.email} · {t("oxirgi kirish:")} {u.lastLoginAt ?? "—"}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={u.role === "admin" ? "dark" : "gray"}>{u.role === "admin" ? "Administrator" : "Muharrir"}</Badge>
-                {!u.active && <Badge tone="red">Faolsiz</Badge>}
+                <Badge tone={u.role === "admin" ? "dark" : "gray"}>{u.role === "admin" ? t("Administrator") : t("Muharrir")}</Badge>
+                {!u.active && <Badge tone="red">{t("Faolsiz")}</Badge>}
                 {u.id !== me && (
                   <>
-                    <button disabled={pending} className={button("ghost", "h-8")} onClick={() => run(() => updateUser(u.id, { role: u.role === "admin" ? "editor" : "admin" }), "Rol oʻzgartirildi")}>
-                      {u.role === "admin" ? "Muharrir qilish" : "Admin qilish"}
+                    <button disabled={pending} className={button("ghost", "h-8")} onClick={() => run(() => updateUser(u.id, { role: u.role === "admin" ? "editor" : "admin" }), t("Rol oʻzgartirildi"))}>
+                      {u.role === "admin" ? t("Muharrir qilish") : t("Admin qilish")}
                     </button>
-                    <button disabled={pending} className={button("ghost", "h-8")} onClick={() => run(() => updateUser(u.id, { active: !u.active }), u.active ? "Faolsizlantirildi" : "Faollashtirildi")}>
-                      {u.active ? "Bloklash" : "Faollashtirish"}
+                    <button disabled={pending} className={button("ghost", "h-8")} onClick={() => run(() => updateUser(u.id, { active: !u.active }), u.active ? t("Faolsizlantirildi") : t("Faollashtirildi"))}>
+                      {u.active ? t("Bloklash") : t("Faollashtirish")}
                     </button>
                     <button
                       disabled={pending}
                       className={button("ghost", "h-8")}
                       onClick={() => {
                         const p = generatePassword();
-                        if (window.confirm(`Yangi vaqtinchalik parol:\n\n${p}\n\nUni foydalanuvchiga xavfsiz yoʻl bilan yetkazing. Davom etilsinmi?`))
-                          run(() => resetUserPassword(u.id, p), `Parol yangilandi: ${p}`);
+                        if (window.confirm(t("Yangi vaqtinchalik parol:\n\n{p}\n\nUni foydalanuvchiga xavfsiz yoʻl bilan yetkazing. Davom etilsinmi?", { p })))
+                          run(() => resetUserPassword(u.id, p), t("Parol yangilandi: {p}", { p }));
                       }}
                     >
-                      Parolni tiklash
+                      {t("Parolni tiklash")}
                     </button>
                     <button
                       disabled={pending}
                       className={button("ghost", "h-8 text-crimson-500")}
-                      onClick={() => window.confirm(`${u.email} oʻchirilsinmi?`) && run(() => deleteUser(u.id), "Oʻchirildi")}
+                      onClick={() => window.confirm(t("{email} oʻchirilsinmi?", { email: u.email })) && run(() => deleteUser(u.id), t("Oʻchirildi"))}
                     >
-                      Oʻchirish
+                      {t("Oʻchirish")}
                     </button>
                   </>
                 )}
@@ -93,7 +95,7 @@ export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
       </section>
 
       <section className="border border-ink-950/10 bg-white">
-        <h2 className="border-b border-ink-950/10 px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-950/70">Yangi foydalanuvchi</h2>
+        <h2 className="border-b border-ink-950/10 px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-ink-950/70">{t("Yangi foydalanuvchi")}</h2>
         <form
           className="grid gap-4 p-5 sm:grid-cols-2"
           onSubmit={(e) => {
@@ -102,11 +104,11 @@ export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
               const r = await createUser(form);
               if (r.ok) setForm({ email: "", name: "", role: "editor", password: generatePassword() });
               return r;
-            }, `Foydalanuvchi yaratildi. Vaqtinchalik parol: ${form.password}`);
+            }, t("Foydalanuvchi yaratildi. Vaqtinchalik parol: {p}", { p: form.password }));
           }}
         >
           <label className="text-[13px] font-semibold">
-            Ism
+            {t("Ism")}
             <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={`${inputClass} mt-1.5`} />
           </label>
           <label className="text-[13px] font-semibold">
@@ -114,19 +116,19 @@ export function UsersClient({ users, me }: { users: UserRow[]; me: string }) {
             <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={`${inputClass} mt-1.5`} />
           </label>
           <label className="text-[13px] font-semibold">
-            Rol
+            {t("Rol")}
             <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })} className={`${inputClass} mt-1.5`}>
-              <option value="editor">Muharrir — kontent, arizalar va aʼzolar</option>
-              <option value="admin">Administrator — hamma narsa, jumladan foydalanuvchilar</option>
+              <option value="editor">{t("Muharrir — kontent, arizalar va aʼzolar")}</option>
+              <option value="admin">{t("Administrator — hamma narsa, jumladan foydalanuvchilar")}</option>
             </select>
           </label>
           <label className="text-[13px] font-semibold">
-            Vaqtinchalik parol
+            {t("Vaqtinchalik parol")}
             <input required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className={`${inputClass} mt-1.5 font-mono`} />
           </label>
           <div className="sm:col-span-2">
             <button disabled={pending} className={button("primary")}>
-              {pending ? "Yaratilmoqda…" : "Foydalanuvchi yaratish"}
+              {pending ? t("Yaratilmoqda…") : t("Foydalanuvchi yaratish")}
             </button>
           </div>
         </form>

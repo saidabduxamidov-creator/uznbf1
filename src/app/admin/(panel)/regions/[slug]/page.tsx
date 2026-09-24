@@ -7,9 +7,11 @@ import { Editor } from "@/admin/components/Editor";
 import { PageHeader } from "@/admin/components/ui";
 import { regionFields } from "@/admin/entities";
 import { toFormValues } from "@/admin/fields";
+import { getAdminLang, getT } from "@/admin/i18n/server";
 
 export default async function EditRegion({ params }: PageProps<"/admin/regions/[slug]">) {
   const { slug } = await params;
+  const [t, lang] = await Promise.all([getT(), getAdminLang()]);
   const db = await getDb();
   const [row] = await db.select().from(schema.regions).where(eq(schema.regions.slug, slug));
   if (!row) notFound();
@@ -27,7 +29,7 @@ export default async function EditRegion({ params }: PageProps<"/admin/regions/[
   };
   return (
     <>
-      <PageHeader back={{ href: "/admin/regions", label: "Hududlar" }} title={d.name.uz} description={`Maʼmuriy markaz: ${d.center.uz}`} />
+      <PageHeader back={{ href: "/admin/regions", label: t("Hududlar") }} title={d.name[lang]} description={t("Maʼmuriy markaz: {c}", { c: d.center[lang] })} />
       <Editor fields={regionFields} initial={toFormValues(regionFields, doc)} save={saveRegion.bind(null, slug)} viewHref={`/uz/regions/${slug}`} />
     </>
   );

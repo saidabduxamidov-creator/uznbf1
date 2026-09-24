@@ -11,15 +11,17 @@ import { audit } from "@/lib/server/audit";
 import { requireUser } from "@/lib/server/auth";
 import { leaderFields, mediaFields, organizationFields, regionFields } from "../entities";
 import { normalize, type Values } from "../fields";
+import { getT } from "../i18n/server";
 import type { ActionResult } from "./result";
 
 /* ----------------------------------------------------------- Leadership */
 
 export async function saveLeader(slug: string, input: Values): Promise<ActionResult> {
   const user = await requireUser();
-  const { data, errors } = normalize(leaderFields, input);
-  if (data.published && !data.name) errors.name = "Eʼlon qilish uchun ism-sharif majburiy";
-  if (Object.keys(errors).length) return { ok: false, error: "Belgilangan maydonlarni tekshiring.", fieldErrors: errors };
+  const t = await getT();
+  const { data, errors } = normalize(leaderFields, input, t);
+  if (data.published && !data.name) errors.name = t("Eʼlon qilish uchun ism-sharif majburiy");
+  if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
 
   const { published, gallery, ...rest } = data;
   const doc = {
@@ -33,7 +35,7 @@ export async function saveLeader(slug: string, input: Values): Promise<ActionRes
     .set({ data: doc, published: !!published, updatedAt: new Date() })
     .where(eq(schema.leaders.slug, slug))
     .returning({ slug: schema.leaders.slug });
-  if (!res.length) return { ok: false, error: "Lavozim topilmadi." };
+  if (!res.length) return { ok: false, error: t("Lavozim topilmadi.") };
 
   updateTag(CONTENT_TAG);
   const name = (data.name as Record<string, string> | null)?.uz ?? "";
@@ -45,12 +47,13 @@ export async function saveLeader(slug: string, input: Values): Promise<ActionRes
 
 export async function saveRegion(slug: string, input: Values): Promise<ActionResult> {
   const user = await requireUser();
-  const { data, errors } = normalize(regionFields, input);
-  if (Object.keys(errors).length) return { ok: false, error: "Belgilangan maydonlarni tekshiring.", fieldErrors: errors };
+  const t = await getT();
+  const { data, errors } = normalize(regionFields, input, t);
+  if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
 
   const db = await getDb();
   const [row] = await db.select().from(schema.regions).where(eq(schema.regions.slug, slug));
-  if (!row) return { ok: false, error: "Hudud topilmadi." };
+  if (!row) return { ok: false, error: t("Hudud topilmadi.") };
   const current = row.data as Omit<Region, "slug">;
   const branch: Region["branch"] = data.established
     ? {
@@ -82,8 +85,9 @@ export async function saveRegion(slug: string, input: Values): Promise<ActionRes
 
 export async function saveOrganization(input: Values): Promise<ActionResult> {
   const user = await requireUser("admin");
-  const { data, errors } = normalize(organizationFields, input);
-  if (Object.keys(errors).length) return { ok: false, error: "Belgilangan maydonlarni tekshiring.", fieldErrors: errors };
+  const t = await getT();
+  const { data, errors } = normalize(organizationFields, input, t);
+  if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
 
   const value: OrganizationSettings = {
     officialName: (data.officialName as OrganizationSettings["officialName"]) ?? defaultOrganization.officialName,
@@ -105,8 +109,9 @@ export async function saveOrganization(input: Values): Promise<ActionResult> {
 
 export async function saveMediaSlots(input: Values): Promise<ActionResult> {
   const user = await requireUser();
-  const { data, errors } = normalize(mediaFields, input);
-  if (Object.keys(errors).length) return { ok: false, error: "Belgilangan maydonlarni tekshiring.", fieldErrors: errors };
+  const t = await getT();
+  const { data, errors } = normalize(mediaFields, input, t);
+  if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
   const value = { ...defaultMedia, ...data };
   const db = await getDb();
   await db
