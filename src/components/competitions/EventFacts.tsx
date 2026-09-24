@@ -11,7 +11,9 @@ export function EventFacts({
   locale,
   t,
   className,
+  layout = "grid",
 }: {
+  layout?: "grid" | "sidebar";
   event: Competition | null;
   locale: Locale;
   t: Dictionary;
@@ -29,7 +31,13 @@ export function EventFacts({
   ];
 
   return (
-    <dl className={cn("grid grid-cols-1 gap-px bg-bone-50/10 xs:grid-cols-2", className)}>
+    <dl
+      className={cn(
+        "grid gap-px bg-bone-50/10",
+        layout === "grid" ? "grid-cols-1 xs:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1",
+        className,
+      )}
+    >
       {rows.map(([label, value]) => (
         <div key={label} className="bg-ink-900 px-0 py-5 xs:px-5">
           <dt className="t-label text-stone-500">{label}</dt>
