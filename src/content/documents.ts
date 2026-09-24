@@ -1,5 +1,5 @@
 /**
- * Official documents.
+ * Default official documents (database seed). Managed in Admin → Hujjatlar.
  *
  * The Charter (Nizom) is the Federation's founding document. Upload the
  * approved file to /public/documents/ and set `file`, `format` and `date`.
@@ -7,7 +7,7 @@
  */
 import type { FederationDocument } from "./types";
 
-export const documents: FederationDocument[] = [
+export const defaultDocuments: FederationDocument[] = [
   {
     slug: "charter",
     kind: "charter",

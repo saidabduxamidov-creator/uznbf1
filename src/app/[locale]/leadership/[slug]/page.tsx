@@ -1,42 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { leaders as allLeaders } from "@/content/leadership";
 import type { Leader } from "@/content/types";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { LeaderProfileCard } from "@/components/leadership/LeaderProfileCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { TextLink } from "@/components/ui/Button";
-import { TemplateChip } from "@/components/ui/Chip";
 import { FlagRule } from "@/components/ui/FlagRule";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { Portrait } from "@/components/ui/Portrait";
-import { TemplateNotice } from "@/components/ui/TemplateNotice";
-import { getLeader, getLeaders, l } from "@/lib/content";
+import { getLeader, getLeaders, getOrganization, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { absoluteUrl, href, routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
 import { organizationSchema } from "@/lib/structured-data";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return allLeaders.map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps<"/[locale]/leadership/[slug]">) {
   const { locale, t } = await resolveLocale(params);
   const { slug } = await params;
   const leader = await getLeader(slug);
-  if (!leader) return {};
-  const title = leader.placeholder ? l(leader.title, locale) : `${l(leader.name, locale)} — ${l(leader.title, locale)}`;
+  if (!leader || leader.placeholder) return {};
+  const title = `${l(leader.name, locale)} — ${l(leader.title, locale)}`;
   return buildMetadata({
     locale,
     path: `${routes.leadership}/${slug}`,
     title,
-    description: leader.placeholder ? t.pages.leadership.lede : (l(leader.shortBio, locale) ?? undefined),
-    noindex: leader.placeholder,
+    description: l(leader.shortBio, locale) ?? t.pages.leadership.lede,
     image: leader.portrait?.src,
   });
 }
@@ -76,7 +66,9 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
   const { locale, t } = await resolveLocale(params);
   const { slug } = await params;
   const leader = await getLeader(slug);
-  if (!leader) notFound();
+  // Positions that have not been announced yet have no public profile.
+  if (!leader || leader.placeholder) notFound();
+  const org = await getOrganization();
   const all = await getLeaders();
   const others = all.filter((p) => p.slug !== slug);
   const p = t.pages.leadership;
@@ -96,7 +88,7 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
 
   return (
     <>
-      {!leader.placeholder && (
+      {(
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -105,7 +97,7 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
             jobTitle: title,
             url: absoluteUrl(`/${locale}${routes.leadership}/${slug}`),
             ...(leader.portrait ? { image: absoluteUrl(leader.portrait.src) } : {}),
-            worksFor: organizationSchema(locale),
+            worksFor: organizationSchema(locale, org),
             ...(leader.links.length ? { sameAs: leader.links.map((x) => x.url) } : {}),
           }}
         />
@@ -128,7 +120,6 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
                 media={leader.portrait}
                 locale={locale}
                 tone="dark"
-                label={t.common.portraitPending}
                 priority
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="aspect-[4/5] w-full"
@@ -140,14 +131,13 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
                   0{leader.order} / 0{all.length}
                 </span>
                 <FlagRule className="w-12" />
-                {leader.placeholder && <TemplateChip label={t.common.template} className="text-stone-400" />}
               </div>
               <p className="mt-10 t-label text-azure-400 animate-fade-up [animation-delay:80ms]">{title}</p>
               {leader.subtitle && (
                 <p className="mt-2 t-small text-stone-400 animate-fade-up [animation-delay:80ms]">{l(leader.subtitle, locale)}</p>
               )}
               <h1 className="mt-5 t-display-xl [overflow-wrap:anywhere]">
-                <span className="block overflow-hidden pb-[0.05em]">
+                <span className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.05em]">
                   <span className="block animate-line-up [animation-delay:140ms]">{name}</span>
                 </span>
               </h1>
@@ -166,7 +156,6 @@ export default async function LeaderPage({ params }: PageProps<"/[locale]/leader
                   ))}
                 </dl>
               )}
-              {leader.placeholder && <TemplateNotice text={t.common.templateNotice} className="mt-10 max-w-2xl" />}
             </div>
           </div>
         </div>

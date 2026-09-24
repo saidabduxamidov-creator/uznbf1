@@ -59,7 +59,7 @@ export function PageHero({
             size === "xl" ? "t-display-xl" : "t-display-lg",
           )}
         >
-          <span className="block overflow-hidden pb-[0.05em]">
+          <span className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.05em]">
             <span className="block animate-line-up [animation-delay:120ms]">{title}</span>
           </span>
         </h1>

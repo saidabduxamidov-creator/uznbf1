@@ -9,6 +9,7 @@ import { href, routes } from "@/lib/paths";
 
 export function NewsSection({ news, locale, t }: { news: NewsArticle[]; locale: Locale; t: Dictionary }) {
   const s = t.home.news;
+  if (news.length === 0) return null;
   const [featured, ...rest] = news;
   return (
     <section className="bg-bone-50 text-ink-950 [color-scheme:light] section-y">

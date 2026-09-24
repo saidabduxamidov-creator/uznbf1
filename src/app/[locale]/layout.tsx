@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Sans_Extra_Condensed, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
-import { htmlLang, isLocale, locales } from "@/i18n/config";
+import { htmlLang, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
+import { getOrganization } from "@/lib/content";
 import { getNavigation, getSearchIndex } from "@/lib/navigation";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata, metadataBase } from "@/lib/seo";
@@ -24,11 +25,9 @@ const sans = Inter({
   display: "swap",
 });
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
+// Content comes from the database (Admin panel), so pages render on request;
+// database reads are cached and invalidated on every Admin save.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -51,7 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   const t = getDictionary(locale);
   const { primary, secondary } = getNavigation(locale, t);
-  const searchIndex = await getSearchIndex(locale, t);
+  const [searchIndex, org] = await Promise.all([getSearchIndex(locale, t), getOrganization()]);
 
   return (
     <html lang={htmlLang[locale]} className={`${display.variable} ${sans.variable}`}>
@@ -88,7 +87,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <SiteFooter locale={locale} t={t} />
+          <SiteFooter locale={locale} t={t} org={org} />
         </MotionProvider>
       </body>
     </html>

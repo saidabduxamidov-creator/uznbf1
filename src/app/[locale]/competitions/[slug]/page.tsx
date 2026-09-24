@@ -1,25 +1,17 @@
 import { notFound } from "next/navigation";
-import { competitions as allCompetitions } from "@/content/competitions";
 import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { EventFacts } from "@/components/competitions/EventFacts";
 import { statusTone } from "@/components/competitions/EventCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { Chip, TemplateChip } from "@/components/ui/Chip";
+import { Chip } from "@/components/ui/Chip";
 import { MediaFrame } from "@/components/ui/MediaFrame";
-import { TemplateNotice } from "@/components/ui/TemplateNotice";
-import { getCompetition, l } from "@/lib/content";
+import { getCompetition, getOrganization, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { absoluteUrl, href, routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { organizationSchema } from "@/lib/structured-data";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return allCompetitions.map((c) => ({ slug: c.slug }));
-}
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/competitions/[slug]">) {
   const { locale, t } = await resolveLocale(params);
@@ -31,7 +23,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/competit
     path: `${routes.competitions}/${slug}`,
     title: l(event.name, locale) ?? t.pages.competitions.title,
     description: l(event.summary, locale) ?? t.pages.competitions.lede,
-    noindex: event.placeholder,
   });
 }
 
@@ -43,10 +34,11 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
   const p = t.pages.competitions;
   const name = l(event.name, locale) ?? t.common.tba;
   const categories = l(event.categories, locale) ?? [];
+  const org = await getOrganization();
 
   return (
     <>
-      {!event.placeholder && event.startDate && (
+      {event.startDate && (
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -58,7 +50,7 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
             ...(event.venue
               ? { location: { "@type": "Place", name: l(event.venue, locale), address: l(event.city, locale) } }
               : {}),
-            organizer: organizationSchema(locale),
+            organizer: organizationSchema(locale, org),
           }}
         />
       )}
@@ -77,10 +69,9 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
               {t.status[event.status]}
             </Chip>
             <Chip tone="muted">{t.levels[event.level].title}</Chip>
-            {event.placeholder && <TemplateChip label={t.common.template} className="text-stone-400" />}
           </div>
           <h1 className="mt-8 max-w-[18ch] t-display-xl [overflow-wrap:anywhere]">
-            <span className="block overflow-hidden pb-[0.05em]">
+            <span className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.05em]">
               <span className="block animate-line-up [animation-delay:120ms]">{name}</span>
             </span>
           </h1>
@@ -89,7 +80,6 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
               {l(event.summary, locale)}
             </p>
           )}
-          {event.placeholder && <TemplateNotice text={t.common.templateNotice} className="mt-10 max-w-2xl" />}
         </div>
       </section>
 
@@ -100,7 +90,6 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
               media={event.image}
               locale={locale}
               patternId="event-hero"
-              caption={t.common.imagePending}
               priority
               sizes="(min-width: 1024px) 58vw, 100vw"
               className="aspect-[16/10]"

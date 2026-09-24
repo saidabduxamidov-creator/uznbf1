@@ -16,7 +16,17 @@ import { NextCompetition } from "@/components/sections/NextCompetition";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { RegionsSection } from "@/components/sections/RegionsSection";
 import { Statement } from "@/components/sections/Statement";
-import { getAthletes, getLeaderByRole, getLeaders, getNews, getNextCompetition, getPartners, getRegions } from "@/lib/content";
+import {
+  getAthletes,
+  getLeaderByRole,
+  getLeaders,
+  getMediaSlots,
+  getNews,
+  getNextCompetition,
+  getOrganization,
+  getPartners,
+  getRegions,
+} from "@/lib/content";
 import { organizationSchema } from "@/lib/structured-data";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -24,7 +34,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  const [leaders, athletes, regions, news, partners, next, headCoach] = await Promise.all([
+  const [leaders, athletes, regions, news, partners, next, headCoach, photos, org] = await Promise.all([
     getLeaders(),
     getAthletes(),
     getRegions(),
@@ -32,14 +42,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     getPartners(),
     getNextCompetition(),
     getLeaderByRole("head-coach"),
+    getMediaSlots(),
+    getOrganization(),
   ]);
 
   return (
     <>
-      <JsonLd data={organizationSchema(locale)} />
-      <Hero locale={locale} t={t} />
+      <JsonLd data={organizationSchema(locale, org)} />
+      <Hero locale={locale} t={t} photo={photos.hero} />
       <Mission locale={locale} t={t} />
-      <Statement locale={locale} t={t} />
+      <Statement locale={locale} t={t} photo={photos.statement} />
       <NextCompetition event={next} locale={locale} t={t} />
       <CompetitionLevels locale={locale} t={t} />
       <LeadershipSection leaders={leaders} locale={locale} t={t} />
@@ -50,7 +62,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <EducationSection locale={locale} t={t} />
       <NewsSection news={news} locale={locale} t={t} />
       <PartnersSection partners={partners} locale={locale} t={t} />
-      <FinalCta locale={locale} t={t} />
+      <FinalCta locale={locale} t={t} photo={photos.finalCta} />
     </>
   );
 }

@@ -60,30 +60,31 @@ export default async function DocumentsPage({ params }: PageProps<"/[locale]/doc
                         </div>
                       </div>
                       <dl className="grid grid-cols-2 gap-4 t-small md:col-span-3">
-                        <div>
-                          <dt className="t-label text-stone-600">{t.common.languages}</dt>
-                          <dd className="mt-1.5">
-                            {d.languages.length ? d.languages.map((x) => localeLabel[x].short).join(" · ") : "—"}
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className="t-label text-stone-600">{t.common.date}</dt>
-                          <dd className="mt-1.5">{formatDate(d.date, locale) ?? "—"}</dd>
-                        </div>
+                        {d.file && d.languages.length > 0 && (
+                          <div>
+                            <dt className="t-label text-stone-600">{t.common.languages}</dt>
+                            <dd className="mt-1.5">{d.languages.map((x) => localeLabel[x].short).join(" · ")}</dd>
+                          </div>
+                        )}
+                        {d.date && (
+                          <div>
+                            <dt className="t-label text-stone-600">{t.common.date}</dt>
+                            <dd className="mt-1.5">{formatDate(d.date, locale)}</dd>
+                          </div>
+                        )}
                       </dl>
                       <div className="md:col-span-2 md:justify-self-end">
                         {d.file ? (
                           <a
-                            href={d.file}
-                            download
+                            href={`${d.file}?download=1`}
                             className="inline-flex h-11 items-center gap-3 border border-ink-950 px-4 t-nav font-semibold transition-colors hover:bg-ink-950 hover:text-bone-50"
                           >
                             <DownloadIcon size={16} />
                             {t.common.download} {d.format}
                           </a>
                         ) : (
-                          <span className="inline-flex h-11 items-center border border-dashed border-ink-950/25 px-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-stone-600">
-                            {t.common.fileSoon}
+                          <span className="inline-flex h-11 items-center border border-ink-950/15 px-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-stone-600">
+                            {p.soon}
                           </span>
                         )}
                       </div>

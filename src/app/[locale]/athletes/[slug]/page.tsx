@@ -1,21 +1,12 @@
 import { notFound } from "next/navigation";
-import { athletes as allAthletes } from "@/content/athletes";
 import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { TemplateChip } from "@/components/ui/Chip";
 import { Portrait } from "@/components/ui/Portrait";
-import { TemplateNotice } from "@/components/ui/TemplateNotice";
 import { getAthlete, getRegion, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return allAthletes.map((a) => ({ slug: a.slug }));
-}
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/athletes/[slug]">) {
   const { locale, t } = await resolveLocale(params);
@@ -27,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/athletes
     path: `${routes.athletes}/${slug}`,
     title: l(a.name, locale) ?? t.home.athletes.profile,
     description: t.pages.athletes.lede,
-    noindex: a.placeholder,
   });
 }
 
@@ -63,7 +53,6 @@ export default async function AthletePage({ params }: PageProps<"/[locale]/athle
               media={athlete.portrait}
               locale={locale}
               tone="dark"
-              label={t.common.portraitPending}
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="aspect-[3/4] w-full animate-fade-in lg:col-span-5"
@@ -74,10 +63,9 @@ export default async function AthletePage({ params }: PageProps<"/[locale]/athle
                   <span aria-hidden className="h-px w-6 bg-azure-500" />
                   {t.home.athletes.profile}
                 </p>
-                {athlete.placeholder && <TemplateChip label={t.common.template} className="text-stone-400" />}
               </div>
               <h1 className="mt-6 t-display-xl [overflow-wrap:anywhere]">
-                <span className="block overflow-hidden pb-[0.05em]">
+                <span className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.05em]">
                   <span className="block animate-line-up [animation-delay:120ms]">{name}</span>
                 </span>
               </h1>
@@ -89,7 +77,6 @@ export default async function AthletePage({ params }: PageProps<"/[locale]/athle
                   </div>
                 ))}
               </dl>
-              {athlete.placeholder && <TemplateNotice text={t.common.templateNotice} className="mt-10 max-w-xl" />}
             </div>
           </div>
         </div>

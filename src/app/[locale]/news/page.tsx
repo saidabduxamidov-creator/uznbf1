@@ -27,6 +27,7 @@ export default async function NewsPage({ params }: PageProps<"/[locale]/news">) 
       <section className="bg-bone-50 text-ink-950 [color-scheme:light] section-y">
         <div className="shell">
           <h2 className="sr-only">{t.home.news.title}</h2>
+          {!featured && <p className="border-y border-ink-950/10 py-12 t-lede text-ink-950/60">{t.home.news.empty}</p>}
           {featured && (
             <Reveal>
               <NewsCard article={featured} locale={locale} t={t} featured />

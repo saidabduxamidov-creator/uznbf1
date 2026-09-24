@@ -7,28 +7,24 @@ import { GirihPattern, Octagram } from "./Motifs";
 /**
  * Art-directed image slot.
  * With a MediaAsset: optimised responsive image.
- * Without: a designed placeholder (lit surface, girih texture, caption) so
+ * Without: a designed placeholder (lit surface, girih texture) so
  * layouts read as intentional until real photography is supplied.
  */
 export function MediaFrame({
   media,
   locale,
-  caption,
   className,
   sizes = "100vw",
   priority = false,
   tone = "dark",
-  index,
   patternId,
 }: {
   media: MediaAsset | null;
   locale: Locale;
-  caption?: string;
   className?: string;
   sizes?: string;
   priority?: boolean;
   tone?: "dark" | "light";
-  index?: string;
   patternId: string;
 }) {
   if (media) {
@@ -50,8 +46,7 @@ export function MediaFrame({
   const dark = tone === "dark";
   return (
     <div
-      role="img"
-      aria-label={caption}
+      aria-hidden
       className={cn(
         "relative overflow-hidden",
         dark ? "bg-ink-850 text-bone-50" : "bg-bone-200 text-ink-950",
@@ -74,27 +69,6 @@ export function MediaFrame({
           dark ? "opacity-[0.12]" : "opacity-[0.14]",
         )}
       />
-      {index && (
-        <span
-          aria-hidden
-          className={cn(
-            "absolute left-5 top-4 font-display text-5xl font-extrabold leading-none tabular",
-            dark ? "text-bone-50/15" : "text-ink-950/15",
-          )}
-        >
-          {index}
-        </span>
-      )}
-      {caption && (
-        <span
-          className={cn(
-            "absolute bottom-4 left-5 right-5 text-[0.62rem] font-medium uppercase tracking-[0.2em]",
-            dark ? "text-bone-50/35" : "text-ink-950/40",
-          )}
-        >
-          {caption}
-        </span>
-      )}
     </div>
   );
 }

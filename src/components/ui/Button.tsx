@@ -26,8 +26,8 @@ const variants: Record<Variant, Record<Tone, string>> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-13 px-7 gap-4",
-  sm: "h-10 px-4.5 gap-3",
+  md: "min-h-13 py-3 px-7 gap-4",
+  sm: "min-h-10 py-2 px-4.5 gap-3",
 };
 
 export function buttonClass({
@@ -37,7 +37,7 @@ export function buttonClass({
   className,
 }: { variant?: Variant; tone?: Tone; size?: Size; className?: string } = {}) {
   return cn(
-    "group/btn inline-flex shrink-0 items-center justify-center whitespace-nowrap t-nav font-semibold",
+    "group/btn inline-flex max-w-full shrink items-center justify-center text-center t-nav font-semibold sm:shrink-0 sm:whitespace-nowrap",
     "transition-[background-color,border-color,color] duration-300 ease-out",
     "disabled:pointer-events-none disabled:opacity-50",
     variants[variant][tone],

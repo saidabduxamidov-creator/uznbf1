@@ -34,17 +34,3 @@ export function Chip({
     </span>
   );
 }
-
-/** Marks template records so they are never mistaken for official content. */
-export function TemplateChip({ label, className }: { label: string; className?: string }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex h-6 items-center border border-dashed border-current/40 px-2 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.18em] opacity-70",
-        className,
-      )}
-    >
-      {label}
-    </span>
-  );
-}

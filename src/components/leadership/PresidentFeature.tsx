@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Leader } from "@/content/types";
-import { TemplateChip } from "@/components/ui/Chip";
 import { FlagRule } from "@/components/ui/FlagRule";
 import { ArrowRight } from "@/components/ui/icons";
 import { Octagram } from "@/components/ui/Motifs";
@@ -31,7 +30,8 @@ export function PresidentFeature({
   headingLevel?: "h2" | "h3";
 }) {
   const p = t.pages.leadership;
-  const name = l(leader.name, locale) ?? l(leader.title, locale);
+  const vacant = leader.placeholder;
+  const name = l(leader.name, locale);
   const achievements = l(leader.achievements, locale)?.slice(0, 2) ?? [];
   const responsibilities = l(leader.responsibilities, locale)?.slice(0, 2) ?? [];
 
@@ -53,9 +53,8 @@ export function PresidentFeature({
             media={leader.portrait}
             locale={locale}
             tone="dark"
-            label={t.common.portraitPending}
             sizes="(min-width: 1520px) 600px, (min-width: 768px) 42vw, 100vw"
-            className="aspect-[4/5] w-full md:aspect-auto md:h-full md:min-h-[38rem] lg:min-h-[46rem]"
+            className="aspect-[4/5] w-full md:aspect-auto md:h-full md:min-h-[30rem] lg:min-h-[36rem]"
           />
           <FlagHoverLine />
         </div>
@@ -69,21 +68,27 @@ export function PresidentFeature({
               0{leader.order} / 0{total}
             </span>
             <FlagRule className="w-12" />
-            {leader.placeholder && <TemplateChip label={t.common.template} className="text-stone-400" />}
           </div>
 
           <p className="mt-10 t-label text-azure-400 lg:mt-14">{l(leader.title, locale)}</p>
           {leader.subtitle && <p className="mt-2 t-small text-stone-400">{l(leader.subtitle, locale)}</p>}
-          <H className="mt-5 t-display-lg [overflow-wrap:anywhere]">
-            <Link
-              href={href(locale, `${routes.leadership}/${leader.slug}`)}
-              className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
-            >
-              {name}
-            </Link>
-          </H>
+          {vacant || !name ? (
+            <>
+              <H className="mt-5 t-display-lg text-bone-50/35">{t.home.leadership.vacant}</H>
+              <p className="mt-8 max-w-xl t-body text-bone-100/55">{t.home.leadership.vacantText}</p>
+            </>
+          ) : (
+            <H className="mt-5 t-display-lg [overflow-wrap:anywhere]">
+              <Link
+                href={href(locale, `${routes.leadership}/${leader.slug}`)}
+                className="after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none"
+              >
+                {name}
+              </Link>
+            </H>
+          )}
 
-          {leader.shortBio && (
+          {!vacant && leader.shortBio && (
             <p className="mt-8 max-w-2xl t-lede text-bone-100/75">{l(leader.shortBio, locale)}</p>
           )}
 
@@ -98,12 +103,14 @@ export function PresidentFeature({
             </dl>
           )}
 
-          <span className="mt-12 inline-flex items-center gap-3 self-start t-nav font-semibold lg:mt-auto lg:pt-14">
-            <span className="border-b border-bone-50/30 pb-1.5 transition-colors duration-300 group-hover:border-azure-500">
-              {t.common.viewFullProfile}
+          {!vacant && (
+            <span className="mt-12 inline-flex items-center gap-3 self-start t-nav font-semibold lg:mt-auto lg:pt-14">
+              <span className="border-b border-bone-50/30 pb-1.5 transition-colors duration-300 group-hover:border-azure-500">
+                {t.common.viewFullProfile}
+              </span>
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </span>
-            <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </span>
+          )}
         </div>
       </div>
       <span

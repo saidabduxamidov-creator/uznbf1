@@ -42,9 +42,9 @@ export async function getSearchIndex(locale: Locale, t: Dictionary): Promise<Sea
     group: t.search.groups.regions,
   }));
 
-  const leaders = (await getLeaders()).map((x) => ({
-    title: l(x.title, locale),
-    description: x.placeholder ? undefined : (l(x.name, locale) ?? undefined),
+  const leaders = (await getLeaders()).filter((x) => !x.placeholder).map((x) => ({
+    title: l(x.name, locale) ?? l(x.title, locale),
+    description: l(x.title, locale),
     href: href(locale, `${routes.leadership}/${x.slug}`),
     group: t.search.groups.leadership,
   }));

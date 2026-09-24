@@ -114,22 +114,27 @@ export function UzbekistanMap({
                 {labels.center}: <span className="text-stone-300">{current.center}</span>
               </p>
               <h3 className="mt-4 t-display-md">{current.name}</h3>
-              <dl className="mt-8 grid grid-cols-2 gap-px bg-bone-50/10">
-                {(
-                  [
-                    [labels.representative, current.representative],
-                    [labels.clubs, current.clubs],
-                    [labels.athletes, current.athletes],
-                    [labels.events, current.events],
-                  ] as const
-                ).map(([k, v]) => (
-                  <div key={k} className="bg-ink-950 py-4 pr-4">
-                    <dt className="text-[0.66rem] uppercase tracking-[0.16em] text-stone-500">{k}</dt>
-                    <dd className="mt-1.5 text-lg text-bone-50 tabular">{v ?? "—"}</dd>
-                  </div>
-                ))}
-              </dl>
-              {!current.established && <p className="mt-6 t-small text-stone-400">{labels.branchPending}</p>}
+              {current.established ? (
+                <dl className="mt-8 grid grid-cols-2 gap-px bg-bone-50/10">
+                  {(
+                    [
+                      [labels.representative, current.representative],
+                      [labels.clubs, current.clubs],
+                      [labels.athletes, current.athletes],
+                      [labels.events, current.events],
+                    ] as const
+                  )
+                    .filter(([, v]) => v != null && v !== "")
+                    .map(([k, v]) => (
+                      <div key={k} className="bg-ink-950 py-4 pr-4">
+                        <dt className="text-[0.66rem] uppercase tracking-[0.16em] text-stone-500">{k}</dt>
+                        <dd className="mt-1.5 text-lg text-bone-50 tabular">{v}</dd>
+                      </div>
+                    ))}
+                </dl>
+              ) : (
+                <p className="mt-6 max-w-sm t-small text-stone-400">{labels.branchPending}</p>
+              )}
               <Link
                 href={current.href}
                 className="mt-6 inline-flex items-center gap-2 t-nav font-semibold text-bone-50 hover:text-azure-400"

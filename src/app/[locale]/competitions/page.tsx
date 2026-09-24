@@ -32,6 +32,7 @@ export default async function CompetitionsPage({ params }: PageProps<"/[locale]/
       />
       <NextCompetition event={next} locale={locale} t={t} />
 
+      {events.length > 0 && (
       <section className="bg-ink-900 pt-[var(--section-y)]">
         <div className="shell flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -56,6 +57,7 @@ export default async function CompetitionsPage({ params }: PageProps<"/[locale]/
           )}
         </div>
       </section>
+      )}
 
       <section className="bg-ink-900 pt-[var(--section-y)]">
         <div className="shell">

@@ -1,4 +1,4 @@
-import { organization } from "@/content/organization";
+import { getOrganization } from "@/lib/content";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -15,14 +15,17 @@ export default async function ContactPage({ params, searchParams }: PageProps<"/
   const { locale, t } = await resolveLocale(params);
   const topic = (await searchParams).topic;
   const p = t.pages.contact;
-  const hasChannels = organization.contact.email || organization.contact.phone;
-
+  const org = await getOrganization();
+  const hasChannels = org.email || org.phone;
   const rows: Array<[string, React.ReactNode]> = [
-    [t.footer.officialName, <span key="n" className="space-y-1"><span className="block">{organization.officialName.uz}</span><span className="block text-ink-950/60">{organization.officialName.en}</span></span>],
-    [t.footer.address, organization.address?.[locale] ?? <span className="text-stone-600">{t.common.pendingCharter}</span>],
-    [t.footer.email, organization.contact.email ? <a href={`mailto:${organization.contact.email}`} className="hover:text-azure-700">{organization.contact.email}</a> : <span className="text-stone-600">{t.common.tba}</span>],
-    [t.footer.phone, organization.contact.phone ? <a href={`tel:${organization.contact.phone.replace(/\s/g, "")}`} className="hover:text-azure-700">{organization.contact.phone}</a> : <span className="text-stone-600">{t.common.tba}</span>],
+    [t.footer.officialName, org.officialName[locale]],
   ];
+  if (org.address) rows.push([t.footer.address, org.address[locale]]);
+  if (org.email)
+    rows.push([t.footer.email, <a key="e" href={`mailto:${org.email}`} className="break-all hover:text-azure-700">{org.email}</a>]);
+  if (org.phone)
+    rows.push([t.footer.phone, <a key="p" href={`tel:${org.phone.replace(/\s/g, "")}`} className="hover:text-azure-700">{org.phone}</a>]);
+
 
   return (
     <>

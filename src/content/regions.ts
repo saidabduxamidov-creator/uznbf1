@@ -18,7 +18,7 @@ const r = (
   branch: null,
 });
 
-export const regions: Region[] = [
+export const defaultRegions: Region[] = [
   r("karakalpakstan", ["Qoraqalpogʻiston Respublikasi", "Республика Каракалпакстан", "Republic of Karakalpakstan"], ["Nukus", "Нукус", "Nukus"]),
   r("andijan", ["Andijon viloyati", "Андижанская область", "Andijan Region"], ["Andijon", "Андижан", "Andijan"]),
   r("bukhara", ["Buxoro viloyati", "Бухарская область", "Bukhara Region"], ["Buxoro", "Бухара", "Bukhara"]),

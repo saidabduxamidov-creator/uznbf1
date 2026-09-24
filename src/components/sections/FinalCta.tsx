@@ -1,15 +1,14 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { media } from "@/content/media";
+import type { MediaAsset } from "@/content/types";
 import Image from "next/image";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { GlobeMotif, Octagram } from "@/components/ui/Motifs";
 import { href, routes } from "@/lib/paths";
 
-export function FinalCta({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function FinalCta({ locale, t, photo }: { locale: Locale; t: Dictionary; photo: MediaAsset | null }) {
   const s = t.home.final;
-  const photo = media.finalCta;
   return (
     <section className="grain relative isolate overflow-hidden bg-ink-950 py-[clamp(6rem,14vw,13rem)]">
       <div aria-hidden className="absolute inset-0 -z-10">

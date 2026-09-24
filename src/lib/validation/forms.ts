@@ -4,7 +4,7 @@
  * `forms.errors`, resolved to the visitor's language in the UI.
  */
 import { z } from "zod";
-import { regions } from "@/content/regions";
+import { defaultRegions as regions } from "@/content/regions";
 
 export type ErrorKey = "required" | "email" | "phone" | "date" | "age" | "consent" | "tooLong";
 

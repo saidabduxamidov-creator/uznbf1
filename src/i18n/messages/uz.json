@@ -130,13 +130,18 @@
         "ham ortiq."
       ],
       "text": "Tabiiy bodibilding — bu yillar davomidagi tayyorgarlik, intizom va oʻz tanasiga hurmat. Bu natija halol mehnat bilan qoʻlga kiritiladigan sport.",
-      "caption": "Mashgʻulot · Tayyorgarlik · Sahna"
+      "caption": "Mashgʻulot · Tayyorgarlik · Sahna",
+      "values": [
+        "Intizom",
+        "Salomatlik",
+        "Halollik"
+      ]
     },
     "next": {
       "label": "02 / Musobaqalar",
       "title": "Navbatdagi musobaqa",
       "emptyTitle": "Navbatdagi musobaqalar eʼlon qilinadi",
-      "emptyText": "Federatsiyaning musobaqalar taqvimi shu yerda eʼlon qilinadi. Sanalar, oʻtkazilish joyi va roʻyxatdan oʻtish tartibi rasmiy ravishda maʼlum qilinadi.",
+      "emptyText": "Sanalar, oʻtkazilish joylari va roʻyxatdan oʻtish tartibi shu yerda eʼlon qilinadi. Birinchilardan boʻlib xabardor boʻlish uchun Federatsiyaga aʼzo boʻling.",
       "fields": {
         "name": "Musobaqa",
         "date": "Sana",
@@ -166,7 +171,9 @@
         "rahbariyati"
       ],
       "lede": "Federatsiya rahbariyati Nizomga muvofiq shakllantiriladi. Profillar rasmiy tasdiqlanganidan soʻng eʼlon qilinadi.",
-      "cta": "Rahbariyat bilan tanishing"
+      "cta": "Rahbariyat bilan tanishing",
+      "vacant": "Tez orada eʼlon qilinadi",
+      "vacantText": "Ism-sharifi va tarjimai holi rasmiy tasdiqlangandan soʻng eʼlon qilinadi."
     },
     "athletes": {
       "label": "03 / Sportchilar",
@@ -177,7 +184,10 @@
       "lede": "Federatsiya sportchilarining profillari — toifalar, hududlar, murabbiylar va musobaqa natijalari.",
       "cta": "Sportchilar bilan tanishing",
       "profile": "Sportchi profili",
-      "nameTba": "Ismi eʼlon qilinadi"
+      "nameTba": "Ismi eʼlon qilinadi",
+      "emptyTitle": "Birinchi sportchilarimiz tez orada",
+      "emptyText": "Federatsiya sportchilarining profillari, natijalari va yutuqlari shu yerda eʼlon qilinadi. Sportchi sifatida roʻyxatdan oʻtish uchun aʼzolikka ariza topshiring.",
+      "emptyCta": "Sportchi sifatida ariza topshirish"
     },
     "membership": {
       "label": "04 / Aʼzolik",
@@ -210,11 +220,10 @@
           "text": "Arizachiga aʼzolikka qabul qilish toʻgʻrisidagi qaror maʼlum qilinadi."
         },
         {
-          "title": "Aʼzo imkoniyatlari",
-          "text": "Aʼzolar Federatsiya maʼlumotlari va raqamli xizmatlaridan foydalanadi."
+          "title": "Aʼzo boʻlasiz",
+          "text": "Federatsiya aʼzosi sifatida uning sport va taʼlim tadbirlarida ishtirok etasiz."
         }
       ],
-      "platformNote": "Onlayn ariza va aʼzo profili ushbu veb-saytning xizmatlaridir. Aʼzolikka qabul qilish Nizomda belgilangan tartibda amalga oshiriladi.",
       "cta": "Aʼzolikka ariza topshirish"
     },
     "benefits": {
@@ -289,7 +298,8 @@
     "news": {
       "label": "Soʻnggi yangiliklar",
       "title": "Yangiliklar",
-      "cta": "Barcha yangiliklar"
+      "cta": "Barcha yangiliklar",
+      "empty": "Federatsiya yangiliklari tez orada shu yerda eʼlon qilinadi."
     },
     "partners": {
       "label": "Hamkorlar",
@@ -299,7 +309,8 @@
       ],
       "lede": "Federatsiya oʻz maqsadlariga hamfikr tashkilotlar bilan hamkorlikka ochiq.",
       "slot": "Hamkor",
-      "cta": "Hamkor boʻlish"
+      "cta": "Hamkor boʻlish",
+      "emptyText": "Tabiiy bodibildingni rivojlantirishda hamkorlik qilishni istagan tashkilotlar bilan bogʻlanishga tayyormiz."
     },
     "final": {
       "title": [
@@ -387,7 +398,7 @@
       "lede": "Oʻzbekiston tabiiy bodibilding federatsiyasining rasmiy musobaqalari va tadbirlari.",
       "levelsTitle": "Tadbir turlari",
       "listTitle": "Tadbirlar",
-      "empty": "Hozircha tadbirlar eʼlon qilinmagan.",
+      "empty": "Musobaqalar taqvimi tez orada eʼlon qilinadi.",
       "details": "Tadbir tafsilotlari",
       "about": "Tadbir haqida",
       "categories": "Toifalar",
@@ -425,7 +436,7 @@
       "lede": "Oʻzbekiston Respublikasi boʻylab Federatsiyaning hududiy boʻlinmalari.",
       "listTitle": "Barcha hududlar",
       "branchTitle": "Hududiy boʻlinma",
-      "notEstablished": "Ushbu hududiy boʻlinma haqidagi maʼlumot u rasman tashkil etilganidan soʻng eʼlon qilinadi.",
+      "notEstablished": "Ushbu hududdagi Federatsiya vakolatxonasi haqidagi maʼlumotlar tez orada eʼlon qilinadi.",
       "contactTitle": "Hududiy aloqa",
       "clubsTitle": "Klublar",
       "athletesTitle": "Sportchilar",
@@ -457,7 +468,8 @@
       "title": "Hujjatlar",
       "lede": "Federatsiya Nizomi va rasmiy hujjatlari.",
       "charterBadge": "Taʼsis hujjati",
-      "note": "Hujjatlar rasmiy tasdiqlangan tahrirda eʼlon qilinadi."
+      "note": "Hujjatlar rasmiy tasdiqlangan tahrirda eʼlon qilinadi.",
+      "soon": "Tez orada"
     },
     "contact": {
       "label": "Bogʻlanish",
@@ -472,7 +484,6 @@
       "label": "Huquqiy maʼlumot",
       "title": "Maxfiylik siyosati",
       "lede": "Federatsiya ushbu veb-sayt orqali taqdim etilgan shaxsga doir maʼlumotlarga qanday ishlov berishi.",
-      "draft": "Loyiha — Federatsiya tomonidan koʻrib chiqilishi va tasdiqlanishi lozim.",
       "sections": [
         {
           "title": "Biz kimmiz",

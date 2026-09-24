@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { organization } from "@/content/organization";
+import { brand } from "@/content/organization";
+import { getOrganization } from "@/lib/content";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -20,7 +21,7 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
   const { locale, t } = await resolveLocale(params);
   const p = t.pages.federation;
 
-  const pending = <span className="text-stone-600">{t.common.pendingCharter}</span>;
+  const org = await getOrganization();
 
   return (
     <>
@@ -39,7 +40,7 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
           <div className="lg:col-span-4">
             <SectionLabel tone="light">{p.identityTitle}</SectionLabel>
             <p className="mt-8 font-display text-[clamp(5rem,14vw,11rem)] font-extrabold leading-[0.8] tabular">
-              {organization.established}
+              {brand.established}
             </p>
             <p className="mt-4 t-label text-stone-600">{p.established}</p>
           </div>
@@ -50,26 +51,27 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
                 {(["uz", "ru", "en"] as const).map((l) => (
                   <p key={l} lang={l} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="w-7 shrink-0 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-azure-700">{l}</span>
-                    <span className="text-lg text-ink-950">{organization.officialName[l]}</span>
-                    {!organization.officialNameVerified[l] && (
-                      <span className="text-[0.66rem] uppercase tracking-[0.14em] text-stone-600">({t.common.pendingCharter})</span>
-                    )}
+                    <span className="text-lg text-ink-950">{org.officialName[l]}</span>
                   </p>
                 ))}
                 <p className="flex items-baseline gap-3">
                   <span className="w-7 shrink-0" />
-                  <span className="font-display text-2xl font-extrabold tracking-[0.04em]">{organization.shortName}</span>
+                  <span className="font-display text-2xl font-extrabold tracking-[0.04em]">{brand.shortName}</span>
                 </p>
               </dd>
             </div>
-            <div className="grid gap-3 py-7 sm:grid-cols-3 sm:gap-6">
-              <dt className="t-label text-stone-600">{p.legalForm}</dt>
-              <dd className="text-lg sm:col-span-2">{organization.legalForm?.[locale] ?? pending}</dd>
-            </div>
-            <div className="grid gap-3 py-7 sm:grid-cols-3 sm:gap-6">
-              <dt className="t-label text-stone-600">{p.address}</dt>
-              <dd className="text-lg sm:col-span-2">{organization.address?.[locale] ?? pending}</dd>
-            </div>
+            {org.legalForm && (
+              <div className="grid gap-3 py-7 sm:grid-cols-3 sm:gap-6">
+                <dt className="t-label text-stone-600">{p.legalForm}</dt>
+                <dd className="text-lg sm:col-span-2">{org.legalForm[locale]}</dd>
+              </div>
+            )}
+            {org.address && (
+              <div className="grid gap-3 py-7 sm:grid-cols-3 sm:gap-6">
+                <dt className="t-label text-stone-600">{p.address}</dt>
+                <dd className="text-lg sm:col-span-2">{org.address[locale]}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </section>

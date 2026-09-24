@@ -58,7 +58,7 @@ export function LineReveal({
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
     >
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
+        <span key={i} className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.06em] -mb-[0.06em]">
           <m.span
             className={`block ${lineClassName ?? ""}`}
             custom={i}

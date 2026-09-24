@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Athlete, Region } from "@/content/types";
-import { TemplateChip } from "@/components/ui/Chip";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Portrait } from "@/components/ui/Portrait";
 import { l } from "@/lib/content";
@@ -30,7 +29,6 @@ export function AthleteCard({
           media={athlete.portrait}
           locale={locale}
           tone="dark"
-          label={t.common.portraitPending}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 75vw"
           className="aspect-[3/4]"
         />
@@ -43,7 +41,6 @@ export function AthleteCard({
       </div>
       <div className="mt-5 flex items-center justify-between gap-3">
         <p className="t-label text-stone-500">{s.profile}</p>
-        {athlete.placeholder && <TemplateChip label={t.common.template} className="text-stone-500" />}
       </div>
       <h3 className="mt-3 flex items-start justify-between gap-3 t-display-sm">
         <Link

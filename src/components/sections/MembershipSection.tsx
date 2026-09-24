@@ -38,8 +38,7 @@ export function MembershipSection({ locale, t }: { locale: Locale; t: Dictionary
           <ProcessSteps steps={s.steps} />
         </div>
 
-        <Reveal className="mt-16 flex flex-col gap-8 border-t border-bone-50/10 pt-10 lg:mt-20 lg:flex-row lg:items-center lg:justify-between">
-          <p className="max-w-2xl t-small text-stone-400">{s.platformNote}</p>
+        <Reveal className="mt-16 flex border-t border-bone-50/10 pt-10 lg:mt-20 lg:justify-end">
           <ButtonLink href={href(locale, routes.membershipApply)}>{s.cta}</ButtonLink>
         </Reveal>
       </div>

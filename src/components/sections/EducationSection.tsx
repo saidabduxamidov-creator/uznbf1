@@ -35,7 +35,6 @@ export function EducationSection({ locale, t, intro = true }: { locale: Locale; 
                 </span>
                 <h3 className="mt-auto pt-10 t-display-sm">{item.title}</h3>
                 <p className="mt-3 t-small text-ink-950/60">{item.text}</p>
-                <span className="mt-6 t-label text-stone-600">{t.status.tba}</span>
               </Reveal>
             </li>
           ))}

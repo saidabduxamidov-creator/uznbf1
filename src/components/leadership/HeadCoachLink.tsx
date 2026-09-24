@@ -18,7 +18,6 @@ export function HeadCoachLink({ coach, locale, t }: { coach: Leader; locale: Loc
         media={coach.portrait}
         locale={locale}
         tone="dark"
-        label=""
         sizes="80px"
         className="aspect-[4/5] w-16 shrink-0"
       />

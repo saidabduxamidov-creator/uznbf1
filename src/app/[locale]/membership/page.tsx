@@ -52,7 +52,6 @@ export default async function MembershipPage({ params }: PageProps<"/[locale]/me
             <div className="mt-12">
               <ProcessSteps steps={s.steps} />
             </div>
-            <p className="mt-14 max-w-2xl border-t border-bone-50/10 pt-8 t-small text-stone-400">{s.platformNote}</p>
           </div>
         </div>
       </section>

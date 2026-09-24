@@ -1,0 +1,91 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { cn } from "@/lib/cn";
+import type { ActionResult } from "../actions/result";
+import { btn, button, inputClass } from "./ui";
+
+/** Button that runs a server action (optionally after confirmation) and refreshes the page. */
+export function ActionButton({
+  action,
+  children,
+  variant = "secondary",
+  confirm,
+  redirectTo,
+  className,
+  successText,
+}: {
+  action: () => Promise<ActionResult<Record<string, unknown>>>;
+  children: React.ReactNode;
+  variant?: keyof typeof btn;
+  confirm?: string;
+  redirectTo?: string;
+  className?: string;
+  successText?: string;
+}) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  return (
+    <span className="inline-flex flex-col items-start gap-1">
+      <button
+        type="button"
+        disabled={pending}
+        className={button(variant as never, className)}
+        onClick={() => {
+          if (confirm && !window.confirm(confirm)) return;
+          start(async () => {
+            const res = await action();
+            if (!res.ok) return setMsg({ ok: false, text: res.error });
+            if (successText) setMsg({ ok: true, text: successText });
+            if (redirectTo) router.push(redirectTo);
+            else router.refresh();
+          });
+        }}
+      >
+        {pending ? "…" : children}
+      </button>
+      {msg && <span className={cn("text-[12px] font-medium", msg.ok ? "text-verdant-700" : "text-crimson-500")}>{msg.text}</span>}
+    </span>
+  );
+}
+
+/** Internal notes box (applications, messages). */
+export function NotesForm({ initial, save }: { initial: string; save: (notes: string) => Promise<ActionResult> }) {
+  const [value, setValue] = useState(initial);
+  const [saved, setSaved] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  return (
+    <div>
+      <textarea
+        rows={4}
+        value={value}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setSaved(null);
+        }}
+        placeholder="Faqat adminlar koʻradigan izoh…"
+        className={inputClass}
+        aria-label="Ichki izoh"
+      />
+      <div className="mt-2 flex items-center gap-3">
+        <button
+          type="button"
+          disabled={pending}
+          className={button("secondary")}
+          onClick={() =>
+            start(async () => {
+              const r = await save(value);
+              setSaved(r.ok ? "Saqlandi" : r.error);
+            })
+          }
+        >
+          {pending ? "Saqlanmoqda…" : "Izohni saqlash"}
+        </button>
+        {saved && <span className="text-[12px] font-medium text-verdant-700">{saved}</span>}
+      </div>
+    </div>
+  );
+}

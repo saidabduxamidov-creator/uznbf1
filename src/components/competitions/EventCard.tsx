@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Competition } from "@/content/types";
-import { Chip, TemplateChip } from "@/components/ui/Chip";
+import { Chip } from "@/components/ui/Chip";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { l } from "@/lib/content";
@@ -24,7 +24,6 @@ export function EventCard({ event, locale, t }: { event: Competition; locale: Lo
         media={event.image}
         locale={locale}
         patternId={`ev-${event.slug}`}
-        caption={t.common.imagePending}
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[0.985]"
       />
@@ -33,7 +32,6 @@ export function EventCard({ event, locale, t }: { event: Competition; locale: Lo
           {t.status[event.status]}
         </Chip>
         <Chip tone="muted">{t.levels[event.level].title}</Chip>
-        {event.placeholder && <TemplateChip label={t.common.template} className="text-stone-400" />}
       </div>
       <h3 className="mt-4 flex items-start justify-between gap-4 t-display-sm text-bone-50">
         <span>{l(event.name, locale) ?? t.common.tba}</span>

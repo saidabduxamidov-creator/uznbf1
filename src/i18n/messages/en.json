@@ -130,13 +130,18 @@
         "a sport."
       ],
       "text": "Natural bodybuilding is years of preparation, discipline and respect for one's own body. It is a sport where the result is earned honestly.",
-      "caption": "Training · Preparation · Stage"
+      "caption": "Training · Preparation · Stage",
+      "values": [
+        "Discipline",
+        "Health",
+        "Integrity"
+      ]
     },
     "next": {
       "label": "02 / Competitions",
       "title": "Next competition",
       "emptyTitle": "Upcoming events will be announced",
-      "emptyText": "The Federation's competition calendar will be published here. Dates, venues and registration details are announced officially.",
+      "emptyText": "Dates, venues and registration details will be announced here. Join the Federation to be the first to know.",
       "fields": {
         "name": "Competition",
         "date": "Date",
@@ -166,7 +171,9 @@
         "leadership"
       ],
       "lede": "The Federation's leadership is formed in accordance with the Charter. Profiles are published once officially confirmed.",
-      "cta": "Meet the leadership"
+      "cta": "Meet the leadership",
+      "vacant": "To be announced",
+      "vacantText": "Name and biography will be published once officially confirmed."
     },
     "athletes": {
       "label": "03 / Athletes",
@@ -177,7 +184,10 @@
       "lede": "Profiles of the Federation's athletes — categories, regions, coaches and competition results.",
       "cta": "Discover athletes",
       "profile": "Athlete profile",
-      "nameTba": "Name to be announced"
+      "nameTba": "Name to be announced",
+      "emptyTitle": "Our first athletes are coming soon",
+      "emptyText": "Profiles, results and achievements of the Federation's athletes will be published here. To register as an athlete, apply for membership.",
+      "emptyCta": "Apply as an athlete"
     },
     "membership": {
       "label": "04 / Membership",
@@ -210,11 +220,10 @@
           "text": "The applicant is notified of the decision on admission."
         },
         {
-          "title": "Member access",
-          "text": "Members receive access to Federation information and digital services."
+          "title": "You're a member",
+          "text": "As a member of the Federation you take part in its sporting and educational events."
         }
       ],
-      "platformNote": "Online applications and member profiles are services of this website. Admission itself follows the procedure established by the Charter.",
       "cta": "Apply for membership"
     },
     "benefits": {
@@ -289,7 +298,8 @@
     "news": {
       "label": "Latest news",
       "title": "News & updates",
-      "cta": "All news"
+      "cta": "All news",
+      "empty": "Federation news will appear here soon."
     },
     "partners": {
       "label": "Partners",
@@ -299,7 +309,8 @@
       ],
       "lede": "The Federation welcomes cooperation with organisations that share its goals.",
       "slot": "Partner",
-      "cta": "Become a partner"
+      "cta": "Become a partner",
+      "emptyText": "We welcome organisations that want to help develop natural bodybuilding together with us."
     },
     "final": {
       "title": [
@@ -387,7 +398,7 @@
       "lede": "Official competitions and events of the Uzbekistan Natural Bodybuilding Federation.",
       "levelsTitle": "Types of events",
       "listTitle": "Events",
-      "empty": "No events have been announced yet.",
+      "empty": "The competition calendar will be published soon.",
       "details": "Event details",
       "about": "About the event",
       "categories": "Categories",
@@ -425,7 +436,7 @@
       "lede": "The Federation's regional departments across the Republic of Uzbekistan.",
       "listTitle": "All regions",
       "branchTitle": "Regional department",
-      "notEstablished": "Information on this regional department will be published after it is officially established.",
+      "notEstablished": "Information about the Federation's representation in this region will be published soon.",
       "contactTitle": "Regional contact",
       "clubsTitle": "Clubs",
       "athletesTitle": "Athletes",
@@ -457,7 +468,8 @@
       "title": "Documents",
       "lede": "The Charter and official documents of the Federation.",
       "charterBadge": "Founding document",
-      "note": "Documents are published in their officially approved wording."
+      "note": "Documents are published in their officially approved wording.",
+      "soon": "Coming soon"
     },
     "contact": {
       "label": "Get in touch",
@@ -472,7 +484,6 @@
       "label": "Legal",
       "title": "Privacy Policy",
       "lede": "How the Federation handles personal data submitted through this website.",
-      "draft": "Draft — to be reviewed and approved by the Federation.",
       "sections": [
         {
           "title": "Who we are",

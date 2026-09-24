@@ -1,5 +1,4 @@
 import { PageHero } from "@/components/layout/PageHero";
-import { TemplateNotice } from "@/components/ui/TemplateNotice";
 import { resolveLocale } from "@/lib/page";
 import { routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
@@ -14,9 +13,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
   const p = t.pages.privacy;
   return (
     <>
-      <PageHero locale={locale} t={t} label={p.label} title={p.title} lede={p.lede} size="lg" crumbs={[{ name: t.nav.privacy, path: routes.privacy }]}>
-        <TemplateNotice text={p.draft} className="max-w-xl" />
-      </PageHero>
+      <PageHero locale={locale} t={t} label={p.label} title={p.title} lede={p.lede} size="lg" crumbs={[{ name: t.nav.privacy, path: routes.privacy }]} />
       <section className="surface-light section-y">
         <div className="shell">
           <div className="mx-auto max-w-3xl">

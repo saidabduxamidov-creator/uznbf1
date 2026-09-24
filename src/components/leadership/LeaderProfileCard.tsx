@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Leader } from "@/content/types";
-import { TemplateChip } from "@/components/ui/Chip";
 import { ArrowRight } from "@/components/ui/icons";
 import { Portrait } from "@/components/ui/Portrait";
 import { l } from "@/lib/content";
@@ -31,7 +30,8 @@ export function LeaderProfileCard({
   headingLevel?: "h2" | "h3";
 }) {
   const light = tone === "light";
-  const name = l(leader.name, locale) ?? l(leader.title, locale);
+  const vacant = leader.placeholder;
+  const name = l(leader.name, locale);
   const specialization = l(leader.specialization, locale);
 
   return (
@@ -51,24 +51,24 @@ export function LeaderProfileCard({
           media={leader.portrait}
           locale={locale}
           tone="dark"
-          label={t.common.portraitPending}
           sizes="(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 100vw"
           className="aspect-[4/5] w-full"
         />
         <FlagHoverLine />
       </div>
 
-      {leader.placeholder && (
-        <TemplateChip label={t.common.template} className={cn("mt-6 self-start", light ? "text-stone-600" : "text-stone-400")} />
+      {vacant || !name ? (
+        <H className={cn("mt-6 t-display-sm", light ? "text-ink-950/35" : "text-bone-50/35")}>{t.home.leadership.vacant}</H>
+      ) : (
+        <H className="mt-6 t-display-sm [overflow-wrap:anywhere]">
+          <Link
+            href={href(locale, `${routes.leadership}/${leader.slug}`)}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {name}
+          </Link>
+        </H>
       )}
-      <H className={cn("t-display-sm [overflow-wrap:anywhere]", leader.placeholder ? "mt-3" : "mt-6")}>
-        <Link
-          href={href(locale, `${routes.leadership}/${leader.slug}`)}
-          className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
-        >
-          {name}
-        </Link>
-      </H>
       {leader.subtitle && (
         <p className={cn("mt-1.5 t-small", light ? "text-stone-600" : "text-stone-400")}>{l(leader.subtitle, locale)}</p>
       )}
@@ -86,7 +86,7 @@ export function LeaderProfileCard({
         </dl>
       )}
 
-      {leader.role === "head-coach" && (
+      {leader.role === "head-coach" && !vacant && (
         <Link
           href={href(locale, routes.athletes)}
           className={cn(
@@ -99,15 +99,17 @@ export function LeaderProfileCard({
         </Link>
       )}
 
-      <span
-        className={cn(
-          "mt-auto inline-flex items-center gap-2 pt-7 text-[0.7rem] font-semibold uppercase tracking-[0.16em]",
-          light ? "text-ink-950" : "text-bone-50",
-        )}
-      >
-        {t.common.viewProfile}
-        <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
-      </span>
+      {!vacant && (
+        <span
+          className={cn(
+            "mt-auto inline-flex items-center gap-2 pt-7 text-[0.7rem] font-semibold uppercase tracking-[0.16em]",
+            light ? "text-ink-950" : "text-bone-50",
+          )}
+        >
+          {t.common.viewProfile}
+          <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      )}
     </article>
   );
 }

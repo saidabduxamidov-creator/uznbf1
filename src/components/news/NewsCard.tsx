@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { NewsArticle } from "@/content/types";
-import { TemplateChip } from "@/components/ui/Chip";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { l } from "@/lib/content";
 import { formatDate } from "@/lib/format";
@@ -30,7 +29,6 @@ export function NewsCard({
         locale={locale}
         tone={tone}
         patternId={`news-${article.slug}${featured ? "-f" : ""}`}
-        caption={t.common.imagePending}
         sizes={featured ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
         className={cn(
           "transition-transform duration-700 ease-out group-hover:scale-[0.985]",
@@ -42,7 +40,6 @@ export function NewsCard({
           <span className={light ? "text-azure-700" : "text-azure-400"}>{t.pages.news.categories[article.category]}</span>
           <span aria-hidden className="h-px w-4 bg-current opacity-40" />
           <time dateTime={article.date ?? undefined}>{formatDate(article.date, locale) ?? t.common.tba}</time>
-          {article.placeholder && <TemplateChip label={t.common.template} />}
         </div>
         <h3 className={cn("mt-4", featured ? "t-display-md" : "t-display-sm")}>
           <Link

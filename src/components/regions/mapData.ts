@@ -28,7 +28,7 @@ export function mapLabels(t: Dictionary): MapLabels {
     athletes: s.athletes,
     events: s.events,
     center: s.center,
-    branchPending: s.branchPending,
+    branchPending: t.pages.regions.notEstablished,
     open: s.open,
     listTitle: t.pages.regions.listTitle,
   };
