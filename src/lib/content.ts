@@ -64,7 +64,9 @@ export const getOrganization = cached("organization", async (): Promise<Organiza
 export const getMediaSlots = cached("media-slots", async (): Promise<MediaSlots> => {
   const db = await getDb();
   const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "media"));
-  return { ...defaultMedia, ...((row?.value as Partial<MediaSlots>) ?? {}) };
+  const stored = (row?.value as Partial<MediaSlots>) ?? {};
+  // Only current slots: photos of removed homepage sections are ignored.
+  return Object.fromEntries(Object.keys(defaultMedia).map((k) => [k, stored[k as keyof MediaSlots] ?? null])) as MediaSlots;
 });
 
 /* ----------------------------------------------------------- Leadership */

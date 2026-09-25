@@ -158,7 +158,7 @@ export interface Region {
 
 /* --------------------------------------------------------------------- News */
 
-export type NewsCategory = "federation" | "competitions" | "athletes" | "education" | "regions";
+export type NewsCategory = "federation" | "competitions" | "athletes" | "regions";
 
 export interface NewsArticle {
   slug: string;

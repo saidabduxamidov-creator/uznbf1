@@ -45,7 +45,7 @@ export default async function SettingsPage({ searchParams }: PageProps<"/admin/s
           viewHref="/uz/contact"
         />
       ) : (
-        <Editor key="media" fields={mediaFields} initial={toFormValues(mediaFields, { ...defaultMedia, ...value })} save={saveMediaSlots} viewHref="/uz" />
+        <Editor key="media" fields={mediaFields} initial={toFormValues(mediaFields, { ...defaultMedia, hero: value?.hero ?? null })} save={saveMediaSlots} viewHref="/uz" />
       )}
     </>
   );

@@ -2,7 +2,6 @@ import { PageHero } from "@/components/layout/PageHero";
 import { MembershipForm } from "@/components/membership/MembershipForm";
 import { ProcessSteps } from "@/components/membership/ProcessSteps";
 import { Reveal } from "@/components/motion/Reveal";
-import { BenefitsSection } from "@/components/sections/BenefitsSection";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { getRegions, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
@@ -55,8 +54,6 @@ export default async function MembershipPage({ params }: PageProps<"/[locale]/me
           </div>
         </div>
       </section>
-
-      <BenefitsSection t={t} />
 
       {/* Application */}
       <section id="apply" className="scroll-mt-20 border-t border-ink-950/10 bg-bone-50 text-ink-950 [color-scheme:light] section-y">

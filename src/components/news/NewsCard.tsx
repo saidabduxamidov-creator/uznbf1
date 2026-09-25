@@ -37,7 +37,7 @@ export function NewsCard({
       />
       <div className={cn("mt-6", featured && "lg:col-span-5 lg:mt-0 lg:flex lg:flex-col lg:justify-end")}>
         <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 t-label", light ? "text-stone-600" : "text-stone-400")}>
-          <span className={light ? "text-azure-700" : "text-azure-400"}>{t.pages.news.categories[article.category]}</span>
+          <span className={light ? "text-azure-700" : "text-azure-400"}>{t.pages.news.categories[article.category] ?? t.pages.news.categories.federation}</span>
           <span aria-hidden className="h-px w-4 bg-current opacity-40" />
           <time dateTime={article.date ?? undefined}>{formatDate(article.date, locale) ?? t.common.tba}</time>
         </div>

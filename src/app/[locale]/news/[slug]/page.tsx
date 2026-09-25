@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/news/
             />
             <div className="mx-auto mt-14 max-w-4xl lg:mt-20">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 t-label text-stone-400 animate-fade-up">
-                <span className="text-azure-400">{t.pages.news.categories[article.category]}</span>
+                <span className="text-azure-400">{t.pages.news.categories[article.category] ?? t.pages.news.categories.federation}</span>
                 <span aria-hidden className="h-px w-4 bg-current opacity-40" />
                 <time dateTime={article.date ?? undefined}>{formatDate(article.date, locale) ?? t.common.tba}</time>
               </div>

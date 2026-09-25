@@ -117,7 +117,6 @@ export const entities: Record<EntityKey, EntityConfig> = {
         { value: "federation", label: "Federatsiya" },
         { value: "competitions", label: "Musobaqalar" },
         { value: "athletes", label: "Sportchilar" },
-        { value: "education", label: "Taʼlim" },
         { value: "regions", label: "Hududlar" },
       ] },
       { type: "ltextarea", name: "excerpt", label: "Qisqacha mazmun (1–2 gap)", required: true, rows: 3 },
@@ -237,6 +236,4 @@ export const organizationFields: FieldDef[] = [
 
 export const mediaFields: FieldDef[] = [
   { type: "image", name: "hero", label: "Bosh sahifa — asosiy (hero) rasm", aspect: "16/9", help: "Keng, qorongʻi fonli, erkak va ayol sportchilar. Kamida 2400 px kenglikda." },
-  { type: "image", name: "statement", label: "«Sportdan ham ortiq» boʻlimi rasmi", aspect: "16/9", help: "Mashgʻulot yoki sahnaga tayyorgarlik lahzasi." },
-  { type: "image", name: "finalCta", label: "Sahifa oxiridagi fon rasmi", aspect: "16/9", help: "Sahna yoki zal atmosferasi." },
 ];

@@ -104,7 +104,7 @@ export function SiteHeader({
           )}
         >
           {/* Identity */}
-          <Link href={`/${locale}`} className="group flex min-w-0 items-center gap-3.5" aria-label={`UZNBF — ${labels.home}`}>
+          <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-3.5" aria-label={`UZNBF — ${labels.home}`}>
             <Image
               src="/brand/uznbf-emblem.png"
               alt=""
@@ -120,14 +120,14 @@ export function SiteHeader({
               <span className="font-display text-[1.35rem] font-extrabold leading-none tracking-[0.04em] text-bone-50">
                 UZNBF
               </span>
-              <span className="mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400 2xl:block">
+              <span className="mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400 min-[1800px]:block">
                 {labels.federationSubtitle}
               </span>
             </span>
           </Link>
 
           {/* Primary navigation */}
-          <nav aria-label={labels.primary} className="hidden lg:block">
+          <nav aria-label={labels.primary} className="hidden xl:block">
             <ul className="flex items-center gap-1 xl:gap-3">
               {primary.map((item) => {
                 const active = isActive(item.href);
@@ -167,8 +167,9 @@ export function SiteHeader({
             >
               <SearchIcon />
             </button>
-            <LanguageSwitcher locale={locale} label={labels.language} className="hidden lg:flex" />
-            <span className="ml-1 hidden sm:block lg:ml-3">
+            <LanguageSwitcher locale={locale} label={labels.language} className="hidden xl:flex" />
+            {/* Full menu from 1280px; the Join button returns once there is room for it (1400px). */}
+            <span className="ml-1 hidden sm:block xl:ml-3 xl:max-[1399px]:hidden">
               <Link href={joinHref} className={buttonClass({ size: "sm" })}>
                 {labels.join}
               </Link>
@@ -180,7 +181,7 @@ export function SiteHeader({
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
-              className="-mr-2 grid size-11 place-items-center text-bone-50 lg:hidden"
+              className="-mr-2 grid size-11 place-items-center text-bone-50 xl:hidden"
             >
               <span aria-hidden className="relative block h-3 w-6">
                 <span
@@ -209,7 +210,7 @@ export function SiteHeader({
             role="dialog"
             aria-modal="true"
             aria-label={labels.primary}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950 pt-[76px] lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950 pt-[76px] xl:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}

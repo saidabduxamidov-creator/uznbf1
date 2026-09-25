@@ -12,7 +12,6 @@ export const routes = {
   membership: "/membership",
   membershipApply: "/membership#apply",
   regions: "/regions",
-  education: "/education",
   news: "/news",
   documents: "/documents",
   contact: "/contact",

@@ -34,7 +34,6 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
     ["news", routes.news],
   ] as const;
   const resourceLinks = [
-    ["education", routes.education],
     ["documents", routes.documents],
     ["contact", routes.contact],
     ["privacy", routes.privacy],
@@ -144,14 +143,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
           </div>
         </div>
 
-        <p
-          aria-hidden
-          className="mt-24 select-none font-display text-[clamp(5rem,37vw,40rem)] font-extrabold uppercase leading-[0.78] tracking-[-0.01em] text-bone-50/[0.05]"
-        >
-          UZNBF
-        </p>
-
-        <div className="mt-8 flex flex-col gap-5 border-t border-bone-50/[0.08] pt-8 t-small text-stone-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-5 border-t border-bone-50/[0.08] pt-8 t-small text-stone-500 md:flex-row md:items-center md:justify-between">
           <p>
             © {years} UZNBF. {t.footer.rights}
           </p>

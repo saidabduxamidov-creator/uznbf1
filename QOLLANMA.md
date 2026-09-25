@@ -129,7 +129,7 @@ npm run admin:create -- email@uznbf.com "KuchliParol2026" "Ism Familiya"
 | **Hujjatlar** | Nizom va boshqa hujjatlar (PDF yuklanadi). |
 | **Hamkorlar** | Hamkor tashkilotlar logotiplari. |
 | **Fayllar kutubxonasi** | Yuklangan barcha rasm va PDF’lar. Bir nechta faylni birdaniga yuklash, qidirish, har bir fayl qayerda ishlatilganini koʻrish. Ishlatilayotgan faylni tasodifan oʻchirib boʻlmaydi. |
-| **Sozlamalar** | Rasmiy nom, manzil, telefon, email, ijtimoiy tarmoqlar va bosh sahifa rasmlari. |
+| **Sozlamalar** | Rasmiy nom, manzil, telefon, email, ijtimoiy tarmoqlar va bosh sahifadagi asosiy rasm. |
 | **Foydalanuvchilar** | Xodimlar hisoblari va ularning rollari. |
 | **Harakatlar jurnali** | Kim, qachon va nimani oʻzgartirgani. |
 

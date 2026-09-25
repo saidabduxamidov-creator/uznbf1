@@ -3,7 +3,7 @@
     "siteName": "UZNBF — Uzbekistan Natural Bodybuilding Federation",
     "titleTemplate": "%s — UZNBF",
     "homeTitle": "UZNBF — Uzbekistan Natural Bodybuilding Federation",
-    "description": "The official website of the Uzbekistan Natural Bodybuilding Federation (UZNBF): competitions, athletes, membership, regional departments and Federation news."
+    "description": "The official website of the Uzbekistan Natural Bodybuilding Federation: competition calendar, athletes, membership, regions and news."
   },
   "nav": {
     "home": "Home",
@@ -13,7 +13,6 @@
     "athletes": "Athletes",
     "membership": "Membership",
     "regions": "Regions",
-    "education": "Education",
     "news": "News",
     "documents": "Documents",
     "contact": "Contact",
@@ -102,7 +101,7 @@
         "Building the future",
         "of natural bodybuilding."
       ],
-      "lede": "UZNBF brings together athletes, coaches, judges and clubs of natural bodybuilding in Uzbekistan. Its objectives, activities and structure are defined by the Federation Charter.",
+      "lede": "UZNBF brings together natural bodybuilding athletes, coaches, judges and clubs across Uzbekistan. Our work is guided by the Federation Charter.",
       "cta": "About the Federation",
       "principles": [
         {
@@ -121,20 +120,6 @@
           "title": "Cooperation",
           "text": "Working with national and international partners in the interests of the sport."
         }
-      ]
-    },
-    "statement": {
-      "label": "Discipline · Health · Integrity",
-      "title": [
-        "More than",
-        "a sport."
-      ],
-      "text": "Natural bodybuilding is years of preparation, discipline and respect for one's own body. It is a sport where the result is earned honestly.",
-      "caption": "Training · Preparation · Stage",
-      "values": [
-        "Discipline",
-        "Health",
-        "Integrity"
       ]
     },
     "next": {
@@ -158,10 +143,10 @@
     "competitions": {
       "label": "Competition structure",
       "title": [
-        "Every stage",
-        "of competition."
+        "From the regions",
+        "to the international stage."
       ],
-      "lede": "From regional stages to international appearances — each event is organised in line with the Federation's official regulations.",
+      "lede": "From regional stages to international events — every competition follows the Federation's official rules.",
       "cta": "All competitions"
     },
     "leadership": {
@@ -170,7 +155,7 @@
         "Federation",
         "leadership"
       ],
-      "lede": "The Federation's leadership is formed in accordance with the Charter. Profiles are published once officially confirmed.",
+      "lede": "The team that leads the Federation. Profiles are published once officially confirmed.",
       "cta": "Meet the leadership",
       "vacant": "To be announced",
       "vacantText": "Name and biography will be published once officially confirmed."
@@ -186,69 +171,39 @@
       "profile": "Athlete profile",
       "nameTba": "Name to be announced",
       "emptyTitle": "Our first athletes are coming soon",
-      "emptyText": "Profiles, results and achievements of the Federation's athletes will be published here. To register as an athlete, apply for membership.",
+      "emptyText": "Profiles, results and achievements of our athletes will appear here. To register as an athlete, apply for membership.",
       "emptyCta": "Apply as an athlete"
     },
     "membership": {
-      "label": "04 / Membership",
-      "title": [
-        "Become",
-        "part of UZNBF."
-      ],
-      "lede": "Membership in the Federation is individual or collective. Individual membership is subject to the requirements set out in the Charter.",
+      "lede": "You can join the Federation as an individual or as an organisation. Requirements for individual members are set out in the Charter.",
       "types": {
         "individual": {
           "title": "Individual membership",
-          "text": "For persons who meet the Charter's requirements for individual members."
+          "text": "For people joining in their own name: athletes, coaches, judges and fans."
         },
         "collective": {
           "title": "Collective membership",
-          "text": "For organisations joining the Federation as collective members."
+          "text": "For sports clubs, gyms, schools and other organisations."
         }
       },
       "steps": [
         {
           "title": "Application",
-          "text": "Submit an application for individual or collective membership."
+          "text": "Fill in the form on this site — it takes a few minutes."
         },
         {
           "title": "Review",
-          "text": "The Federation reviews the application in accordance with the Charter."
+          "text": "The Federation reviews your application."
         },
         {
-          "title": "Approval",
-          "text": "The applicant is notified of the decision on admission."
+          "title": "Decision",
+          "text": "We let you know the decision."
         },
         {
-          "title": "You're a member",
-          "text": "As a member of the Federation you take part in its sporting and educational events."
+          "title": "Membership",
+          "text": "As a member, you take part in the Federation's competitions and events."
         }
-      ],
-      "cta": "Apply for membership"
-    },
-    "benefits": {
-      "label": "Member rights",
-      "title": "What membership means",
-      "lede": "Members' rights and responsibilities are established by the Federation Charter.",
-      "items": [
-        {
-          "title": "Participate",
-          "text": "Take part in the Federation's activities, sporting and educational events."
-        },
-        {
-          "title": "Community",
-          "text": "Be part of a national community of athletes, coaches, judges and clubs."
-        },
-        {
-          "title": "Initiative",
-          "text": "Put forward proposals on the Federation's work and development."
-        },
-        {
-          "title": "Information",
-          "text": "Receive information about the Federation's activities and decisions."
-        }
-      ],
-      "note": "The full list of rights and responsibilities is set out in the Charter."
+      ]
     },
     "regions": {
       "label": "Regions",
@@ -256,7 +211,7 @@
         "One federation.",
         "One country."
       ],
-      "lede": "Under its Charter, the Federation may establish regional departments. Information on each regional department is published once it is officially established.",
+      "lede": "The Federation is opening branches across the regions. Details of each branch appear here once it is officially established.",
       "cta": "All regions",
       "hint": "Select a region on the map",
       "representative": "Representative",
@@ -264,36 +219,8 @@
       "athletes": "Athletes",
       "events": "Events",
       "center": "Administrative centre",
-      "branchPending": "Regional department — information coming soon",
+      "branchPending": "Regional branch — details coming soon",
       "open": "Open region"
-    },
-    "education": {
-      "label": "Education",
-      "title": [
-        "Learn.",
-        "Train.",
-        "Grow."
-      ],
-      "lede": "The Federation organises training, seminars, conferences, meetings and other sporting and educational events.",
-      "items": [
-        {
-          "title": "Training",
-          "text": "Training programmes for athletes and coaches."
-        },
-        {
-          "title": "Seminars",
-          "text": "Seminars on preparation, judging and the rules of the sport."
-        },
-        {
-          "title": "Conferences",
-          "text": "Conferences and professional meetings for the sporting community."
-        },
-        {
-          "title": "Federation events",
-          "text": "Official sporting and educational events of the Federation."
-        }
-      ],
-      "cta": "Education & events"
     },
     "news": {
       "label": "Latest news",
@@ -307,25 +234,10 @@
         "Together we",
         "build the sport."
       ],
-      "lede": "The Federation welcomes cooperation with organisations that share its goals.",
+      "lede": "We are always open to working with organisations that share our goals.",
       "slot": "Partner",
       "cta": "Become a partner",
       "emptyText": "We welcome organisations that want to help develop natural bodybuilding together with us."
-    },
-    "final": {
-      "title": [
-        "Your journey",
-        "starts here."
-      ],
-      "roles": [
-        "Athlete.",
-        "Coach.",
-        "Judge.",
-        "Partner.",
-        "Member."
-      ],
-      "ctaPrimary": "Join UZNBF",
-      "ctaSecondary": "View competitions"
     }
   },
   "footer": {
@@ -353,7 +265,7 @@
       "address": "Official address",
       "missionTitle": "Mission",
       "activitiesTitle": "Activities",
-      "activitiesLede": "Activities provided for by the Charter include:",
+      "activitiesLede": "Under its Charter, the Federation organises:",
       "activities": [
         "Training",
         "Seminars",
@@ -363,11 +275,11 @@
         "Educational events"
       ],
       "structureTitle": "Structure",
-      "structureText": "The Federation's governing bodies, their powers and procedures are established by the Charter. The Federation may establish regional departments (branches).",
+      "structureText": "The Federation's governing bodies and their powers are set out in the Charter. The Federation may open branches in the regions.",
       "structureLeadership": "Federation leadership",
       "structureRegions": "Regional departments",
       "charterTitle": "The Charter",
-      "charterText": "The Charter is the Federation's founding document and the primary source for its objectives, membership rules and structure.",
+      "charterText": "The Charter is the Federation's founding document. It sets out our objectives, membership rules and structure in full.",
       "charterCta": "View documents"
     },
     "leadership": {
@@ -395,7 +307,7 @@
     "competitions": {
       "label": "Calendar",
       "title": "Competitions",
-      "lede": "Official competitions and events of the Uzbekistan Natural Bodybuilding Federation.",
+      "lede": "The calendar of official competitions and events of the Federation.",
       "levelsTitle": "Types of events",
       "listTitle": "Events",
       "empty": "The competition calendar will be published soon.",
@@ -403,7 +315,7 @@
       "about": "About the event",
       "categories": "Categories",
       "registration": "Registration",
-      "registrationClosed": "Registration details will be published with the official announcement.",
+      "registrationClosed": "Registration details will be shared when the competition is announced.",
       "regulations": "Competition regulations"
     },
     "athletes": {
@@ -426,29 +338,21 @@
       "lede": "Become part of the national natural bodybuilding community.",
       "typesTitle": "Types of membership",
       "processTitle": "Admission process",
-      "rightsTitle": "Member rights",
       "applyTitle": "Membership application",
-      "applyLede": "Complete the form — it takes about three minutes. The Federation will contact you after reviewing your application."
+      "applyLede": "The form takes about three minutes. Once we have reviewed your application, we will get in touch."
     },
     "regions": {
       "label": "Across Uzbekistan",
       "title": "Regions",
-      "lede": "The Federation's regional departments across the Republic of Uzbekistan.",
+      "lede": "The Federation's regional branches across Uzbekistan.",
       "listTitle": "All regions",
       "branchTitle": "Regional department",
-      "notEstablished": "Information about the Federation's representation in this region will be published soon.",
+      "notEstablished": "Details about the Federation's presence in this region will be published soon.",
       "contactTitle": "Regional contact",
       "clubsTitle": "Clubs",
       "athletesTitle": "Athletes",
       "eventsTitle": "Events",
       "joinCta": "Apply for membership"
-    },
-    "education": {
-      "label": "Education & events",
-      "title": "Learn. Train. Grow.",
-      "lede": "Training, seminars, conferences and meetings for athletes, coaches and judges.",
-      "programmeTitle": "Programme",
-      "programmeEmpty": "The programme of educational events will be announced by the Federation."
     },
     "news": {
       "label": "Newsroom",
@@ -459,7 +363,6 @@
         "federation": "Federation",
         "competitions": "Competitions",
         "athletes": "Athletes",
-        "education": "Education",
         "regions": "Regions"
       }
     },
@@ -474,7 +377,7 @@
     "contact": {
       "label": "Get in touch",
       "title": "Contact",
-      "lede": "Questions about membership, competitions, partnership or the press.",
+      "lede": "Write to us about membership, competitions, partnerships or press enquiries.",
       "officialTitle": "Official details",
       "channelsTitle": "Channels",
       "formTitle": "Send a message",
@@ -616,7 +519,7 @@
       "review": "Please review your application before submitting.",
       "submit": "Submit application",
       "successTitle": "Application received",
-      "successText": "Thank you. Your application has been submitted to the Federation for review. We will contact you using the details provided.",
+      "successText": "Thank you! Your application has been received. We will review it and contact you using the details you provided.",
       "reference": "Reference",
       "again": "Submit another application"
     },
@@ -636,7 +539,7 @@
       "consent": "I consent to the processing of my personal data in order to receive a reply, in accordance with the Privacy Policy.",
       "submit": "Send message",
       "successTitle": "Message sent",
-      "successText": "Thank you. The Federation will reply as soon as possible.",
+      "successText": "Thank you! We will reply as soon as we can.",
       "again": "Send another message"
     }
   }

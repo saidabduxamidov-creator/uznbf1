@@ -11,13 +11,13 @@ The Charter file has not been provided yet, so nothing on the site is quoted fro
 - [ ] Legal form and official address — *Sozlamalar* (hidden on the site until filled in)
 - [ ] Exact titles of the five leadership positions — *Rahbariyat*
 - [ ] Charter PDF — *Hujjatlar → Federatsiya Nizomi*
-- [ ] Verify the general wording that follows the project brief (mission principles, member rights,
+- [ ] Verify the general wording that follows the project brief (mission principles, membership types and steps,
       activities, regional departments) in `src/i18n/messages/*.json`
 
 ## Content
 
 - [ ] Leadership: name, 4:5 portrait, short and full biography in UZ / RU / EN, then publish
-- [ ] Homepage photographs — *Sozlamalar → Bosh sahifa rasmlari*
+- [ ] Homepage hero photograph — *Sozlamalar → Bosh sahifa rasmlari*
 - [ ] Official email, phone, verified social accounts — *Sozlamalar*
 - [ ] First news article, competition calendar, athletes (with consent), partners
 - [ ] Regional departments as they are established — *Hududlar*

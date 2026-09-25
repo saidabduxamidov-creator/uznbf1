@@ -4,6 +4,7 @@ import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { eq, inArray } from "drizzle-orm";
 import { getDb, schema } from "@/db/client";
+import { defaultMedia } from "@/content/media";
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 export const MAX_DOCUMENT_BYTES = 12 * 1024 * 1024;
@@ -214,6 +215,8 @@ export async function getMediaUsage(): Promise<Map<string, MediaUsage[]>> {
   }
   for (const r of settings) {
     const media = r.key === "media";
+    // Settings may still hold photos of removed homepage slots; only current slots count.
+    if (media) r.value = Object.fromEntries(Object.keys(defaultMedia).map((k) => [k, (r.value as Record<string, unknown>)?.[k] ?? null]));
     add(r.value, { entity: "settings", title: media ? "Bosh sahifa rasmlari" : "Tashkilot maʼlumotlari", href: media ? "/admin/settings?tab=media" : "/admin/settings" });
   }
   return usage;

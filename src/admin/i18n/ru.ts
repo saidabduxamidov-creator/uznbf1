@@ -305,7 +305,6 @@ const strings: Record<string, string> = {
   "Maqola": "Статья",
   "Boʻlim": "Раздел",
   "Federatsiya": "Федерация",
-  "Taʼlim": "Обучение",
   "Qisqacha mazmun (1–2 gap)": "Краткое содержание (1–2 предложения)",
   "Maqola matni": "Текст статьи",
   "Sarlavha, roʻyxat, havola va rasm qoʻshish uchun asboblar panelidan foydalaning.":
@@ -400,10 +399,6 @@ const strings: Record<string, string> = {
   "Ijtimoiy tarmoqlar (faqat rasmiy sahifalar)": "Социальные сети (только официальные страницы)",
   "Bosh sahifa — asosiy (hero) rasm": "Главная — основное (hero) изображение",
   "Keng, qorongʻi fonli, erkak va ayol sportchilar. Kamida 2400 px kenglikda.": "Широкое, на тёмном фоне, спортсмены и спортсменки. Ширина не менее 2400 px.",
-  "«Sportdan ham ortiq» boʻlimi rasmi": "Изображение раздела «Больше, чем спорт»",
-  "Mashgʻulot yoki sahnaga tayyorgarlik lahzasi.": "Момент тренировки или подготовки к выходу на сцену.",
-  "Sahifa oxiridagi fon rasmi": "Фоновое изображение в конце страницы",
-  "Sahna yoki zal atmosferasi.": "Атмосфера сцены или зала.",
 
   /* ------------------------------------------------------ Applications */
   "Aʼzolik arizalari": "Заявки на членство",

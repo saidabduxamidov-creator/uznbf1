@@ -6,7 +6,7 @@ import { getDocuments, getLeaders, getNews, getRegions, l } from "./content";
 import { href, routes } from "./paths";
 
 const PRIMARY = ["federation", "competitions", "athletes", "membership", "regions", "news"] as const;
-const SECONDARY = ["leadership", "education", "documents", "contact"] as const;
+const SECONDARY = ["leadership", "documents", "contact"] as const;
 
 export function getNavigation(locale: Locale, t: Dictionary) {
   const item = (key: (typeof PRIMARY)[number] | (typeof SECONDARY)[number]): NavItem => ({
@@ -28,7 +28,6 @@ export async function getSearchIndex(locale: Locale, t: Dictionary): Promise<Sea
     { title: p.membership.title, description: p.membership.lede, href: href(locale, routes.membership) },
     { title: p.membership.applyTitle, description: p.membership.applyLede, href: href(locale, routes.membershipApply) },
     { title: p.regions.title, description: p.regions.lede, href: href(locale, routes.regions) },
-    { title: p.education.title, description: p.education.lede, href: href(locale, routes.education) },
     { title: p.news.title, description: p.news.lede, href: href(locale, routes.news) },
     { title: p.documents.title, description: p.documents.lede, href: href(locale, routes.documents) },
     { title: p.contact.title, description: p.contact.lede, href: href(locale, routes.contact) },
