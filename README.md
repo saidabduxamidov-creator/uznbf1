@@ -13,6 +13,8 @@ Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion · PostgreSQL 
   on the real site, trash with restore, search / filters / pagination in every list
 
 > 🇺🇿 **Oʻzbek tilidagi toʻliq qoʻllanma (ishga tushirish va Admin panel): [`QOLLANMA.md`](./QOLLANMA.md)**
+>
+> 🌐 **Going live on Netlify with a GoDaddy domain, step by step: [`NETLIFY.md`](./NETLIFY.md)**
 
 ```bash
 npm install

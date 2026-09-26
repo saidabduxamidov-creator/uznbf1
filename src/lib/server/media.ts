@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { eq, inArray } from "drizzle-orm";
-import { getDb, schema } from "@/db/client";
+import { getDb, isServerless, schema } from "@/db/client";
 import { defaultMedia } from "@/content/media";
 
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -28,13 +28,13 @@ export interface StoredFile {
  * - "disk" (default): files under MEDIA_DIR (default `.data/uploads`) — fast,
  *   keeps the database small. For a laptop, VPS or any server with a disk.
  * - "database": bytes stored in PostgreSQL — for serverless hosts without a
- *   persistent disk (chosen automatically on Vercel).
+ *   persistent disk (chosen automatically on Vercel and Netlify).
  * Files already stored keep working when the setting changes.
  */
 export function storageDriver(): "disk" | "database" {
   const v = process.env.MEDIA_STORAGE;
   if (v === "disk" || v === "database") return v;
-  return process.env.VERCEL ? "database" : "disk";
+  return isServerless() ? "database" : "disk";
 }
 
 // Runtime data directory: excluded from build-time file tracing (turbopackIgnore).

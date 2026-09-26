@@ -59,10 +59,17 @@ async function connectPglite(): Promise<DB> {
   return db as unknown as DB;
 }
 
+/** Serverless hosts (Vercel, Netlify / AWS Lambda) have no persistent disk. */
+export const isServerless = () =>
+  !!(process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
 /** Shared, lazily-initialised database handle. */
 export function getDb(): Promise<DB> {
   if (!g.__uznbfDb) {
     const url = process.env.DATABASE_URL;
+    if (!url && isServerless()) {
+      throw new Error("DATABASE_URL is not set. This host has no persistent disk: connect a PostgreSQL database (see QOLLANMA.md / NETLIFY.md).");
+    }
     g.__uznbfDb = (url ? connectPostgres(url) : connectPglite()).catch((err) => {
       g.__uznbfDb = undefined; // allow a retry on the next request
       throw err;

@@ -1,0 +1,9 @@
+# Netlify build settings (Next.js is detected automatically; these pin the basics).
+# Required environment variables (Site configuration → Environment variables):
+# DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, NEXT_PUBLIC_SITE_URL — see NETLIFY.md.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
