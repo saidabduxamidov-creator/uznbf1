@@ -138,7 +138,9 @@
       },
       "register": "Регистрация спортсмена",
       "view": "Страница соревнования",
-      "calendar": "Соревнования"
+      "calendar": "Соревнования",
+      "emptyCta": "Вступить в UZNBF",
+      "emptyCtaRoute": "membershipApply"
     },
     "competitions": {
       "label": "Система соревнований",
@@ -253,7 +255,9 @@
     "rights": "Все права защищены.",
     "mapCredit": "Данные карты: @svg-maps/uzbekistan, CC BY 4.0",
     "email": "Эл. почта",
-    "phone": "Телефон"
+    "phone": "Телефон",
+    "established": "Основана {year}",
+    "sendMessage": "Написать сообщение"
   },
   "pages": {
     "federation": {

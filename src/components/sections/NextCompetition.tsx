@@ -9,7 +9,7 @@ import { Chip } from "@/components/ui/Chip";
 import { Octagram } from "@/components/ui/Motifs";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { l } from "@/lib/content";
-import { href, routes } from "@/lib/paths";
+import { href, routes, type RouteKey } from "@/lib/paths";
 
 /** Featured / next competition. Without one, a clear "calendar coming soon" panel. */
 export function NextCompetition({ event, locale, t }: { event: Competition | null; locale: Locale; t: Dictionary }) {
@@ -68,7 +68,7 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
                 </Reveal>
               </div>
               <Reveal delay={0.15} className="flex flex-col gap-3 xs:flex-row lg:col-span-4 lg:justify-end">
-                <ButtonLink href={href(locale, routes.membershipApply)}>{t.nav.join}</ButtonLink>
+                <ButtonLink href={href(locale, routes[s.emptyCtaRoute as RouteKey] ?? routes.membershipApply)}>{s.emptyCta}</ButtonLink>
               </Reveal>
             </div>
           )}

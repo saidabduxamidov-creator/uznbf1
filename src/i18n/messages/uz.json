@@ -17,7 +17,7 @@
     "documents": "Hujjatlar",
     "contact": "Aloqa",
     "privacy": "Maxfiylik siyosati",
-    "join": "UZNBF’ga qoʻshiling",
+    "join": "Aʼzo boʻlish",
     "search": "Qidiruv",
     "openMenu": "Menyuni ochish",
     "closeMenu": "Menyuni yopish",
@@ -66,19 +66,19 @@
   "levels": {
     "national": {
       "title": "Respublika",
-      "text": "Oʻzbekiston Respublikasi chempionatlari va kuboklari."
+      "text": "Respublika miqyosidagi chempionat va kuboklar."
     },
     "regional": {
       "title": "Hududiy",
-      "text": "Federatsiyaning hududiy boʻlinmalari bilan birgalikda oʻtkaziladigan musobaqalar."
+      "text": "Viloyat va hududlarda oʻtkaziladigan rasmiy musobaqalar."
     },
     "international": {
       "title": "Xalqaro",
       "text": "Oʻzbekiston sportchilarining xalqaro musobaqalardagi ishtiroki."
     },
     "federation": {
-      "title": "Oʻquv-mashgʻulot yigʻinlari va Federatsiya tadbirlari",
-      "text": "Oʻquv-mashgʻulot yigʻinlari, seminarlar va Federatsiyaning rasmiy tadbirlari."
+      "title": "Seminar va tadbirlar",
+      "text": "Sportchilar, murabbiylar va hakamlar uchun seminarlar, yigʻinlar va federatsiya tadbirlari."
     }
   },
   "hero": {
@@ -88,8 +88,8 @@
       "Kuchli.",
       "Oʻzbekiston."
     ],
-    "lede": "Biz Oʻzbekistonda tabiiy bodibildingni rivojlantiramiz: sportchilar, murabbiylar, hakamlar va klublarni halol raqobat va sogʻlom turmush tarzi atrofida birlashtiramiz.",
-    "ctaPrimary": "UZNBF’ga qoʻshiling",
+    "lede": "Sportchilar, murabbiylar va hakamlarni toza sport, halol raqobat va professional rivojlanish yoʻlida birlashtiramiz.",
+    "ctaPrimary": "Aʼzo boʻlish",
     "ctaSecondary": "Musobaqalar",
     "scroll": "Pastga",
     "languagesNote": "UZ · RU · EN"
@@ -101,32 +101,32 @@
         "Tabiiy bodibilding",
         "kelajagini birga quramiz."
       ],
-      "lede": "UZNBF Oʻzbekistondagi tabiiy bodibilding sportchilari, murabbiylari, hakamlari va klublarini bir jamoaga birlashtiradi. Faoliyatimiz Federatsiya Nizomiga asoslanadi.",
+      "lede": "UZNBF Oʻzbekistonda tabiiy bodibildingni rivojlantirish uchun sportchilar, murabbiylar, hakamlar va klublarni yagona hamjamiyatda birlashtiradi.",
       "cta": "Federatsiya haqida",
       "principles": [
         {
           "title": "Sportni rivojlantirish",
-          "text": "Tabiiy bodibildingni butun mamlakat boʻylab rivojlantiramiz va ommalashtiramiz."
+          "text": "Tabiiy bodibilding uchun professional va barqaror sport muhitini yaratamiz."
         },
         {
-          "title": "Sportchilarni tayyorlash",
-          "text": "Sportchilar, murabbiylar va hakamlarni oʻquv-mashgʻulotlar va seminarlar orqali qoʻllab-quvvatlaymiz."
+          "title": "Sportchilarni qoʻllab-quvvatlash",
+          "text": "Sportchilarning tayyorgarligi, rivojlanishi va musobaqalardagi ishtirokini qoʻllab-quvvatlaymiz."
         },
         {
-          "title": "Hamjamiyat",
-          "text": "Jismoniy va jamoaviy aʼzolarni umumiy maqsad yoʻlida birlashtiramiz."
+          "title": "Kuchli hamjamiyat",
+          "text": "Sportchilar, murabbiylar, hakamlar va klublarni yagona sport hamjamiyatida birlashtiramiz."
         },
         {
           "title": "Hamkorlik",
-          "text": "Sport rivoji uchun milliy va xalqaro tashkilotlar bilan hamkorlik qilamiz."
+          "text": "Sport rivojiga hissa qoʻshadigan tashkilotlar bilan uzoq muddatli hamkorlik qilamiz."
         }
       ]
     },
     "next": {
       "label": "02 / Musobaqalar",
       "title": "Navbatdagi musobaqa",
-      "emptyTitle": "Navbatdagi musobaqalar tez orada eʼlon qilinadi",
-      "emptyText": "Sanalar, oʻtkaziladigan joy va roʻyxatdan oʻtish tartibi shu yerda eʼlon qilinadi. Birinchilardan boʻlib xabar topish uchun Federatsiyaga aʼzo boʻling.",
+      "emptyTitle": "Navbatdagi musobaqalar tez orada.",
+      "emptyText": "Musobaqa sanalari, manzillari va roʻyxatdan oʻtish tartibi shu yerda eʼlon qilinadi.",
       "fields": {
         "name": "Musobaqa",
         "date": "Sana",
@@ -138,7 +138,9 @@
       },
       "register": "Sportchi sifatida roʻyxatdan oʻtish",
       "view": "Musobaqa sahifasi",
-      "calendar": "Musobaqalar"
+      "calendar": "Musobaqalar",
+      "emptyCta": "Yangiliklarni kuzatish",
+      "emptyCtaRoute": "news"
     },
     "competitions": {
       "label": "Musobaqalar tizimi",
@@ -146,7 +148,7 @@
         "Hududdan",
         "xalqaro sahnagacha."
       ],
-      "lede": "Hududiy bosqichlardan xalqaro musobaqalargacha — har bir tadbir Federatsiyaning rasmiy qoidalari asosida oʻtkaziladi.",
+      "lede": "Hududiy bosqichlardan xalqaro musobaqalargacha — har bir bellashuv federatsiyaning rasmiy qoidalari asosida oʻtkaziladi.",
       "cta": "Barcha musobaqalar"
     },
     "leadership": {
@@ -155,23 +157,23 @@
         "Federatsiya",
         "rahbariyati"
       ],
-      "lede": "Federatsiyani boshqaradigan jamoa. Rahbarlar haqidagi maʼlumotlar rasman tasdiqlangach eʼlon qilinadi.",
+      "lede": "Federatsiyaning rivoji, sport standartlari va kelajak yoʻnalishlari uchun masʼul rahbariyat.",
       "cta": "Rahbariyat bilan tanishing",
-      "vacant": "Tez orada eʼlon qilinadi",
-      "vacantText": "Ism-sharif va tarjimai hol rasman tasdiqlangach eʼlon qilinadi."
+      "vacant": "Maʼlumot tez orada",
+      "vacantText": "Rahbar haqidagi maʼlumot tez orada joylanadi."
     },
     "athletes": {
       "label": "03 / Sportchilar",
       "title": [
-        "Oʻzbekiston",
-        "sharafi uchun."
+        "Oʻzbekistonning",
+        "tabiiy kuchi."
       ],
-      "lede": "Federatsiya sportchilari: toifalar, hududlar, murabbiylar va musobaqa natijalari.",
+      "lede": "Federatsiya sportchilari, ularning natijalari va xalqaro sahnadagi yutuqlari.",
       "cta": "Sportchilar bilan tanishing",
       "profile": "Sportchi profili",
       "nameTba": "Ismi eʼlon qilinadi",
-      "emptyTitle": "Birinchi sportchilarimiz tez orada",
-      "emptyText": "Sportchilarimizning profillari, natijalari va yutuqlari shu yerda eʼlon qilinadi. Sportchi sifatida roʻyxatdan oʻtish uchun aʼzolikka ariza qoldiring.",
+      "emptyTitle": "Sportchilar profillari tez orada",
+      "emptyText": "Sportchilar profillari, musobaqa natijalari va yutuqlari shu yerda jamlanadi.",
       "emptyCta": "Sportchi sifatida ariza berish"
     },
     "membership": {
@@ -209,11 +211,11 @@
       "label": "Hududlar",
       "title": [
         "Yagona federatsiya.",
-        "Yagona mamlakat."
+        "Yagona maqsad."
       ],
-      "lede": "Federatsiya hududlarda oʻz boʻlinmalarini ochib boradi. Har bir boʻlinma haqidagi maʼlumot u rasman tashkil etilgach shu yerda paydo boʻladi.",
+      "lede": "Federatsiya Oʻzbekiston boʻylab tabiiy bodibilding hamjamiyatini birlashtiradi. Hududingizdagi vakilliklar, tadbirlar va imkoniyatlar haqida shu yerda bilib olishingiz mumkin.",
       "cta": "Barcha hududlar",
-      "hint": "Xaritadan hududni tanlang",
+      "hint": "Oʻzbekiston hududlari",
       "representative": "Vakil",
       "clubs": "Klublar",
       "athletes": "Sportchilar",
@@ -232,13 +234,13 @@
       "label": "Hamkorlar",
       "title": [
         "Sportni",
-        "birgalikda quramiz."
+        "birga rivojlantiramiz."
       ],
-      "lede": "Tabiiy bodibildingni rivojlantirishda bizni qoʻllab-quvvatlayotgan tashkilotlar.",
+      "lede": "Tabiiy bodibilding rivojiga hissa qoʻshayotgan tashkilot va hamkorlar.",
       "cta": "Hamkor boʻlish",
       "emptyText": "Tabiiy bodibildingni birgalikda rivojlantirishni istagan tashkilotlarni hamkorlikka taklif qilamiz.",
       "inviteTitle": "Sizning tashkilotingiz",
-      "inviteText": "Tabiiy bodibildingni birga rivojlantiraylik. Hamkorlik boʻyicha biz bilan bogʻlaning.",
+      "inviteText": "Hamkorlik boʻyicha biz bilan bogʻlaning.",
       "visit": "Saytga oʻtish"
     }
   },
@@ -253,7 +255,9 @@
     "rights": "Barcha huquqlar himoyalangan.",
     "mapCredit": "Xarita maʼlumotlari: @svg-maps/uzbekistan, CC BY 4.0",
     "email": "Elektron pochta",
-    "phone": "Telefon"
+    "phone": "Telefon",
+    "established": "{year}-yilda tashkil etilgan",
+    "sendMessage": "XABAR YUBORISH"
   },
   "pages": {
     "federation": {

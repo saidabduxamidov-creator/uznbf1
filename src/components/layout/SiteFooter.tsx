@@ -54,7 +54,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
               <div>
                 <p className="font-display text-4xl font-extrabold leading-none tracking-[0.03em] text-bone-50">UZNBF</p>
                 <p className="mt-2 t-label text-stone-400">
-                  {t.common.established} {brand.established}
+                  {t.footer.established.replace("{year}", String(brand.established))}
                 </p>
               </div>
             </div>
@@ -112,7 +112,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
               )}
               <li>
                 <Link href={href(locale, routes.contact)} className="text-bone-100 hover:text-azure-400">
-                  {t.pages.contact.formTitle} →
+                  {t.footer.sendMessage} →
                 </Link>
               </li>
             </ul>

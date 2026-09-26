@@ -138,7 +138,9 @@
       },
       "register": "Register as athlete",
       "view": "View event",
-      "calendar": "View competitions"
+      "calendar": "View competitions",
+      "emptyCta": "Join UZNBF",
+      "emptyCtaRoute": "membershipApply"
     },
     "competitions": {
       "label": "Competition structure",
@@ -253,7 +255,9 @@
     "rights": "All rights reserved.",
     "mapCredit": "Map data: @svg-maps/uzbekistan, CC BY 4.0",
     "email": "Email",
-    "phone": "Phone"
+    "phone": "Phone",
+    "established": "Est. {year}",
+    "sendMessage": "Send a message"
   },
   "pages": {
     "federation": {
