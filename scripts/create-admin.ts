@@ -1,8 +1,10 @@
 /**
- * Creates (or resets the password of) an administrator account.
+ * Creates (or resets the password of) an administrator account and lifts any
+ * login lock from failed attempts.
  * Usage: npm run admin:create -- email@example.com "StrongPassword123" "Full Name"
+ * Without DATABASE_URL (local database in .data), stop `npm run dev` first.
  */
-import { eq } from "drizzle-orm";
+import { eq, like, or } from "drizzle-orm";
 import { getDb, schema } from "../src/db/client";
 import { hashPassword } from "../src/lib/server/password";
 
@@ -28,6 +30,11 @@ async function main() {
     await db.insert(schema.adminUsers).values({ email: normalized, name, role: "admin", passwordHash });
     console.log(`Created administrator ${normalized}.`);
   }
+  // Failed attempts may have locked the account or this computer for 15 minutes.
+  await db
+    .delete(schema.rateLimits)
+    .where(or(eq(schema.rateLimits.key, `login:${normalized}`), like(schema.rateLimits.key, "login-ip:%")));
+  console.log("Login locks cleared. You can sign in now at /admin.");
   process.exit(0);
 }
 

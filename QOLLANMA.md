@@ -43,6 +43,26 @@ Barcha maʼlumotlar loyiha ichidagi **`.data`** papkasida saqlanadi: baza (`.dat
 
 > Tezroq ishlashi uchun: `npm run build`, soʻng `npm start` (bu «production» rejimi, xuddi haqiqiy serverdagidek).
 
+### Admin panelga kira olmayapman
+
+Eng koʻp uchraydigan sabablar:
+
+- **`.env.local` fayli yoʻq** (masalan, loyiha `git clone` bilan yangi papkaga yuklangan — bu fayl GitHub’ga yuklanmaydi). Kirish sahifasida «Birinchi administrator hali yaratilmagan» yozuvi chiqadi.
+- **Windows faylni `.env.local.txt` deb saqlagan.** Bloknotda «Saqlash» oynasida «Fayl turi» → **Barcha fayllar** ni tanlang.
+- **Parol bazada boshqacha.** Parol birinchi kirishda bazaga yoziladi; keyin `.env.local`ni oʻzgartirish uni oʻzgartirmaydi.
+- **5 marta notoʻgʻri parol** — kirish 15 daqiqaga bloklanadi.
+
+Har qanday holatda ham quyidagi buyruq yordam beradi — u administratorni yaratadi yoki parolini yangilaydi va blokni olib tashlaydi:
+
+1. Saytni toʻxtating (terminalda `Ctrl+C`).
+2. Bajaring (parol kamida 10 belgi):
+
+   ```bash
+   npm run admin:create -- admin@uznbf.com "Admin2026test"
+   ```
+
+3. `npm run dev` bilan qayta ishga tushiring va shu email/parol bilan kiring.
+
 ---
 
 ## 1. Internetga joylash (Vercel + bepul maʼlumotlar bazasi)
