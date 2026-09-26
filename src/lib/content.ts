@@ -11,7 +11,7 @@
  * the single-record getters also return drafts, straight from the database.
  */
 import "server-only";
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
 import { getDb, schema } from "@/db/client";
@@ -235,5 +235,23 @@ export const getPartners = cached("partners", async (): Promise<Partner[]> => {
     .from(schema.partners)
     .where(and(eq(schema.partners.published, true), isNull(schema.partners.deletedAt)))
     .orderBy(asc(schema.partners.sortOrder));
-  return rows.map((r) => ({ ...(r.data as Partner), slug: r.slug, placeholder: false }));
+  const partners: Partner[] = rows.map((r) => {
+    const d = r.data as Partner;
+    return { ...d, category: d.category ?? null, slug: r.slug, placeholder: false };
+  });
+
+  // Logos uploaded in the Admin panel: take their pixel size from the file library.
+  const ids = partners.map((p) => p.logo?.src.match(/^\/files\/([0-9a-f-]{36})$/i)?.[1]).filter((x): x is string => !!x);
+  if (ids.length) {
+    const sizes = await db
+      .select({ id: schema.media.id, width: schema.media.width, height: schema.media.height })
+      .from(schema.media)
+      .where(inArray(schema.media.id, ids));
+    const byId = new Map(sizes.map((m) => [m.id, m]));
+    for (const p of partners) {
+      const m = p.logo && byId.get(p.logo.src.slice("/files/".length));
+      if (p.logo && m?.width && m.height) p.logo = { ...p.logo, width: m.width, height: m.height };
+    }
+  }
+  return partners;
 });

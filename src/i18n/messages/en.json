@@ -234,10 +234,12 @@
         "Together we",
         "build the sport."
       ],
-      "lede": "We are always open to working with organisations that share our goals.",
-      "slot": "Partner",
+      "lede": "The organisations helping us grow natural bodybuilding.",
       "cta": "Become a partner",
-      "emptyText": "We welcome organisations that want to help develop natural bodybuilding together with us."
+      "emptyText": "We welcome organisations that want to help develop natural bodybuilding together with us.",
+      "inviteTitle": "Your organisation",
+      "inviteText": "Let's grow natural bodybuilding together. Get in touch about a partnership.",
+      "visit": "Visit website"
     }
   },
   "footer": {

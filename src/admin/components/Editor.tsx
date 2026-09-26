@@ -494,6 +494,7 @@ function ImageField({
   const { busy, err, upload } = useUpload("image");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [x, y] = (value?.focus ?? "50% 50%").split(" ").map((p) => parseInt(p, 10));
+  const contain = def.fit === "contain";
 
   const choose = (src: string) => onChange({ src, alt: value?.alt ?? { uz: "", ru: "", en: "" }, focus: value?.src === src ? value?.focus : undefined });
   const pick = async (file: File | undefined) => {
@@ -507,7 +508,11 @@ function ImageField({
       <Label htmlFor={inputId} def={def} t={t} />
       <div className="grid gap-4 border border-ink-950/10 bg-white p-4 sm:grid-cols-[minmax(0,260px)_1fr]">
         <div>
-          {value?.src ? (
+          {value?.src && contain ? (
+            <div className="relative overflow-hidden border border-ink-950/10 bg-white" style={{ aspectRatio: def.aspect ?? "4/3" }}>
+              <img src={value.src} alt="" className="absolute inset-0 h-full w-full object-contain p-5" />
+            </div>
+          ) : value?.src ? (
             <div
               className="relative cursor-crosshair overflow-hidden bg-ink-950/5"
               style={{ aspectRatio: def.aspect ?? "4/3" }}
@@ -566,7 +571,9 @@ function ImageField({
           </div>
           {value?.src && (
             <>
-              <p className="text-[12px] text-stone-600">{t("Kadr fokusi: {f} — rasm ustiga bosib oʻzgartiring.", { f: value.focus ?? "50% 50%" })}</p>
+              {!contain && (
+                <p className="text-[12px] text-stone-600">{t("Kadr fokusi: {f} — rasm ustiga bosib oʻzgartiring.", { f: value.focus ?? "50% 50%" })}</p>
+              )}
               <div>
                 <label className="mb-1 flex items-center gap-2 text-[12px] font-semibold text-ink-950">
                   {t("Rasm tavsifi (alt)")}

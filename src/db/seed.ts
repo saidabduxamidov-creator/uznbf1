@@ -8,6 +8,7 @@ import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
 import { defaultOrganization } from "@/content/organization";
+import { defaultPartners } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
 import type { DB } from "./client";
 import * as s from "./schema";
@@ -51,4 +52,18 @@ export async function seed(db: DB) {
       { key: "media", value: defaultMedia },
     ])
     .onConflictDoNothing();
+
+  // Partners are added once; after that they are managed in the Admin panel
+  // (a marker in settings keeps deleted partners from coming back).
+  const [marker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.partners", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (marker) {
+    await db
+      .insert(s.partners)
+      .values(defaultPartners.map(({ slug, ...data }, i) => ({ slug, sortOrder: i, published: true, data })))
+      .onConflictDoNothing();
+  }
 }

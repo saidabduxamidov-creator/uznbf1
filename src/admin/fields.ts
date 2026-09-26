@@ -33,7 +33,8 @@ export type FieldDef =
   | (Base & { type: "switch" })
   | (Base & { type: "select"; options: Array<{ value: string; label: string }>; allowEmpty?: boolean })
   | (Base & { type: "checkboxes"; options: Array<{ value: string; label: string }> })
-  | (Base & { type: "image"; aspect?: string })
+  /** fit "contain": logos, shown whole without a focus point (photos default to "cover"). */
+  | (Base & { type: "image"; aspect?: string; fit?: "cover" | "contain" })
   | (Base & { type: "pdf" })
   | (Base & { type: "repeater"; fields: FieldDef[]; addLabel: string })
   | (Base & { type: "heading" });
@@ -152,7 +153,7 @@ export function normalize(fields: FieldDef[], input: Values, t: T = tUz, prefix 
         break;
       }
       case "image": {
-        const v = raw as { src?: unknown; alt?: Record<string, unknown>; focus?: unknown } | null;
+        const v = raw as { src?: unknown; alt?: Record<string, unknown>; focus?: unknown; width?: unknown; height?: unknown } | null;
         if (!v || typeof v.src !== "string" || !v.src) {
           if (f.required) err(f.name, t("Rasm yuklang"));
           data[f.name] = null;
@@ -165,7 +166,10 @@ export function normalize(fields: FieldDef[], input: Values, t: T = tUz, prefix 
         const alt: Record<string, string> = {};
         for (const l of LOCALES) alt[l] = typeof v.alt?.[l] === "string" ? (v.alt[l] as string).trim().slice(0, 300) : "";
         const focus = typeof v.focus === "string" && /^\d{1,3}% \d{1,3}%$/.test(v.focus) ? v.focus : undefined;
-        data[f.name] = { src: v.src, alt, ...(focus ? { focus } : {}) };
+        // Pixel size of built-in images (e.g. partner logos) is kept so layouts can balance them.
+        const dim = (n: unknown) => (typeof n === "number" && Number.isInteger(n) && n > 0 && n <= 20000 ? n : undefined);
+        const [width, height] = [dim(v.width), dim(v.height)];
+        data[f.name] = { src: v.src, alt, ...(focus ? { focus } : {}), ...(width && height ? { width, height } : {}) };
         break;
       }
       case "pdf": {

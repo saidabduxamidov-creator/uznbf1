@@ -166,7 +166,8 @@ export const entities: Record<EntityKey, EntityConfig> = {
     titleField: "name",
     fields: [
       { type: "text", name: "name", label: "Tashkilot nomi", required: true },
-      { type: "image", name: "logo", label: "Logotip (shaffof fonli PNG maʼqul)", aspect: "3/2" },
+      { type: "ltext", name: "category", label: "Hamkorlik yoʻnalishi", help: "Logotip ostida koʻrinadi. Masalan: Taʼlim hamkori, Fitnes hamkori." },
+      { type: "image", name: "logo", label: "Logotip (shaffof fonli PNG maʼqul)", aspect: "3/2", fit: "contain" },
       { type: "url", name: "url", label: "Veb-sayt havolasi", width: "half" },
       { type: "number", name: "sortOrder", label: "Tartib raqami", width: "half", min: 0, max: 9999 },
       ...publishing,

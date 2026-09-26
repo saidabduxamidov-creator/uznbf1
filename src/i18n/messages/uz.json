@@ -234,10 +234,12 @@
         "Sportni",
         "birgalikda quramiz."
       ],
-      "lede": "Maqsadlarimizni qoʻllab-quvvatlaydigan tashkilotlar bilan hamkorlikka doim ochiqmiz.",
-      "slot": "Hamkor",
+      "lede": "Tabiiy bodibildingni rivojlantirishda bizni qoʻllab-quvvatlayotgan tashkilotlar.",
       "cta": "Hamkor boʻlish",
-      "emptyText": "Tabiiy bodibildingni birgalikda rivojlantirishni istagan tashkilotlarni hamkorlikka taklif qilamiz."
+      "emptyText": "Tabiiy bodibildingni birgalikda rivojlantirishni istagan tashkilotlarni hamkorlikka taklif qilamiz.",
+      "inviteTitle": "Sizning tashkilotingiz",
+      "inviteText": "Tabiiy bodibildingni birga rivojlantiraylik. Hamkorlik boʻyicha biz bilan bogʻlaning.",
+      "visit": "Saytga oʻtish"
     }
   },
   "footer": {

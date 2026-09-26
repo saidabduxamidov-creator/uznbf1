@@ -321,6 +321,8 @@ const strings: Record<string, string> = {
   "Rasmiy hujjat belgisi": "Отметка «официальный документ»",
   "Tashkilot nomi": "Название организации",
   "Logotip (shaffof fonli PNG maʼqul)": "Логотип (желательно PNG с прозрачным фоном)",
+  "Hamkorlik yoʻnalishi": "Направление партнёрства",
+  "Logotip ostida koʻrinadi. Masalan: Taʼlim hamkori, Fitnes hamkori.": "Показывается под логотипом. Например: образовательный партнёр, фитнес-партнёр.",
   "Veb-sayt havolasi": "Ссылка на сайт",
 
   /* -------------------------------------------------------- Leadership */

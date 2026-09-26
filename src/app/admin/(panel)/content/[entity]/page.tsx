@@ -85,7 +85,13 @@ export default async function EntityListPage({ params, searchParams }: PageProps
                       <div className="flex items-center gap-3">
                         {thumb && (
                           <span className="relative block h-11 w-14 shrink-0 overflow-hidden bg-ink-950/[0.06]">
-                            {img?.src && <Image src={img.src} alt="" fill sizes="56px" className="object-cover" style={{ objectPosition: img.focus }} />}
+                            {img?.src &&
+                              (config.key === "partners" ? (
+                                // Logos are shown whole, never cropped.
+                                <Image src={img.src} alt="" fill sizes="56px" className="bg-white object-contain p-1" />
+                              ) : (
+                                <Image src={img.src} alt="" fill sizes="56px" className="object-cover" style={{ objectPosition: img.focus }} />
+                              ))}
                           </span>
                         )}
                         <span className="min-w-0">
