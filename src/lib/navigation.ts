@@ -5,8 +5,9 @@ import type { NavItem, SearchItem } from "@/components/navigation/types";
 import { getDocuments, getLeaders, getNews, getRegions, l } from "./content";
 import { href, routes } from "./paths";
 
-// Main menu = the homepage sections, in page order. Membership has its own
-// page and is reached through the "Join" button (header, mobile menu, footer).
+// Main menu = the homepage sections in page order, then News, which opens its
+// own page. Membership is reached through the "Join" button (header, mobile
+// menu, footer).
 const PRIMARY = ["federation", "competitions", "leadership", "athletes", "regions", "news"] as const;
 const SECONDARY = ["membership", "documents", "contact"] as const;
 

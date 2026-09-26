@@ -17,11 +17,6 @@ import type { HeaderLabels, NavItem, SearchItem } from "./types";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-/**
- * Homepage sections, in page order. Menu items whose key is listed here lead
- * to the homepage section with the same id (from any page); the section's own
- * button leads on to the full page. "partners" only marks where news ends.
- */
 /*
  * Widths (measured per language, labels differ in length) from which the Join
  * button and the logo subtitle fit beside the full desktop menu (from 1280px).
@@ -37,7 +32,13 @@ const SUBTITLE_FROM: Record<Locale, string> = {
   en: "min-[1480px]:block",
 };
 
-const HOME_SECTIONS = ["federation", "competitions", "leadership", "athletes", "regions", "news", "partners"];
+/**
+ * Homepage sections, in page order. Menu items whose key is listed here lead
+ * to the homepage section with the same id (from any page); the section's own
+ * button leads on to the full page. Other items (news) open their own page.
+ * "partners" only marks where the regions section ends.
+ */
+const HOME_SECTIONS = ["federation", "competitions", "leadership", "athletes", "regions", "partners"];
 
 export function SiteHeader({
   locale,
