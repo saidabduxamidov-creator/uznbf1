@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { buttonClass } from "@/components/ui/Button";
 import { FlagRule } from "@/components/ui/FlagRule";
@@ -16,6 +16,13 @@ import { SearchDialog } from "./SearchDialog";
 import type { HeaderLabels, NavItem, SearchItem } from "./types";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * Homepage sections, in page order. On the homepage, menu items whose key is
+ * listed here scroll to the section with the same id instead of opening the
+ * full page. "partners" only marks where the news section ends.
+ */
+const HOME_SECTIONS = ["federation", "competitions", "leadership", "athletes", "regions", "news", "partners"];
 
 export function SiteHeader({
   locale,
@@ -84,7 +91,53 @@ export function SiteHeader({
     };
   }, [menuOpen]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const home = `/${locale}`;
+  const onHome = pathname === home;
+  const [section, setSection] = useState<string | null>(null);
+
+  // Highlights the menu item of the homepage section currently on screen.
+  useEffect(() => {
+    if (!onHome) return;
+    const sections = HOME_SECTIONS.map((id) => document.getElementById(id)).filter((el) => el !== null);
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      setSection(sections.findLast((el) => el.getBoundingClientRect().top <= line)?.id ?? null);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [onHome]);
+
+  const isSection = (key: string) => onHome && HOME_SECTIONS.includes(key);
+  const isActive = (item: NavItem) =>
+    isSection(item.key) ? section === item.key : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+  /** On the homepage: glide to the section (or to the top) instead of reloading the page. */
+  const scrollTo = (e: MouseEvent, key: string | null) => {
+    if (!onHome || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = key ? document.getElementById(key) : null;
+    if (key && (!isSection(key) || !target)) return;
+    e.preventDefault();
+    setMenuOpen(false);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    // Next frame: the mobile menu has released its scroll lock by then.
+    requestAnimationFrame(() => {
+      let top = 0;
+      if (target) {
+        // The section's own top padding keeps its heading clear of the header;
+        // on small screens (less padding) stop a little earlier for breathing room.
+        const header = document.querySelector("header")?.offsetHeight ?? 0;
+        const padding = parseFloat(getComputedStyle(target).paddingTop) || 0;
+        top = target.getBoundingClientRect().top + window.scrollY + Math.min(0, padding - header - 40);
+      }
+      window.scrollTo({ top, behavior });
+      window.history.replaceState(window.history.state, "", key ? `#${key}` : home);
+    });
+  };
   const solid = scrolled || menuOpen;
 
   return (
@@ -104,7 +157,7 @@ export function SiteHeader({
           )}
         >
           {/* Identity */}
-          <Link href={`/${locale}`} className="group flex shrink-0 items-center gap-3.5" aria-label={`UZNBF — ${labels.home}`}>
+          <Link href={home} onClick={(e) => scrollTo(e, null)} className="group flex shrink-0 items-center gap-3.5" aria-label={`UZNBF — ${labels.home}`}>
             <Image
               src="/brand/uznbf-emblem.png"
               alt=""
@@ -130,12 +183,13 @@ export function SiteHeader({
           <nav aria-label={labels.primary} className="hidden xl:block">
             <ul className="flex items-center gap-1 xl:gap-3">
               {primary.map((item) => {
-                const active = isActive(item.href);
+                const active = isActive(item);
                 return (
                   <li key={item.key}>
                     <Link
                       href={item.href}
-                      aria-current={active ? "page" : undefined}
+                      onClick={(e) => scrollTo(e, item.key)}
+                      aria-current={active ? (isSection(item.key) ? "location" : "page") : undefined}
                       className={cn(
                         "group relative inline-flex h-10 items-center px-2.5 t-nav transition-colors duration-300",
                         active ? "text-bone-50" : "text-bone-50/70 hover:text-bone-50",
@@ -228,10 +282,11 @@ export function SiteHeader({
                   >
                     <Link
                       href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
+                      onClick={(e) => scrollTo(e, item.key)}
+                      aria-current={isActive(item) ? (isSection(item.key) ? "location" : "page") : undefined}
                       className={cn(
                         "flex items-center justify-between py-4 t-display-sm transition-colors",
-                        isActive(item.href) ? "text-azure-400" : "text-bone-50",
+                        isActive(item) ? "text-azure-400" : "text-bone-50",
                       )}
                     >
                       {item.label}

@@ -56,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const ta = preview ? await getT() : null;
 
   return (
-    <html lang={htmlLang[locale]} className={`${display.variable} ${sans.variable}`}>
+    <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body>
         <a
           href="#main"

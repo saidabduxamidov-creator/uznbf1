@@ -30,7 +30,7 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
   const partnerHref = href(locale, `${routes.contact}?topic=partnership`);
 
   return (
-    <section className="border-t border-ink-950/10 bg-bone-50 text-ink-950 [color-scheme:light] section-y">
+    <section id="partners" className="border-t border-ink-950/10 bg-bone-50 text-ink-950 [color-scheme:light] section-y">
       <div className="shell">
         <SectionIntro
           tone="light"

@@ -109,6 +109,7 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
+    scroll-behavior: smooth;
   }
 
   body {

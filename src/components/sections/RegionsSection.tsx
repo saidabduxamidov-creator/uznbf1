@@ -11,7 +11,7 @@ import { href, routes } from "@/lib/paths";
 export function RegionsSection({ regions, locale, t }: { regions: Region[]; locale: Locale; t: Dictionary }) {
   const s = t.home.regions;
   return (
-    <section className="grain relative overflow-hidden bg-ink-950 section-y">
+    <section id="regions" className="grain relative overflow-hidden bg-ink-950 section-y">
       <div
         aria-hidden
         className="absolute inset-0"

@@ -25,7 +25,7 @@ export function AthletesSection({
   const coach = headCoach && !headCoach.placeholder ? headCoach : null;
 
   return (
-    <section className="grain relative bg-ink-950 section-y">
+    <section id="athletes" className="grain relative bg-ink-950 section-y">
       <div className="shell">
         <SectionIntro
           label={s.label}
