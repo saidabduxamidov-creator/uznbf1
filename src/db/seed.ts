@@ -3,7 +3,7 @@
  * the Charter entry and organisation settings. Existing rows are never
  * overwritten, so edits made in the Admin panel are always preserved.
  */
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
@@ -65,5 +65,22 @@ export async function seed(db: DB) {
       .insert(s.partners)
       .values(defaultPartners.map(({ slug, ...data }, i) => ({ slug, sortOrder: i, published: true, data })))
       .onConflictDoNothing();
+  }
+
+  // One-time: FitCity moved to the front. Only reorders when the original
+  // order (tift 0, isft 1, fitcity 2) was never changed in the Admin panel.
+  const [reorder] = await db
+    .insert(s.settings)
+    .values({ key: "seed.partners-order-2", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (reorder) {
+    const rows = await db.select({ slug: s.partners.slug, sortOrder: s.partners.sortOrder }).from(s.partners);
+    const order = Object.fromEntries(rows.map((r) => [r.slug, r.sortOrder]));
+    if (order.tift === 0 && order.isft === 1 && order.fitcity === 2) {
+      for (const [slug, sortOrder] of [["fitcity", 0], ["tift", 1], ["isft", 2]] as const) {
+        await db.update(s.partners).set({ sortOrder }).where(eq(s.partners.slug, slug));
+      }
+    }
   }
 }

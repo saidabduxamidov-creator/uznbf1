@@ -9,6 +9,18 @@ type DefaultPartner = Omit<Partner, "placeholder">;
 
 export const defaultPartners: DefaultPartner[] = [
   {
+    slug: "fitcity",
+    name: "FitCity",
+    category: { uz: "Fitnes hamkori", ru: "Фитнес-партнёр", en: "Fitness partner" },
+    logo: {
+      src: "/brand/partners/fitcity.svg",
+      alt: { uz: "FitCity fitnes klubi logotipi", ru: "Логотип фитнес-клуба FitCity", en: "FitCity fitness club logo" },
+      width: 3056,
+      height: 416,
+    },
+    url: "https://fitcity.uz",
+  },
+  {
     slug: "tift",
     name: "TIFT Universiteti",
     category: { uz: "Taʼlim hamkori", ru: "Образовательный партнёр", en: "Education partner" },
@@ -31,17 +43,5 @@ export const defaultPartners: DefaultPartner[] = [
       height: 600,
     },
     url: "https://isft.uz",
-  },
-  {
-    slug: "fitcity",
-    name: "FitCity",
-    category: { uz: "Fitnes hamkori", ru: "Фитнес-партнёр", en: "Fitness partner" },
-    logo: {
-      src: "/brand/partners/fitcity.svg",
-      alt: { uz: "FitCity fitnes klubi logotipi", ru: "Логотип фитнес-клуба FitCity", en: "FitCity fitness club logo" },
-      width: 3056,
-      height: 416,
-    },
-    url: "https://fitcity.uz",
   },
 ];

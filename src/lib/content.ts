@@ -44,8 +44,16 @@ export function l<T>(value: Localized<T> | null | undefined, locale: Locale): T 
   return value[locale];
 }
 
+/**
+ * Cache entries are scoped to this server start: data written at startup
+ * (first-run content, one-time fixes in db/seed.ts) or by a new deployment is
+ * never hidden behind entries cached by the previous run. Admin saves still
+ * invalidate the cache immediately via the "content" tag.
+ */
+const CACHE_EPOCH = Date.now().toString(36);
+
 const cached = <A extends unknown[], R>(key: string, fn: (...args: A) => Promise<R>) =>
-  unstable_cache(fn, [key], { tags: [CONTENT_TAG], revalidate: 3600 });
+  unstable_cache(fn, [key, CACHE_EPOCH], { tags: [CONTENT_TAG], revalidate: 3600 });
 
 /** True while a signed-in admin previews drafts (Draft Mode). */
 export async function isPreview() {
