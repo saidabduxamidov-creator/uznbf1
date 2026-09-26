@@ -10,7 +10,7 @@ import { href, routes } from "@/lib/paths";
 export function LeadershipSection({ leaders, locale, t }: { leaders: Leader[]; locale: Locale; t: Dictionary }) {
   const s = t.home.leadership;
   return (
-    <section id="leadership" className="surface-light section-y">
+    <section id="leadership" className="anchor-section surface-light section-y">
       <div className="shell">
         <SectionIntro
           tone="light"

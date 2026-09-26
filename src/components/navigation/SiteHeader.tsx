@@ -18,10 +18,17 @@ import type { HeaderLabels, NavItem, SearchItem } from "./types";
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Homepage sections, in page order. On the homepage, menu items whose key is
- * listed here scroll to the section with the same id instead of opening the
- * full page. "partners" only marks where the news section ends.
+ * Homepage sections, in page order. Menu items whose key is listed here lead
+ * to the homepage section with the same id (from any page); the section's own
+ * button leads on to the full page. "partners" only marks where news ends.
  */
+/** Width from which the subtitle fits beside the full menu (menu labels differ in length per language). */
+const SUBTITLE_FROM: Record<Locale, string> = {
+  uz: "min-[1560px]:block",
+  ru: "min-[1800px]:block",
+  en: "min-[1536px]:block",
+};
+
 const HOME_SECTIONS = ["federation", "competitions", "leadership", "athletes", "regions", "news", "partners"];
 
 export function SiteHeader({
@@ -112,11 +119,18 @@ export function SiteHeader({
     };
   }, [onHome]);
 
-  const isSection = (key: string) => onHome && HOME_SECTIONS.includes(key);
+  const isSection = (key: string) => HOME_SECTIONS.includes(key);
+  const linkFor = (item: NavItem) => (isSection(item.key) ? `${home}#${item.key}` : item.href);
+  // Homepage: the section on screen. Other pages: the item whose page is open.
   const isActive = (item: NavItem) =>
-    isSection(item.key) ? section === item.key : pathname === item.href || pathname.startsWith(`${item.href}/`);
+    onHome ? section === item.key : pathname === item.href || pathname.startsWith(`${item.href}/`);
+  const currentType = onHome ? "location" : "page";
+  const solid = scrolled || menuOpen;
 
-  /** On the homepage: glide to the section (or to the top) instead of reloading the page. */
+  /**
+   * Already on the homepage: glide to the section (or back to the top) without
+   * reloading. From other pages the link opens the homepage at that section.
+   */
   const scrollTo = (e: MouseEvent, key: string | null) => {
     if (!onHome || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const target = key ? document.getElementById(key) : null;
@@ -126,19 +140,11 @@ export function SiteHeader({
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     // Next frame: the mobile menu has released its scroll lock by then.
     requestAnimationFrame(() => {
-      let top = 0;
-      if (target) {
-        // The section's own top padding keeps its heading clear of the header;
-        // on small screens (less padding) stop a little earlier for breathing room.
-        const header = document.querySelector("header")?.offsetHeight ?? 0;
-        const padding = parseFloat(getComputedStyle(target).paddingTop) || 0;
-        top = target.getBoundingClientRect().top + window.scrollY + Math.min(0, padding - header - 40);
-      }
-      window.scrollTo({ top, behavior });
+      if (target) target.scrollIntoView({ behavior, block: "start" });
+      else window.scrollTo({ top: 0, behavior });
       window.history.replaceState(window.history.state, "", key ? `#${key}` : home);
     });
   };
-  const solid = scrolled || menuOpen;
 
   return (
     <>
@@ -173,7 +179,12 @@ export function SiteHeader({
               <span className="font-display text-[1.35rem] font-extrabold leading-none tracking-[0.04em] text-bone-50">
                 UZNBF
               </span>
-              <span className="mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400 min-[1800px]:block">
+              <span
+                className={cn(
+                  "mt-1 hidden truncate text-[0.6rem] font-medium uppercase leading-none tracking-[0.2em] text-stone-400",
+                  SUBTITLE_FROM[locale],
+                )}
+              >
                 {labels.federationSubtitle}
               </span>
             </span>
@@ -187,9 +198,9 @@ export function SiteHeader({
                 return (
                   <li key={item.key}>
                     <Link
-                      href={item.href}
+                      href={linkFor(item)}
                       onClick={(e) => scrollTo(e, item.key)}
-                      aria-current={active ? (isSection(item.key) ? "location" : "page") : undefined}
+                      aria-current={active ? currentType : undefined}
                       className={cn(
                         "group relative inline-flex h-10 items-center px-2.5 t-nav transition-colors duration-300",
                         active ? "text-bone-50" : "text-bone-50/70 hover:text-bone-50",
@@ -281,9 +292,9 @@ export function SiteHeader({
                     className="border-b border-bone-50/10"
                   >
                     <Link
-                      href={item.href}
+                      href={linkFor(item)}
                       onClick={(e) => scrollTo(e, item.key)}
-                      aria-current={isActive(item) ? (isSection(item.key) ? "location" : "page") : undefined}
+                      aria-current={isActive(item) ? currentType : undefined}
                       className={cn(
                         "flex items-center justify-between py-4 t-display-sm transition-colors",
                         isActive(item) ? "text-azure-400" : "text-bone-50",

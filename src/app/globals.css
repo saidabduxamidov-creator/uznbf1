@@ -165,6 +165,13 @@
   padding-block: var(--section-y);
 }
 
+/* Homepage sections the menu links to: the section top lands at the top of
+   the screen (its own padding keeps the heading clear of the header); on small
+   screens, where that padding is shorter, it stops a little earlier. */
+@utility anchor-section {
+  scroll-margin-top: calc(max(0px, var(--header-h) + 40px - var(--section-y)) - var(--header-h) - 1rem);
+}
+
 /* ==========================================================================
    TYPOGRAPHY SCALE — fluid, clamp-based
    ========================================================================== */

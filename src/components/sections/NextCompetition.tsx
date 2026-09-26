@@ -16,7 +16,7 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
   const s = t.home.next;
 
   return (
-    <section id="competitions" className="bg-ink-900 pt-[var(--section-y)]">
+    <section id="competitions" className="anchor-section bg-ink-900 pt-[var(--section-y)]">
       <div className="shell">
         <SectionLabel>{s.label}</SectionLabel>
 

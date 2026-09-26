@@ -8,7 +8,7 @@ import { href, routes } from "@/lib/paths";
 export function Mission({ locale, t }: { locale: Locale; t: Dictionary }) {
   const s = t.home.mission;
   return (
-    <section id="federation" className="surface-light section-y">
+    <section id="federation" className="anchor-section surface-light section-y">
       <div className="shell">
         <SectionLabel tone="light">{s.label}</SectionLabel>
         <LineReveal lines={s.title} className="mt-8 max-w-[16ch] t-display-xl lg:max-w-none" />
