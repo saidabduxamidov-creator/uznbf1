@@ -22,11 +22,19 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * to the homepage section with the same id (from any page); the section's own
  * button leads on to the full page. "partners" only marks where news ends.
  */
-/** Width from which the subtitle fits beside the full menu (menu labels differ in length per language). */
+/*
+ * Widths (measured per language, labels differ in length) from which the Join
+ * button and the logo subtitle fit beside the full desktop menu (from 1280px).
+ */
+const JOIN_HIDDEN_BELOW: Record<Locale, string> = {
+  uz: "xl:max-[1399px]:hidden",
+  ru: "xl:max-[1439px]:hidden",
+  en: "",
+};
 const SUBTITLE_FROM: Record<Locale, string> = {
-  uz: "min-[1560px]:block",
-  ru: "min-[1800px]:block",
-  en: "min-[1536px]:block",
+  uz: "min-[1640px]:block",
+  ru: "min-[1850px]:block",
+  en: "min-[1480px]:block",
 };
 
 const HOME_SECTIONS = ["federation", "competitions", "leadership", "athletes", "regions", "news", "partners"];
@@ -233,8 +241,8 @@ export function SiteHeader({
               <SearchIcon />
             </button>
             <LanguageSwitcher locale={locale} label={labels.language} className="hidden xl:flex" />
-            {/* Full menu from 1280px; the Join button returns once there is room for it (1400px). */}
-            <span className="ml-1 hidden sm:block xl:ml-3 xl:max-[1399px]:hidden">
+            {/* Full menu from 1280px; the Join button returns once there is room for it. */}
+            <span className={cn("ml-1 hidden sm:block xl:ml-3", JOIN_HIDDEN_BELOW[locale])}>
               <Link href={joinHref} className={buttonClass({ size: "sm" })}>
                 {labels.join}
               </Link>

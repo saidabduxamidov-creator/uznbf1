@@ -23,6 +23,7 @@ export function AthletesSection({
 }) {
   const s = t.home.athletes;
   const coach = headCoach && !headCoach.placeholder ? headCoach : null;
+  const slots: (Athlete | null)[] = Array.from({ length: 4 }, (_, i) => athletes[i] ?? null);
 
   return (
     <section id="athletes" className="anchor-section grain relative bg-ink-950 section-y">
@@ -40,30 +41,31 @@ export function AthletesSection({
         )}
       </div>
 
-      {athletes.length > 0 ? (
-        <ul className="no-scrollbar shell mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
-          {athletes.slice(0, 4).map((a, i) => (
-            <li key={a.slug} className="w-[74%] shrink-0 snap-start xs:w-[58%] sm:w-[42%] lg:w-auto">
-              <Reveal delay={i * 0.08}>
-                <AthleteCard
-                  athlete={a}
-                  index={i + 1}
-                  region={regions.find((r) => r.slug === a.regionSlug) ?? null}
-                  locale={locale}
-                  t={t}
-                />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="shell mt-16 lg:mt-20">
-          <Reveal className="grid gap-10 border-y border-bone-50/10 py-12 lg:grid-cols-12 lg:items-center lg:py-16">
-            <div className="lg:col-span-7">
-              <h3 className="t-display-md">{s.emptyTitle}</h3>
-              <p className="mt-5 max-w-xl t-body text-bone-100/65">{s.emptyText}</p>
+      {/* Four cards: real athletes first, empty slots until the roster is filled in the admin panel. */}
+      <ul className="no-scrollbar shell mt-16 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto pb-2 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
+        {slots.map((a, i) => (
+          <li key={a?.slug ?? `slot-${i}`} className="w-[74%] shrink-0 snap-start xs:w-[58%] sm:w-[42%] lg:w-auto">
+            <Reveal delay={i * 0.08}>
+              <AthleteCard
+                athlete={a}
+                index={i + 1}
+                region={a ? (regions.find((r) => r.slug === a.regionSlug) ?? null) : null}
+                locale={locale}
+                t={t}
+              />
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+
+      {athletes.length === 0 && (
+        <div className="shell mt-14 lg:mt-20">
+          <Reveal className="grid gap-8 border-t border-bone-50/10 pt-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-8">
+              <h3 className="t-display-sm">{s.emptyTitle}</h3>
+              <p className="mt-3 max-w-xl t-body text-bone-100/65">{s.emptyText}</p>
             </div>
-            <div className="lg:col-span-5 lg:justify-self-end">
+            <div className="lg:col-span-4 lg:justify-self-end">
               <ButtonLink href={href(locale, routes.membershipApply)}>{s.emptyCta}</ButtonLink>
             </div>
           </Reveal>
