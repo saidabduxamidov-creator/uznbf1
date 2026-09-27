@@ -153,31 +153,46 @@ company email.
 
 ### 4B. In GoDaddy
 
-1. Go to **[godaddy.com](https://www.godaddy.com)** → **Sign in** → click
-   your name → **My Products**.
-2. Next to your domain, click **DNS** (or **Manage DNS**). You'll see a table
-   of **DNS Records**.
-3. **Remove anything that points the domain somewhere else:**
-   - Look for a **Forwarding** section on the same page, or under
-     **Domain → Forwarding**. If domain forwarding is on, **delete it**.
-   - If the domain is connected to GoDaddy's Website Builder or shows a
-     "Parked" page, the next step replaces that.
-4. **Edit the A record for `@`**, which means the main domain `uznbf.com`:
-   - Find the row with **Type = A** and **Name = @**. Click the **pencil
-     (Edit)** icon.
-   - **Value:** `75.2.60.5` (this is Netlify's address).
-   - **TTL:** 600 seconds, or "1/2 hour", whichever is the shortest option.
+Your domain currently shows GoDaddy's "Coming Soon" page, which comes from
+GoDaddy's Website Builder. The steps below point the domain at Netlify
+instead. Your GoDaddy email and the domain itself stay untouched.
+
+1. Go to **[godaddy.com](https://www.godaddy.com)** → **Sign in**. You land on
+   the **uznbf.com** dashboard (UZNBF, "Customize the Coming Soon page"…).
+2. In the left menu, click **Domain**. On the domain page, open the **DNS**
+   tab. You'll see a table of **DNS Records** with the columns Type, Name,
+   Data (or Value) and TTL.
+   - Another way there: your initials (top right) → **My Products** →
+     **Domains** → next to uznbf.com, **DNS**.
+3. **Turn off forwarding if it's on.** On the same DNS page, open the
+   **Forwarding** tab. If a domain or `www` forwarding is listed, delete it.
+   If it says there's no forwarding, go on.
+4. **Point the main domain (`uznbf.com`) at Netlify.**
+   - Find the row **Type = A**, **Name = @**. While the Coming Soon page is
+     active, its value shows as **WebsiteBuilder Site** or GoDaddy's own IP
+     address.
+   - Click the **pencil (Edit)** icon on that row. If GoDaddy warns that the
+     domain is connected to Website Builder or that the site will stop
+     showing, confirm. That's intended.
+   - **Value / Points to:** `75.2.60.5` (Netlify's address).
+   - **TTL:** choose **Custom → 600 seconds**, or the shortest option in the
+     list (for example "1/2 hour").
    - **Save.**
-   - If there are **other** A records with Name `@`, **delete them**. There
-     must be only one. Also delete any **AAAA** record with Name `@`.
-5. **Edit the CNAME record for `www`**:
-   - Find the row with **Type = CNAME** and **Name = www**, then click **Edit**.
-     If there isn't one, click **Add New Record** → Type **CNAME** → Name **www**.
-   - **Value:** `uznbf.netlify.app`, your Netlify address **without**
-     `https://`.
-   - **TTL:** 600 seconds / 1/2 hour → **Save.**
-6. **Don't touch** these records: **MX**, **TXT**, **NS**, **SOA**,
-   **SRV**. They handle email and the domain itself.
+   - If there are **other** A rows with Name `@`, delete them. There must be
+     only one. Also delete any **AAAA** row with Name `@` if one exists.
+5. **Point `www.uznbf.com` at Netlify.**
+   - Find the row **Type = CNAME**, **Name = www**. By default its value is
+     `@` or `uznbf.com`. Click **Edit**.
+   - **Value / Points to:** `uznbf.netlify.app`. Use your own Netlify
+     address from step 3, **without** `https://`.
+   - **TTL:** 600 seconds or the shortest option → **Save.**
+   - If there's no `www` row, click **Add New Record** → Type **CNAME** →
+     Name **www** → Value as above → **Save**.
+6. **Leave everything else as it is:** **NS**, **SOA**, **MX**, **TXT**
+   (including `_dmarc`), **SRV**, and the **`_domainconnect`** CNAME. They
+   keep the domain and email working.
+7. The Coming Soon page and GoDaddy's Website Builder aren't needed any more.
+   You don't have to delete them, but don't buy the builder plan.
 
 When you're done, the two important rows look like this:
 
