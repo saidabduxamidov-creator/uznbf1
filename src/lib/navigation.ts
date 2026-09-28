@@ -8,7 +8,7 @@ import { href, routes } from "./paths";
 // Main menu = the homepage sections in page order, then News, which opens its
 // own page. Membership is reached through the "Join" button (header, mobile
 // menu, footer).
-const PRIMARY = ["federation", "competitions", "leadership", "athletes", "regions", "news"] as const;
+const PRIMARY = ["federation", "leadership", "competitions", "athletes", "regions", "news"] as const;
 const SECONDARY = ["membership", "documents", "contact"] as const;
 
 export function getNavigation(locale: Locale, t: Dictionary) {

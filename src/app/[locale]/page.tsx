@@ -43,9 +43,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <JsonLd data={organizationSchema(locale, org)} />
       <Hero locale={locale} t={t} photo={photos.hero} />
       <Mission locale={locale} t={t} />
+      <LeadershipSection leaders={leaders} locale={locale} t={t} />
       <NextCompetition event={next} locale={locale} t={t} />
       <CompetitionLevels locale={locale} t={t} />
-      <LeadershipSection leaders={leaders} locale={locale} t={t} />
       <AthletesSection athletes={athletes} regions={regions} headCoach={headCoach} locale={locale} t={t} />
       <RegionsSection regions={regions} locale={locale} t={t} />
       <PartnersSection partners={partners} locale={locale} t={t} />
