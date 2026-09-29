@@ -54,7 +54,7 @@ export function LeaderProfileCard({
           sizes="(min-width: 1024px) 24vw, (min-width: 768px) 46vw, 100vw"
           className="aspect-[4/5] w-full"
         />
-        <FlagHoverLine />
+        <FlagHoverLine tone={tone} />
       </div>
 
       {vacant || !name ? (
