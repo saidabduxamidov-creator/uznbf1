@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { UZ_MAP_PATHS, UZ_MAP_VIEWBOX } from "@/content/geo/uzbekistan-map";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
@@ -35,7 +35,9 @@ export interface MapLabels {
  * Interactive SVG map of Uzbekistan's 14 administrative regions.
  * Clicking (or Enter on) a region selects it: the piece lifts out of the map
  * and the panel shows its details with a link to the region page. Clicking it
- * again clears the selection. Hovering previews another region meanwhile.
+ * again clears the selection, as does clicking outside the map, Escape,
+ * tabbing away, scrolling the map out of view or leaving the page.
+ * Hovering previews another region meanwhile.
  * Regions stay real links (href) so they work without JavaScript; the list
  * below the map links straight to each region page.
  */
@@ -50,6 +52,36 @@ export function UzbekistanMap({
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+
+  // While a region is selected, clear it as soon as the visitor's attention leaves the map.
+  useEffect(() => {
+    const el = root.current;
+    if (!selected || !el) return;
+    const clear = () => {
+      setSelected(null);
+      setHovered(null);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!el.contains(e.target as Node)) clear();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") clear();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) clear();
+    });
+    observer.observe(el);
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pagehide", clear);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pagehide", clear);
+    };
+  }, [selected]);
   const active = hovered ?? selected;
   const bySlug = new Map(regions.map((r) => [r.slug, r]));
   const current = active ? bySlug.get(active) ?? null : null;
@@ -57,7 +89,20 @@ export function UzbekistanMap({
   const paths = selected ? [...UZ_MAP_PATHS.filter((p) => p.id !== selected), ...UZ_MAP_PATHS.filter((p) => p.id === selected)] : UZ_MAP_PATHS;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+    <div
+      ref={root}
+      className="grid gap-10 lg:grid-cols-12 lg:gap-10"
+      onBlur={(e) => {
+        // Keyboard focus moved to another element outside the map (clicks are handled
+        // above). A container of the map taking focus (e.g. <main> after a click on
+        // plain text) is not leaving it.
+        const next = e.relatedTarget as Node | null;
+        if (next && !e.currentTarget.contains(next) && !next.contains(e.currentTarget)) {
+          setSelected(null);
+          setHovered(null);
+        }
+      }}
+    >
       <div className="lg:col-span-8" onMouseLeave={() => setHovered(null)}>
         <svg
           viewBox={UZ_MAP_VIEWBOX}
@@ -99,9 +144,9 @@ export function UzbekistanMap({
                 <path
                   d={d}
                   className={cn(
-                    "cursor-pointer transition-[fill,stroke,opacity,transform,filter] duration-500 ease-out [transform-box:fill-box] [transform-origin:center]",
+                    "cursor-pointer transition-[fill,stroke,opacity,transform,filter] duration-500 ease-out",
                     isSelected
-                      ? "-translate-y-1.5 scale-[1.04] fill-azure-500/40 stroke-azure-400 [filter:drop-shadow(0_14px_18px_rgba(0,0,0,0.65))]"
+                      ? "-translate-y-1.5 fill-azure-500/40 stroke-azure-400 [filter:drop-shadow(0_14px_18px_rgba(0,0,0,0.65))]"
                       : isHovered
                         ? "fill-azure-500/25 stroke-azure-400/80"
                         : region.established
