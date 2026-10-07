@@ -203,8 +203,10 @@ export interface FederationDocument {
 export interface Partner {
   slug: string;
   name: string | null;
-  /** Kind of partnership shown under the logo, e.g. "Taʼlim hamkori". */
+  /** Kind of partnership shown under the logo, e.g. "Fitnes hamkori". */
   category: Localized | null;
+  /** A few sentences about the organisation and the partnership. */
+  description?: Localized | null;
   logo: MediaAsset | null;
   url: string | null;
   placeholder: boolean;

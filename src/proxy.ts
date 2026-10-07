@@ -5,7 +5,7 @@ const ADMIN_COOKIE = "uznbf_admin";
 
 /**
  * - Public site: every page lives under /uz, /ru or /en; paths without a
- *   locale redirect to the visitor's saved language (default Uzbek).
+ *   locale redirect to the visitor's saved language (default English).
  * - Admin: signed-out visitors are sent to the login page. (Sessions are
  *   fully verified server-side on every admin page and action.)
  */

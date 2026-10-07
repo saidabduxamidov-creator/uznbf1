@@ -35,10 +35,10 @@ const SUBTITLE_FROM: Record<Locale, string> = {
 /**
  * Homepage sections, in page order. Menu items whose key is listed here lead
  * to the homepage section with the same id (from any page); the section's own
- * button leads on to the full page. Other items (news) open their own page.
- * "partners" only marks where the regions section ends.
+ * button leads on to the full page. "partners" only marks where the news
+ * section ends.
  */
-const HOME_SECTIONS = ["federation", "leadership", "competitions", "athletes", "regions", "partners"];
+const HOME_SECTIONS = ["federation", "leadership", "competitions", "athletes", "regions", "news", "partners"];
 
 export function SiteHeader({
   locale,

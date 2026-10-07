@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "UZNBF — Oʻzbekiston tabiiy bodibilding federatsiyasi",
+    name: "UZNBF — Uzbekistan Natural Bodybuilding Federation",
     short_name: "UZNBF",
-    start_url: "/uz",
+    start_url: "/",
     display: "standalone",
     background_color: "#080808",
     theme_color: "#080808",

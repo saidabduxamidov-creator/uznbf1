@@ -1,7 +1,8 @@
-export const locales = ["uz", "ru", "en"] as const;
+/** English is the primary language; the order is also the language switcher's order. */
+export const locales = ["en", "uz", "ru"] as const;
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "uz";
+export const defaultLocale: Locale = "en";
 
 export const localeCookie = "UZNBF_LOCALE";
 

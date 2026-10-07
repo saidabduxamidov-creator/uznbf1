@@ -3,12 +3,13 @@
  * the Charter entry and organisation settings. Existing rows are never
  * overwritten, so edits made in the Admin panel are always preserved.
  */
-import { eq, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
+import { defaultNews } from "@/content/news";
 import { defaultOrganization } from "@/content/organization";
-import { defaultPartners } from "@/content/partners";
+import { defaultPartners, fitcityDescription } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
 import type { DB } from "./client";
 import * as s from "./schema";
@@ -67,20 +68,40 @@ export async function seed(db: DB) {
       .onConflictDoNothing();
   }
 
-  // One-time: FitCity moved to the front. Only reorders when the original
-  // order (tift 0, isft 1, fitcity 2) was never changed in the Admin panel.
-  const [reorder] = await db
+  // One-time (Oct 2026): FitCity is the only partner. The two universities go
+  // to the trash (restorable in the Admin panel for 30 days) and FitCity gets
+  // its description unless one was already entered.
+  const [fitcityOnly] = await db
     .insert(s.settings)
-    .values({ key: "seed.partners-order-2", value: true })
+    .values({ key: "seed.partners-fitcity-only", value: true })
     .onConflictDoNothing()
     .returning({ key: s.settings.key });
-  if (reorder) {
-    const rows = await db.select({ slug: s.partners.slug, sortOrder: s.partners.sortOrder }).from(s.partners);
-    const order = Object.fromEntries(rows.map((r) => [r.slug, r.sortOrder]));
-    if (order.tift === 0 && order.isft === 1 && order.fitcity === 2) {
-      for (const [slug, sortOrder] of [["fitcity", 0], ["tift", 1], ["isft", 2]] as const) {
-        await db.update(s.partners).set({ sortOrder }).where(eq(s.partners.slug, slug));
-      }
+  if (fitcityOnly) {
+    await db
+      .update(s.partners)
+      .set({ deletedAt: new Date(), updatedAt: new Date() })
+      .where(and(inArray(s.partners.slug, ["tift", "isft"]), isNull(s.partners.deletedAt)));
+    const [fitcity] = await db.select({ data: s.partners.data }).from(s.partners).where(eq(s.partners.slug, "fitcity"));
+    const data = fitcity?.data as Record<string, unknown> | undefined;
+    if (data && !data.description) {
+      await db
+        .update(s.partners)
+        .set({ data: { ...data, description: fitcityDescription }, updatedAt: new Date() })
+        .where(eq(s.partners.slug, "fitcity"));
     }
+  }
+
+  // Articles are added once (Oct 2026); afterwards they are managed in the
+  // Admin panel and deleted ones do not come back.
+  const [newsMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.news-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (newsMarker) {
+    await db
+      .insert(s.news)
+      .values(defaultNews.map(({ slug, date, ...data }) => ({ slug, date, published: true, data })))
+      .onConflictDoNothing();
   }
 }

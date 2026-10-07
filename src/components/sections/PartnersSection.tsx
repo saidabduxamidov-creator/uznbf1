@@ -6,6 +6,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { SectionIntro } from "@/components/ui/SectionIntro";
+import { cn } from "@/lib/cn";
 import { l } from "@/lib/content";
 import { href, routes } from "@/lib/paths";
 
@@ -28,6 +29,8 @@ const cardClass =
 export function PartnersSection({ partners, locale, t }: { partners: Partner[]; locale: Locale; t: Dictionary }) {
   const s = t.home.partners;
   const partnerHref = href(locale, `${routes.contact}?topic=partnership`);
+  // A single partner gets a wide card (logo beside its description) instead of a grid tile.
+  const single = partners.length === 1;
 
   return (
     <section id="partners" className="anchor-section border-t border-ink-950/10 bg-bone-50 text-ink-950 [color-scheme:light] section-y">
@@ -48,13 +51,55 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
         />
 
         {partners.length > 0 && (
-          <ul className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-20 xl:grid-cols-4">
+          <ul className={cn("mt-16 grid gap-4 lg:mt-20", single ? "lg:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4")}>
             {partners.map((p, i) => {
               const category = l(p.category, locale);
-              const card = (
+              const description = l(p.description ?? null, locale);
+              const logo = (
+                <span className={cn("flex flex-1 items-center justify-center px-8 py-10", single ? "min-h-56 md:min-h-72" : "min-h-48")}>
+                  {p.logo ? (
+                    <span className="relative block max-w-full shrink" style={logoBox(p.logo)}>
+                      <Image
+                        src={p.logo.src}
+                        alt={p.logo.alt[locale] || p.name || ""}
+                        fill
+                        sizes="260px"
+                        className="object-contain transition duration-500 ease-out group-hover:scale-[1.04]"
+                      />
+                    </span>
+                  ) : (
+                    <span className="t-display-sm text-ink-950/70">{p.name}</span>
+                  )}
+                </span>
+              );
+              const text = (
+                <span className={cn("block", single ? "flex flex-col justify-center p-6 sm:p-10" : "border-t border-ink-950/10 px-6 py-5")}>
+                  <span className={cn("block font-semibold leading-snug text-ink-950", single && "t-display-sm")}>{p.name}</span>
+                  {category && <span className={cn("block t-small text-stone-600", single ? "mt-2" : "mt-1")}>{category}</span>}
+                  {description && (
+                    <span className={cn("block t-small text-ink-950/70", single ? "mt-6 max-w-prose t-body" : "mt-4")}>{description}</span>
+                  )}
+                  {single && p.url && (
+                    <span className="mt-8 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700">
+                      {p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                      <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  )}
+                </span>
+              );
+              const number = <span className="tabular">{String(i + 1).padStart(2, "0")}</span>;
+              const card = single ? (
+                <span className="grid flex-1 md:grid-cols-2">
+                  <span className="relative flex border-b border-ink-950/10 md:border-b-0 md:border-r">
+                    <span className="absolute left-6 top-5 t-label text-stone-500">{number}</span>
+                    {logo}
+                  </span>
+                  {text}
+                </span>
+              ) : (
                 <>
                   <span className="flex items-center justify-between px-6 pt-5 t-label text-stone-500">
-                    <span className="tabular">{String(i + 1).padStart(2, "0")}</span>
+                    {number}
                     {p.url && (
                       <ArrowUpRight
                         size={18}
@@ -62,29 +107,12 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
                       />
                     )}
                   </span>
-                  <span className="flex min-h-48 flex-1 items-center justify-center px-8 py-10">
-                    {p.logo ? (
-                      <span className="relative block max-w-full shrink" style={logoBox(p.logo)}>
-                        <Image
-                          src={p.logo.src}
-                          alt={p.logo.alt[locale] || p.name || ""}
-                          fill
-                          sizes="260px"
-                          className="object-contain transition duration-500 ease-out group-hover:scale-[1.04]"
-                        />
-                      </span>
-                    ) : (
-                      <span className="t-display-sm text-ink-950/70">{p.name}</span>
-                    )}
-                  </span>
-                  <span className="block border-t border-ink-950/10 px-6 py-5">
-                    <span className="block font-semibold leading-snug text-ink-950">{p.name}</span>
-                    {category && <span className="mt-1 block t-small text-stone-600">{category}</span>}
-                  </span>
+                  {logo}
+                  {text}
                 </>
               );
               return (
-                <li key={p.slug}>
+                <li key={p.slug} className={cn(single && "lg:col-span-2")}>
                   <Reveal delay={i * 0.07} className="h-full">
                     {p.url ? (
                       <a

@@ -7,6 +7,7 @@ import { CompetitionLevels } from "@/components/sections/CompetitionLevels";
 import { Hero } from "@/components/sections/Hero";
 import { LeadershipSection } from "@/components/sections/LeadershipSection";
 import { Mission } from "@/components/sections/Mission";
+import { NewsSection } from "@/components/sections/NewsSection";
 import { NextCompetition } from "@/components/sections/NextCompetition";
 import { PartnersSection } from "@/components/sections/PartnersSection";
 import { RegionsSection } from "@/components/sections/RegionsSection";
@@ -15,6 +16,7 @@ import {
   getLeaderByRole,
   getLeaders,
   getMediaSlots,
+  getNews,
   getNextCompetition,
   getOrganization,
   getPartners,
@@ -27,10 +29,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  const [leaders, athletes, regions, partners, next, headCoach, photos, org] = await Promise.all([
+  const [leaders, athletes, regions, news, partners, next, headCoach, photos, org] = await Promise.all([
     getLeaders(),
     getAthletes(),
     getRegions(),
+    getNews(),
     getPartners(),
     getNextCompetition(),
     getLeaderByRole("head-coach"),
@@ -48,6 +51,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <CompetitionLevels locale={locale} t={t} />
       <AthletesSection athletes={athletes} regions={regions} headCoach={headCoach} locale={locale} t={t} />
       <RegionsSection regions={regions} locale={locale} t={t} />
+      <NewsSection news={news} locale={locale} t={t} />
       <PartnersSection partners={partners} locale={locale} t={t} />
     </>
   );

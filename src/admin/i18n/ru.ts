@@ -322,6 +322,9 @@ const strings: Record<string, string> = {
   "Tashkilot nomi": "Название организации",
   "Logotip (shaffof fonli PNG maʼqul)": "Логотип (желательно PNG с прозрачным фоном)",
   "Hamkorlik yoʻnalishi": "Направление партнёрства",
+  "Hamkor haqida": "О партнёре",
+  "2–3 gap: tashkilot kim va hamkorlik nimadan iborat. Hamkorlar boʻlimida koʻrinadi.":
+    "2–3 предложения: кто эта организация и в чём состоит партнёрство. Показывается в разделе «Партнёры».",
   "Logotip ostida koʻrinadi. Masalan: Taʼlim hamkori, Fitnes hamkori.": "Показывается под логотипом. Например: образовательный партнёр, фитнес-партнёр.",
   "Veb-sayt havolasi": "Ссылка на сайт",
 

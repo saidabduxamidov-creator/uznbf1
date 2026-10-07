@@ -40,7 +40,7 @@ export function l<T>(value: Localized<T> | null | undefined, locale: Locale): T 
   // Fall back to another language when a translation has not been entered yet.
   const empty = (v: unknown) => v == null || v === "" || (Array.isArray(v) && v.length === 0);
   if (!empty(value[locale])) return value[locale];
-  for (const alt of ["uz", "ru", "en"] as const) if (!empty(value[alt])) return value[alt];
+  for (const alt of ["en", "uz", "ru"] as const) if (!empty(value[alt])) return value[alt];
   return value[locale];
 }
 
@@ -245,7 +245,7 @@ export const getPartners = cached("partners", async (): Promise<Partner[]> => {
     .orderBy(asc(schema.partners.sortOrder));
   const partners: Partner[] = rows.map((r) => {
     const d = r.data as Partner;
-    return { ...d, category: d.category ?? null, slug: r.slug, placeholder: false };
+    return { ...d, category: d.category ?? null, description: d.description ?? null, slug: r.slug, placeholder: false };
   });
 
   // Logos uploaded in the Admin panel: take their pixel size from the file library.

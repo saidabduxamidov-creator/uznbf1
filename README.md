@@ -5,7 +5,7 @@ Official website and administration panel of the **Uzbekistan Natural Bodybuildi
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Motion · PostgreSQL (Drizzle ORM) · Zod.
 
-- Public site in three languages: **Uzbek (default)**, Russian, English — `/uz`, `/ru`, `/en`
+- Public site in three languages: **English (default)**, Uzbek, Russian — `/en`, `/uz`, `/ru`
 - Admin panel at **`/admin`** (interface in Uzbek or Russian): membership applications → member
   registry, contact inbox, and all site content (leadership, news, competitions, athletes, regions,
   documents, partners, settings)
