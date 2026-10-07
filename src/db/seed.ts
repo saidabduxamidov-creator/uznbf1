@@ -7,7 +7,7 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
-import { defaultNews } from "@/content/news";
+import { defaultNews, newsFromAbroad } from "@/content/news";
 import { defaultOrganization } from "@/content/organization";
 import { defaultPartners, fitcityDescription } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
@@ -91,17 +91,23 @@ export async function seed(db: DB) {
     }
   }
 
-  // Articles are added once (Oct 2026); afterwards they are managed in the
+  // Articles are added once per batch; afterwards they are managed in the
   // Admin panel and deleted ones do not come back.
-  const [newsMarker] = await db
-    .insert(s.settings)
-    .values({ key: "seed.news-2026-10", value: true })
-    .onConflictDoNothing()
-    .returning({ key: s.settings.key });
-  if (newsMarker) {
-    await db
-      .insert(s.news)
-      .values(defaultNews.map(({ slug, date, ...data }) => ({ slug, date, published: true, data })))
-      .onConflictDoNothing();
+  const newsBatches = [
+    { key: "seed.news-2026-10", articles: defaultNews },
+    { key: "seed.news-2026-10-abroad", articles: newsFromAbroad },
+  ];
+  for (const batch of newsBatches) {
+    const [added] = await db
+      .insert(s.settings)
+      .values({ key: batch.key, value: true })
+      .onConflictDoNothing()
+      .returning({ key: s.settings.key });
+    if (added) {
+      await db
+        .insert(s.news)
+        .values(batch.articles.map(({ slug, date, ...data }) => ({ slug, date, published: true, data })))
+        .onConflictDoNothing();
+    }
   }
 }

@@ -286,3 +286,351 @@ export const defaultNews: DefaultArticle[] = [
     }),
   },
 ];
+
+const source = (label: Record<keyof Localized, string>, name: string, href: string) => ({
+  en: { p: [`${label.en}: `, { text: name, href }] },
+  uz: { p: [`${label.uz}: `, { text: name, href }] },
+  ru: { p: [`${label.ru}: `, { text: name, href }] },
+});
+const SOURCE = { en: "Source", uz: "Manba", ru: "Источник" };
+const SOURCES = { en: "Sources", uz: "Manbalar", ru: "Источники" };
+
+/**
+ * Second batch (Oct 2026): news from the international natural bodybuilding
+ * world, rewritten from the linked sources.
+ */
+export const newsFromAbroad: DefaultArticle[] = (() => {
+  const calgary = source(SOURCE, "Visit Calgary — WNBF Worlds 37", "https://www.visitcalgary.com/events/wnbf-worlds-37");
+  const wnbfNews = source(SOURCE, "World Natural Bodybuilding Federation (WNBF)", "https://worldnaturalbb.com/news/");
+  const npcRules = "https://npcnewsonline.com/npc-ifbb-pro-natural-contest-rules/";
+  const study = source(SOURCE, "Applied Sciences 2025, 15(1), 79 — doi.org/10.3390/app15010079", "https://doi.org/10.3390/app15010079");
+
+  return [
+    {
+      slug: "wnbf-world-championships-calgary-2026",
+      category: "competitions",
+      date: "2026-10-07",
+      image: null,
+      title: {
+        en: "Natural bodybuilding’s World Championships head to Canada for the first time",
+        uz: "Tabiiy bodibilding boʻyicha jahon chempionati ilk bor Kanadada oʻtadi",
+        ru: "Чемпионат мира по натуральному бодибилдингу впервые пройдёт в Канаде",
+      },
+      excerpt: {
+        en: "On 20–21 November 2026 Calgary hosts the WNBF Amateur and Pro World Championships — the first time in 37 years they leave the United States.",
+        uz: "2026-yil 20–21-noyabr kunlari Kalgari WNBF havaskorlar va professionallar jahon chempionatini qabul qiladi — 37 yil ichida ilk bor musobaqa AQShdan tashqarida oʻtkaziladi.",
+        ru: "20–21 ноября 2026 года Калгари примет чемпионаты мира WNBF среди любителей и профессионалов — впервые за 37 лет турнир пройдёт за пределами США.",
+      },
+      body: body({
+        en: [
+          "The World Natural Bodybuilding Federation (WNBF) — one of the oldest drug-tested bodybuilding organisations — is taking its flagship event abroad. The WNBF Amateur and Pro World Championships, “Worlds 37”, will be held on 20–21 November 2026 at the Bella Concert Hall in Calgary, Canada.",
+          { h: "A first in the event’s history" },
+          "For 37 years the championships have been held in the United States. Calgary is the first city outside the USA chosen to host them.",
+          {
+            ul: [
+              "More than 400 natural bodybuilding and physique athletes are expected",
+              "Competitors will represent more than 65 countries",
+              "Organisers expect over 1,000 spectators",
+            ],
+          },
+          { h: "Why it matters" },
+          "A World Championship that brings together athletes from dozens of countries shows how far drug-tested bodybuilding has grown. For federations like ours, it is a clear sign that the international stage for clean athletes keeps getting bigger.",
+          calgary.en,
+        ],
+        uz: [
+          "Eng qadimiy dopingsiz bodibilding tashkilotlaridan biri — Butunjahon tabiiy bodibilding federatsiyasi (WNBF) oʻzining asosiy musobaqasini xorijga olib chiqmoqda. WNBF havaskorlar va professionallar jahon chempionati — «Worlds 37» 2026-yil 20–21-noyabr kunlari Kanadaning Kalgari shahridagi Bella Concert Hall’da boʻlib oʻtadi.",
+          { h: "Musobaqa tarixida birinchi marta" },
+          "37 yil davomida chempionat Qoʻshma Shtatlarda oʻtkazib kelingan. Kalgari uni qabul qiladigan AQShdan tashqaridagi birinchi shahar boʻldi.",
+          {
+            ul: [
+              "400 dan ortiq tabiiy bodibilding va fizik sportchilari kutilmoqda",
+              "Ishtirokchilar 65 dan ortiq mamlakatni vakil qiladi",
+              "Tashkilotchilar 1 000 dan ortiq tomoshabin kelishini kutmoqda",
+            ],
+          },
+          { h: "Bu nega muhim" },
+          "Oʻnlab mamlakatlar sportchilarini birlashtirgan jahon chempionati dopingsiz bodibilding qanchalik rivojlanganini koʻrsatadi. Biz kabi federatsiyalar uchun bu toza sportchilar uchun xalqaro sahna tobora kengayib borayotganining aniq belgisi.",
+          calgary.uz,
+        ],
+        ru: [
+          "Всемирная федерация натурального бодибилдинга (WNBF) — одна из старейших организаций бодибилдинга с допинг-контролем — проводит главный турнир за рубежом. Чемпионаты мира WNBF среди любителей и профессионалов, «Worlds 37», пройдут 20–21 ноября 2026 года в Bella Concert Hall в Калгари (Канада).",
+          { h: "Впервые в истории турнира" },
+          "37 лет чемпионат проходил в США. Калгари стал первым городом за пределами США, выбранным для его проведения.",
+          {
+            ul: [
+              "Ожидается более 400 спортсменов натурального бодибилдинга и физика",
+              "Участники будут представлять более 65 стран",
+              "Организаторы ждут более 1 000 зрителей",
+            ],
+          },
+          { h: "Почему это важно" },
+          "Чемпионат мира, собирающий спортсменов из десятков стран, показывает, насколько вырос бодибилдинг с допинг-контролем. Для таких федераций, как наша, это явный знак: международная сцена для чистых спортсменов продолжает расширяться.",
+          calgary.ru,
+        ],
+      }),
+    },
+    {
+      slug: "wnbf-new-countries-2026",
+      category: "federation",
+      date: "2026-10-06",
+      image: null,
+      title: {
+        en: "Four new countries join the World Natural Bodybuilding Federation in 2026",
+        uz: "2026-yilda Butunjahon tabiiy bodibilding federatsiyasiga toʻrtta yangi davlat qoʻshildi",
+        ru: "В 2026 году во Всемирную федерацию натурального бодибилдинга вошли четыре новые страны",
+      },
+      excerpt: {
+        en: "Tunisia, Paraguay, Morocco and Myanmar now have national WNBF affiliates — natural bodybuilding keeps spreading across Africa, South America and Asia.",
+        uz: "Tunis, Paragvay, Marokash va Myanmada WNBFning milliy boʻlinmalari ochildi — tabiiy bodibilding Afrika, Janubiy Amerika va Osiyoda tobora keng tarqalmoqda.",
+        ru: "В Тунисе, Парагвае, Марокко и Мьянме появились национальные отделения WNBF — натуральный бодибилдинг продолжает распространяться в Африке, Южной Америке и Азии.",
+      },
+      body: body({
+        en: [
+          "The World Natural Bodybuilding Federation (WNBF) has welcomed four new national affiliates this year, extending drug-tested competition to new regions.",
+          {
+            ul: [
+              "Tunisia (February) — one of the first North African countries to join the WNBF",
+              "Paraguay (February) — the federation’s newest South American affiliate",
+              "Morocco (May)",
+              "Myanmar (May)",
+            ],
+          },
+          { h: "A growing global movement" },
+          "Each new affiliate means athletes in that country can compete in tested events at home and qualify for the international stage. The spread to North Africa, South America and Southeast Asia in a single year shows how quickly interest in clean, natural bodybuilding is growing worldwide.",
+          "UZNBF follows these developments closely as it builds natural bodybuilding in Uzbekistan.",
+          wnbfNews.en,
+        ],
+        uz: [
+          "Butunjahon tabiiy bodibilding federatsiyasi (WNBF) bu yil toʻrtta yangi milliy boʻlinmani qabul qildi va dopingsiz musobaqalarni yangi hududlarga olib chiqdi.",
+          {
+            ul: [
+              "Tunis (fevral) — WNBFga qoʻshilgan ilk Shimoliy Afrika davlatlaridan biri",
+              "Paragvay (fevral) — federatsiyaning Janubiy Amerikadagi eng yangi boʻlinmasi",
+              "Marokash (may)",
+              "Myanma (may)",
+            ],
+          },
+          { h: "Oʻsib borayotgan jahon harakati" },
+          "Har bir yangi boʻlinma oʻsha mamlakat sportchilari oʻz yurtida nazorat ostidagi musobaqalarda qatnashib, xalqaro sahnaga yoʻllanma olishi mumkinligini anglatadi. Bir yil ichida Shimoliy Afrika, Janubiy Amerika va Janubi-Sharqiy Osiyoga kengayish toza, tabiiy bodibildingga qiziqish butun dunyoda qanchalik tez oʻsayotganini koʻrsatadi.",
+          "UZNBF Oʻzbekistonda tabiiy bodibildingni rivojlantirar ekan, bu jarayonlarni diqqat bilan kuzatib bormoqda.",
+          wnbfNews.uz,
+        ],
+        ru: [
+          "Всемирная федерация натурального бодибилдинга (WNBF) в этом году приняла четыре новых национальных отделения и вывела соревнования с допинг-контролем в новые регионы.",
+          {
+            ul: [
+              "Тунис (февраль) — одна из первых стран Северной Африки в составе WNBF",
+              "Парагвай (февраль) — самое новое южноамериканское отделение федерации",
+              "Марокко (май)",
+              "Мьянма (май)",
+            ],
+          },
+          { h: "Растущее мировое движение" },
+          "Каждое новое отделение даёт спортсменам страны возможность выступать на турнирах с допинг-контролем у себя дома и пробиваться на международную арену. Расширение в Северную Африку, Южную Америку и Юго-Восточную Азию всего за один год показывает, как быстро растёт интерес к чистому натуральному бодибилдингу во всём мире.",
+          "UZNBF внимательно следит за этими событиями, развивая натуральный бодибилдинг в Узбекистане.",
+          wnbfNews.ru,
+        ],
+      }),
+    },
+    {
+      slug: "natural-pro-shows-2026",
+      category: "competitions",
+      date: "2026-10-05",
+      image: null,
+      title: {
+        en: "Even the biggest pro league runs drug-tested “Natural Pro” shows",
+        uz: "Eng yirik professional liga ham dopingsiz «Natural Pro» musobaqalarini oʻtkazmoqda",
+        ru: "Даже крупнейшая профессиональная лига проводит турниры «Natural Pro» с допинг-контролем",
+      },
+      excerpt: {
+        en: "Alongside its untested shows, the IFBB Pro League held a full 2026 season of Natural Pro contests with strict anti-doping rules.",
+        uz: "IFBB Pro League nazoratsiz musobaqalari bilan bir qatorda 2026-yilda qatʼiy antidoping qoidalariga ega Natural Pro musobaqalarining toʻliq mavsumini oʻtkazdi.",
+        ru: "Наряду с турнирами без допинг-контроля IFBB Pro League провела в 2026 году полноценный сезон турниров Natural Pro со строгими антидопинговыми правилами.",
+      },
+      body: body({
+        en: [
+          "The IFBB Pro League is the largest professional bodybuilding organisation in the world — and most of its shows do not test athletes for performance-enhancing drugs. Yet the same league also runs a separate series of drug-tested “Natural Pro” contests.",
+          { h: "A busy 2026 season" },
+          "This year’s Natural Pro calendar in the United States included, among others:",
+          {
+            ul: [
+              "the Oregon Natural Pro in Salem (27 June)",
+              "the Emerald Cup Natural Pro in Bellevue, Washington",
+              "the Las Vegas Natural Pro",
+              "the Kansas City Natural Pro",
+            ],
+          },
+          { h: "Strict rules" },
+          {
+            p: [
+              "Under the ",
+              { text: "NPC / IFBB Pro natural contest rules", href: npcRules },
+              ", athletes must stay clear of banned substances — anabolic agents, hormone modulators, insulin and more — for set periods before competing, ranging from three years down to twelve hours depending on the substance.",
+            ],
+          },
+          { h: "Why it matters" },
+          "When even the league best known for untested bodybuilding builds a dedicated natural series, it shows how strong the demand for clean competition has become — from athletes and from fans.",
+          {
+            p: [
+              `${SOURCES.en}: `,
+              { text: "NPC News Online — natural contest rules", href: npcRules },
+              "; ",
+              { text: "Fitness Volt — 2026 Oregon Natural Pro", href: "https://fitnessvolt.com/bodybuilding/contests/2026-oregon-natural-pro/" },
+            ],
+          },
+        ],
+        uz: [
+          "IFBB Pro League — dunyodagi eng yirik professional bodibilding tashkiloti, uning aksariyat musobaqalarida sportchilar doping uchun tekshirilmaydi. Biroq aynan shu liga dopingsiz «Natural Pro» musobaqalarining alohida turkumini ham oʻtkazadi.",
+          { h: "Serqirra 2026-yil mavsumi" },
+          "Bu yil AQShdagi Natural Pro taqvimiga, jumladan, quyidagilar kirdi:",
+          {
+            ul: [
+              "Salemdagi Oregon Natural Pro (27-iyun)",
+              "Bellevyu (Vashington shtati)dagi Emerald Cup Natural Pro",
+              "Las Vegas Natural Pro",
+              "Kansas City Natural Pro",
+            ],
+          },
+          { h: "Qatʼiy qoidalar" },
+          {
+            p: [
+              { text: "NPC / IFBB Pro tabiiy musobaqalar qoidalariga", href: npcRules },
+              " koʻra, sportchilar taqiqlangan moddalarni — anabolik vositalar, gormon modulyatorlari, insulin va boshqalarni musobaqadan oldin belgilangan muddat davomida qabul qilmasliklari shart. Bu muddat moddaga qarab uch yildan oʻn ikki soatgacha.",
+            ],
+          },
+          { h: "Bu nega muhim" },
+          "Nazoratsiz bodibilding bilan tanilgan liga ham alohida tabiiy turkum tashkil etar ekan, bu toza musobaqalarga sportchilar va muxlislar talabi qanchalik kuchliligini koʻrsatadi.",
+          {
+            p: [
+              `${SOURCES.uz}: `,
+              { text: "NPC News Online — tabiiy musobaqalar qoidalari", href: npcRules },
+              "; ",
+              { text: "Fitness Volt — 2026 Oregon Natural Pro", href: "https://fitnessvolt.com/bodybuilding/contests/2026-oregon-natural-pro/" },
+            ],
+          },
+        ],
+        ru: [
+          "IFBB Pro League — крупнейшая профессиональная организация бодибилдинга в мире, и на большинстве её турниров спортсменов не проверяют на допинг. Тем не менее та же лига проводит отдельную серию турниров «Natural Pro» с допинг-контролем.",
+          { h: "Насыщенный сезон 2026 года" },
+          "В календарь Natural Pro в США в этом году вошли, в частности:",
+          {
+            ul: [
+              "Oregon Natural Pro в Сейлеме (27 июня)",
+              "Emerald Cup Natural Pro в Белвью (штат Вашингтон)",
+              "Las Vegas Natural Pro",
+              "Kansas City Natural Pro",
+            ],
+          },
+          { h: "Строгие правила" },
+          {
+            p: [
+              "По ",
+              { text: "правилам натуральных турниров NPC / IFBB Pro", href: npcRules },
+              " спортсмены обязаны не применять запрещённые вещества — анаболические средства, гормональные модуляторы, инсулин и другие — в течение установленного срока до старта: в зависимости от вещества от трёх лет до двенадцати часов.",
+            ],
+          },
+          { h: "Почему это важно" },
+          "Если даже лига, известная бодибилдингом без допинг-контроля, создаёт отдельную натуральную серию, значит, спрос на чистые соревнования со стороны спортсменов и зрителей стал по-настоящему сильным.",
+          {
+            p: [
+              `${SOURCES.ru}: `,
+              { text: "NPC News Online — правила натуральных турниров", href: npcRules },
+              "; ",
+              { text: "Fitness Volt — 2026 Oregon Natural Pro", href: "https://fitnessvolt.com/bodybuilding/contests/2026-oregon-natural-pro/" },
+            ],
+          },
+        ],
+      }),
+    },
+    {
+      slug: "study-seven-month-contest-prep",
+      category: "athletes",
+      date: "2026-10-03",
+      image: null,
+      title: {
+        en: "Science: what seven months of contest prep did to a natural bodybuilder",
+        uz: "Ilm-fan: yetti oylik tayyorgarlik tabiiy bodibildingchi organizmini qanday oʻzgartirdi",
+        ru: "Наука: что семь месяцев подготовки сделали с натуральным бодибилдером",
+      },
+      excerpt: {
+        en: "A 2025 study tracked a drug-free athlete for 31 weeks: fat fell from 17.9 to 4.2 kg while most muscle was kept — but bone density dropped too.",
+        uz: "2025-yilgi tadqiqot dopingsiz sportchini 31 hafta kuzatdi: yogʻ massasi 17,9 kg dan 4,2 kg gacha kamaydi, mushaklarning katta qismi saqlab qolindi — biroq suyak zichligi ham pasaydi.",
+        ru: "Исследование 2025 года 31 неделю наблюдало за спортсменом без допинга: жир снизился с 17,9 до 4,2 кг при сохранении большей части мышц — но плотность костей тоже уменьшилась.",
+      },
+      body: body({
+        en: [
+          "How does a long diet before a show change a natural athlete’s body? A case study published in 2025 in the journal Applied Sciences followed a male natural bodybuilder through 31 weeks — about seven months — of preparation, measuring him with a DEXA scan and blood tests at the start, at the midpoint and one week before the contest.",
+          { h: "The numbers" },
+          {
+            ul: [
+              "Fat mass: 17.9 kg → 13.1 kg → 4.2 kg",
+              "Lean (muscle) mass: 69.9 kg → 68.2 kg → 66.7 kg",
+              "Energy intake fell gradually by 27.6%, while daily activity rose by 169%",
+              "Protein intake stayed almost the same; carbohydrates were cut step by step",
+            ],
+          },
+          "In total he lost about 16.9 kg, and roughly four-fifths of it was fat — a good result that matches the classic advice to diet slowly and keep protein high.",
+          { h: "The warning sign: bones" },
+          "The study also found that the bones lost out: bone mineral content fell by 1.2% in the first half of the preparation and by a further 3.5% in the final weeks, and bone density decreased as well. A long, deep diet affects more than appearance — recovery after the show, and bone health in particular, deserve real attention.",
+          { h: "Takeaways for athletes" },
+          {
+            ul: [
+              "Plan a long preparation and lose weight gradually",
+              "Keep protein intake high throughout the diet",
+              "Don’t stay in a deep deficit longer than necessary — and plan a proper recovery phase after the competition",
+            ],
+          },
+          study.en,
+        ],
+        uz: [
+          "Musobaqa oldidan uzoq parhez tabiiy sportchi organizmini qanday oʻzgartiradi? 2025-yilda Applied Sciences jurnalida chop etilgan tadqiqot erkak tabiiy bodibildingchini 31 hafta — taxminan yetti oy davomida kuzatdi: boshida, oʻrtasida va musobaqadan bir hafta oldin DEXA skaneri va qon tahlillari bilan oʻlchovlar oʻtkazildi.",
+          { h: "Raqamlar" },
+          {
+            ul: [
+              "Yogʻ massasi: 17,9 kg → 13,1 kg → 4,2 kg",
+              "Yogʻsiz (mushak) massa: 69,9 kg → 68,2 kg → 66,7 kg",
+              "Kaloriya isteʼmoli asta-sekin 27,6% ga kamaydi, kundalik faollik esa 169% ga oshdi",
+              "Oqsil isteʼmoli deyarli oʻzgarmadi, uglevodlar bosqichma-bosqich kamaytirildi",
+            ],
+          },
+          "Jami sportchi taxminan 16,9 kg yoʻqotdi va uning qariyb beshdan toʻrt qismi yogʻ edi. Bu sekin parhez va yuqori oqsil boʻyicha klassik tavsiyalarga mos keladigan yaxshi natija.",
+          { h: "Ogohlantiruvchi belgi: suyaklar" },
+          "Tadqiqot suyaklarga ham zarar yetganini aniqladi: suyak mineral tarkibi tayyorgarlikning birinchi yarmida 1,2% ga, soʻnggi haftalarda yana 3,5% ga kamaydi, suyak zichligi ham pasaydi. Uzoq va qatʼiy parhez faqat tashqi koʻrinishga taʼsir qilmaydi — musobaqadan keyingi tiklanish, ayniqsa suyaklar salomatligi jiddiy eʼtibor talab qiladi.",
+          { h: "Sportchilar uchun xulosalar" },
+          {
+            ul: [
+              "Uzoq tayyorgarlikni rejalashtiring va vaznni asta-sekin yoʻqoting",
+              "Parhez davomida oqsil isteʼmolini yuqori darajada saqlang",
+              "Keskin kaloriya tanqisligida keragidan ortiq qolmang — musobaqadan keyin toʻlaqonli tiklanish davrini rejalashtiring",
+            ],
+          },
+          study.uz,
+        ],
+        ru: [
+          "Как долгая диета перед стартом меняет организм натурального спортсмена? Исследование, опубликованное в 2025 году в журнале Applied Sciences, 31 неделю — около семи месяцев — наблюдало за мужчиной-натуральным бодибилдером: в начале, в середине подготовки и за неделю до соревнований проводились DEXA-сканирование и анализы крови.",
+          { h: "Цифры" },
+          {
+            ul: [
+              "Жировая масса: 17,9 кг → 13,1 кг → 4,2 кг",
+              "Безжировая (мышечная) масса: 69,9 кг → 68,2 кг → 66,7 кг",
+              "Калорийность рациона постепенно снизилась на 27,6%, а ежедневная активность выросла на 169%",
+              "Потребление белка почти не менялось, углеводы сокращались поэтапно",
+            ],
+          },
+          "Всего спортсмен потерял около 16,9 кг, и примерно четыре пятых из них пришлось на жир. Это хороший результат, который подтверждает классические советы: худеть медленно и сохранять высокий уровень белка.",
+          { h: "Тревожный сигнал: кости" },
+          "Исследование также показало, что пострадали кости: минеральная масса костей снизилась на 1,2% в первой половине подготовки и ещё на 3,5% в последние недели, плотность костей тоже уменьшилась. Долгая и жёсткая диета влияет не только на внешний вид: восстановление после соревнований и особенно здоровье костей требуют серьёзного внимания.",
+          { h: "Выводы для спортсменов" },
+          {
+            ul: [
+              "Планируйте длительную подготовку и снижайте вес постепенно",
+              "Сохраняйте высокое потребление белка на протяжении всей диеты",
+              "Не оставайтесь в глубоком дефиците дольше необходимого — и планируйте полноценное восстановление после соревнований",
+            ],
+          },
+          study.ru,
+        ],
+      }),
+    },
+  ];
+})();
