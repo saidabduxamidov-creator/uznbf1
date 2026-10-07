@@ -7,7 +7,7 @@ import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
-import { defaultNews, newsFromAbroad } from "@/content/news";
+import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad } from "@/content/news";
 import { defaultOrganization } from "@/content/organization";
 import { defaultPartners, fitcityDescription } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
@@ -108,6 +108,25 @@ export async function seed(db: DB) {
         .insert(s.news)
         .values(batch.articles.map(({ slug, date, ...data }) => ({ slug, date, published: true, data })))
         .onConflictDoNothing();
+    }
+  }
+
+  // One-time: designed covers for the articles above, added only where no
+  // image has been set yet (photos uploaded in the Admin panel are kept).
+  const [covers] = await db
+    .insert(s.settings)
+    .values({ key: "seed.news-covers-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (covers) {
+    const rows = await db.select({ slug: s.news.slug, data: s.news.data }).from(s.news).where(inArray(s.news.slug, newsCoverSlugs));
+    for (const row of rows) {
+      const data = row.data as Record<string, unknown>;
+      if (data.image) continue;
+      await db
+        .update(s.news)
+        .set({ data: { ...data, image: newsCover(row.slug) }, updatedAt: new Date() })
+        .where(eq(s.news.slug, row.slug));
     }
   }
 }

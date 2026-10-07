@@ -5,7 +5,7 @@
  * the Admin editor uses.
  */
 import type { RichDoc, RichNode } from "@/lib/rich-text";
-import type { Localized, NewsArticle } from "./types";
+import type { Localized, MediaAsset, NewsArticle } from "./types";
 
 type Inline = string | { text: string; href: string };
 type Block = string | { h: string } | { ul: string[] } | { p: Inline[] };
@@ -30,6 +30,59 @@ const body = (b: Record<keyof Localized, Block[]>) => ({ en: doc(b.en), uz: doc(
 
 const WADA_LIST = "https://www.wada-ama.org/en/prohibited-list";
 
+/**
+ * Cover images (public/media/news, 1920×1080) designed for the articles in the
+ * site's style; key content sits in the middle so the wide crops keep it.
+ */
+const coverAlt: Record<string, Localized> = {
+  "uznbf-website-launch": {
+    en: "The UZNBF homepage at uznbf.com in a browser window",
+    uz: "Brauzer oynasida uznbf.com — UZNBF bosh sahifasi",
+    ru: "Главная страница UZNBF на uznbf.com в окне браузера",
+  },
+  "what-is-natural-bodybuilding": {
+    en: "UZNBF emblem with the words “Natural bodybuilding”",
+    uz: "UZNBF gerbi va «Natural bodybuilding» yozuvi",
+    ru: "Эмблема UZNBF и надпись «Natural bodybuilding»",
+  },
+  "how-natural-athletes-are-tested": {
+    en: "Test tube and the words WADA, urine test, polygraph, prohibited list",
+    uz: "Probirka va WADA, siydik tahlili, poligraf, taqiqlangan roʻyxat yozuvlari",
+    ru: "Пробирка и надписи WADA, анализ мочи, полиграф, запрещённый список",
+  },
+  "preparing-for-your-first-competition": {
+    en: "Key numbers: 16–24 weeks of prep, 0.5–1% body weight per week, 2.3–3.1 g protein per kg of lean mass",
+    uz: "Asosiy raqamlar: 16–24 hafta tayyorgarlik, haftasiga tana vaznining 0,5–1%, yogʻsiz massa kg iga 2,3–3,1 g oqsil",
+    ru: "Ключевые цифры: 16–24 недели подготовки, 0,5–1% массы тела в неделю, 2,3–3,1 г белка на кг безжировой массы",
+  },
+  "wnbf-world-championships-calgary-2026": {
+    en: "WNBF Worlds 37 — Calgary, Canada, 20–21 November 2026: 400+ athletes from 65+ countries",
+    uz: "WNBF Worlds 37 — Kalgari, Kanada, 2026-yil 20–21-noyabr: 65 dan ortiq mamlakatdan 400+ sportchi",
+    ru: "WNBF Worlds 37 — Калгари, Канада, 20–21 ноября 2026 года: более 400 спортсменов из 65+ стран",
+  },
+  "wnbf-new-countries-2026": {
+    en: "World map with Tunisia, Morocco, Paraguay and Myanmar highlighted",
+    uz: "Tunis, Marokash, Paragvay va Myanma belgilangan dunyo xaritasi",
+    ru: "Карта мира с отмеченными Тунисом, Марокко, Парагваем и Мьянмой",
+  },
+  "natural-pro-shows-2026": {
+    en: "Natural Pro, 2026 season: drug-free periods from 3 years to 12 hours",
+    uz: "Natural Pro, 2026-yil mavsumi: dopingsiz davr 3 yildan 12 soatgacha",
+    ru: "Natural Pro, сезон 2026: период без допинга от 3 лет до 12 часов",
+  },
+  "study-seven-month-contest-prep": {
+    en: "Chart: fat mass 17.9 → 13.1 → 4.2 kg and lean mass 69.9 → 68.2 → 66.7 kg over 31 weeks of preparation",
+    uz: "Diagramma: 31 haftalik tayyorgarlikda yogʻ massasi 17,9 → 13,1 → 4,2 kg, yogʻsiz massa 69,9 → 68,2 → 66,7 kg",
+    ru: "Диаграмма: за 31 неделю подготовки жировая масса 17,9 → 13,1 → 4,2 кг, безжировая 69,9 → 68,2 → 66,7 кг",
+  },
+};
+
+export const newsCover = (slug: string): MediaAsset | null =>
+  coverAlt[slug] ? { src: `/media/news/${slug}.webp`, alt: coverAlt[slug], width: 1920, height: 1080 } : null;
+
+/** Slugs that have a designed cover (used to add covers to existing articles once). */
+export const newsCoverSlugs = Object.keys(coverAlt);
+
 type DefaultArticle = Omit<NewsArticle, "placeholder">;
 
 export const defaultNews: DefaultArticle[] = [
@@ -37,7 +90,7 @@ export const defaultNews: DefaultArticle[] = [
     slug: "uznbf-website-launch",
     category: "federation",
     date: "2026-10-07",
-    image: null,
+    image: newsCover("uznbf-website-launch"),
     title: {
       en: "UZNBF launches its official website — membership applications are open",
       uz: "UZNBF rasmiy veb-saytini ishga tushirdi — aʼzolikka arizalar qabul qilinmoqda",
@@ -100,7 +153,7 @@ export const defaultNews: DefaultArticle[] = [
     slug: "what-is-natural-bodybuilding",
     category: "federation",
     date: "2026-10-06",
-    image: null,
+    image: newsCover("what-is-natural-bodybuilding"),
     title: {
       en: "What is natural bodybuilding?",
       uz: "Tabiiy bodibilding nima?",
@@ -148,7 +201,7 @@ export const defaultNews: DefaultArticle[] = [
     slug: "how-natural-athletes-are-tested",
     category: "competitions",
     date: "2026-10-04",
-    image: null,
+    image: newsCover("how-natural-athletes-are-tested"),
     title: {
       en: "How natural athletes are tested",
       uz: "Tabiiy sportchilar qanday tekshiriladi",
@@ -232,7 +285,7 @@ export const defaultNews: DefaultArticle[] = [
     slug: "preparing-for-your-first-competition",
     category: "athletes",
     date: "2026-10-02",
-    image: null,
+    image: newsCover("preparing-for-your-first-competition"),
     title: {
       en: "Preparing for your first natural bodybuilding competition",
       uz: "Ilk tabiiy bodibilding musobaqasiga tayyorgarlik",
@@ -310,7 +363,7 @@ export const newsFromAbroad: DefaultArticle[] = (() => {
       slug: "wnbf-world-championships-calgary-2026",
       category: "competitions",
       date: "2026-10-07",
-      image: null,
+      image: newsCover("wnbf-world-championships-calgary-2026"),
       title: {
         en: "Natural bodybuilding’s World Championships head to Canada for the first time",
         uz: "Tabiiy bodibilding boʻyicha jahon chempionati ilk bor Kanadada oʻtadi",
@@ -373,7 +426,7 @@ export const newsFromAbroad: DefaultArticle[] = (() => {
       slug: "wnbf-new-countries-2026",
       category: "federation",
       date: "2026-10-06",
-      image: null,
+      image: newsCover("wnbf-new-countries-2026"),
       title: {
         en: "Four new countries join the World Natural Bodybuilding Federation in 2026",
         uz: "2026-yilda Butunjahon tabiiy bodibilding federatsiyasiga toʻrtta yangi davlat qoʻshildi",
@@ -436,7 +489,7 @@ export const newsFromAbroad: DefaultArticle[] = (() => {
       slug: "natural-pro-shows-2026",
       category: "competitions",
       date: "2026-10-05",
-      image: null,
+      image: newsCover("natural-pro-shows-2026"),
       title: {
         en: "Even the biggest pro league runs drug-tested “Natural Pro” shows",
         uz: "Eng yirik professional liga ham dopingsiz «Natural Pro» musobaqalarini oʻtkazmoqda",
@@ -546,7 +599,7 @@ export const newsFromAbroad: DefaultArticle[] = (() => {
       slug: "study-seven-month-contest-prep",
       category: "athletes",
       date: "2026-10-03",
-      image: null,
+      image: newsCover("study-seven-month-contest-prep"),
       title: {
         en: "Science: what seven months of contest prep did to a natural bodybuilder",
         uz: "Ilm-fan: yetti oylik tayyorgarlik tabiiy bodibildingchi organizmini qanday oʻzgartirdi",
