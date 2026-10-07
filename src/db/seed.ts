@@ -4,6 +4,7 @@
  * overwritten, so edits made in the Admin panel are always preserved.
  */
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { defaultAthletes } from "@/content/athletes";
 import { defaultDocuments } from "@/content/documents";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
@@ -128,5 +129,19 @@ export async function seed(db: DB) {
         .set({ data: { ...data, image: newsCover(row.slug) }, updatedAt: new Date() })
         .where(eq(s.news.slug, row.slug));
     }
+  }
+
+  // Athlete profiles are added once (Oct 2026); afterwards they are managed
+  // in the Admin panel (portraits are uploaded there).
+  const [athletesMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.athletes-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (athletesMarker) {
+    await db
+      .insert(s.athletes)
+      .values(defaultAthletes.map(({ slug, sortOrder, ...data }) => ({ slug, sortOrder, published: true, data })))
+      .onConflictDoNothing();
   }
 }
