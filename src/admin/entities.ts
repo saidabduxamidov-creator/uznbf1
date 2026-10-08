@@ -1,6 +1,6 @@
 /**
  * Admin definitions for list-based content (competitions, athletes, news,
- * documents, partners) plus the fixed-slot editors (leadership, regions,
+ * videos, documents, partners) plus the fixed-slot editors (leadership, regions,
  * settings). Field definitions are plain data and safe to pass to the client.
  */
 import { defaultRegions } from "@/content/regions";
@@ -8,7 +8,7 @@ import type { FieldDef } from "./fields";
 
 const regionOptions = defaultRegions.map((r) => ({ value: r.slug, label: r.name.uz }));
 
-export const entityKeys = ["competitions", "athletes", "news", "documents", "partners"] as const;
+export const entityKeys = ["competitions", "athletes", "news", "videos", "documents", "partners"] as const;
 export type EntityKey = (typeof entityKeys)[number];
 
 export interface EntityConfig {
@@ -90,6 +90,7 @@ export const entities: Record<EntityKey, EntityConfig> = {
       { type: "select", name: "regionSlug", label: "Hudud", width: "half", allowEmpty: true, options: regionOptions },
       { type: "ltext", name: "coach", label: "Murabbiy", width: "half" },
       { type: "number", name: "sortOrder", label: "Tartib raqami", help: "Kichik raqam roʻyxatda oldinroq chiqadi.", width: "half", min: 0, max: 9999 },
+      { type: "switch", name: "headCoach", label: "Terma jamoa bosh treneri ham", help: "Yoqilsa, kartada «Sportchi va bosh trener» belgisi chiqadi va profil Rahbariyatdagi Bosh trener sahifasiga bogʻlanadi." },
       { type: "image", name: "portrait", label: "Portret (vertikal, 3:4)", aspect: "3/4" },
       { type: "lparagraphs", name: "bio", label: "Sportchi haqida", rows: 6 },
       { type: "repeater", name: "results", label: "Musobaqa natijalari", addLabel: "Natija qoʻshish", fields: [
@@ -122,6 +123,38 @@ export const entities: Record<EntityKey, EntityConfig> = {
       { type: "ltextarea", name: "excerpt", label: "Qisqacha mazmun (1–2 gap)", required: true, rows: 3 },
       { type: "richtext", name: "body", label: "Maqola matni", required: true, help: "Sarlavha, roʻyxat, havola va rasm qoʻshish uchun asboblar panelidan foydalaning." },
       { type: "image", name: "image", label: "Asosiy rasm", aspect: "16/9" },
+      ...publishing,
+    ],
+  },
+
+  videos: {
+    key: "videos",
+    title: "Videolar",
+    singular: "Video",
+    description: "Musobaqalar, memorandumlar, podkastlar va boshqa videolar. Video YouTube, Instagram yoki Telegramga joylanadi, bu yerga esa uning havolasi kiritiladi.",
+    titleField: "title",
+    fields: [
+      { type: "heading", name: "_main", label: "Video" },
+      { type: "ltext", name: "title", label: "Sarlavha", required: true },
+      slugField,
+      { type: "select", name: "category", label: "Boʻlim", required: true, width: "third", options: [
+        { value: "competitions", label: "Musobaqalarimiz" },
+        { value: "memorandums", label: "Memorandum va kelishuvlar" },
+        { value: "podcasts", label: "Podkastlar" },
+        { value: "interviews", label: "Intervyular" },
+        { value: "other", label: "Boshqa videolar" },
+      ] },
+      { type: "date", name: "date", label: "Sana", width: "third" },
+      { type: "text", name: "duration", label: "Davomiyligi", width: "third", placeholder: "Masalan: 1:24" },
+      { type: "url", name: "url", label: "Video havolasi", required: true, help: "YouTube (oddiy video yoki Shorts), Instagram Reels / post, Telegram kanal posti yoki Facebook video havolasini kiriting. Masalan: https://www.youtube.com/watch?v=… yoki https://www.instagram.com/reel/…" },
+      { type: "select", name: "format", label: "Video formati", width: "half", allowEmpty: true, help: "Boʻsh qoldirilsa havoladan aniqlanadi: Shorts, Reels va Telegram — vertikal, oddiy YouTube video — gorizontal.", options: [
+        { value: "vertical", label: "Vertikal (9:16 — Reels, Shorts)" },
+        { value: "horizontal", label: "Gorizontal (16:9 — podkast, uzun video)" },
+      ] },
+      { type: "heading", name: "_cover", label: "Muqova" },
+      { type: "image", name: "cover", label: "Muqova rasmi (vertikal, 9:16)", aspect: "9/16", help: "YouTube uchun ixtiyoriy — rasm yuklanmasa videoning oʻz rasmi olinadi. Instagram va Telegram videolari uchun muqova yuklash tavsiya etiladi." },
+      { type: "ltext", name: "coverText", label: "Muqovadagi yirik yozuv (ixtiyoriy)", help: "1–3 soʻz, masalan: MEMORANDUM. Muqova rasmida yozuv boʻlmasa foydali." },
+      { type: "ltextarea", name: "description", label: "Qisqacha tavsif", rows: 3, help: "Video ochilganda yonida koʻrinadi." },
       ...publishing,
     ],
   },

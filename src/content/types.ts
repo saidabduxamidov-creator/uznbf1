@@ -135,6 +135,8 @@ export interface Athlete {
   portrait: MediaAsset | null;
   bio: Localized<string[]> | null;
   results: CompetitionResult[];
+  /** Also the national team's Head Coach: shown with a special badge. */
+  headCoach?: boolean;
   placeholder: boolean;
 }
 
@@ -210,4 +212,29 @@ export interface Partner {
   logo: MediaAsset | null;
   url: string | null;
   placeholder: boolean;
+}
+
+/* -------------------------------------------------------------------- Media */
+
+export type VideoCategory = "competitions" | "memorandums" | "podcasts" | "interviews" | "other";
+
+/**
+ * A video hosted on YouTube, Instagram, Telegram or Facebook (or a direct
+ * .mp4 link) and played on the site in an embedded player.
+ */
+export interface Video {
+  slug: string;
+  title: Localized;
+  category: VideoCategory;
+  url: string;
+  /** "auto" = decided from the link (Shorts / Reels vertical, YouTube videos horizontal). */
+  format: "auto" | "vertical" | "horizontal";
+  /** Vertical 9:16 cover; YouTube links fall back to the video's own thumbnail. */
+  cover: MediaAsset | null;
+  /** Optional large caption printed over the cover, e.g. "MEMORANDUM". */
+  coverText: Localized | null;
+  description: Localized | null;
+  date: string | null;
+  /** Free text such as "1:24" or "48 min". */
+  duration: string | null;
 }

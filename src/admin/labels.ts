@@ -39,6 +39,7 @@ export const entityLabel: Record<string, string> = {
   competitions: "Musobaqa",
   athletes: "Sportchi",
   news: "Yangilik",
+  videos: "Video",
   documents: "Hujjat",
   partners: "Hamkor",
   leadership: "Rahbariyat",

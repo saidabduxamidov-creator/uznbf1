@@ -181,12 +181,13 @@ const localizedTitle = (v: unknown) => {
 export async function getMediaUsage(): Promise<Map<string, MediaUsage[]>> {
   const db = await getDb();
   const s = schema;
-  const [news, competitions, athletes, documents, partners, leaders, settings] = await Promise.all([
+  const [news, competitions, athletes, documents, partners, videos, leaders, settings] = await Promise.all([
     db.select({ id: s.news.id, data: s.news.data, deletedAt: s.news.deletedAt }).from(s.news),
     db.select({ id: s.competitions.id, data: s.competitions.data, deletedAt: s.competitions.deletedAt }).from(s.competitions),
     db.select({ id: s.athletes.id, data: s.athletes.data, deletedAt: s.athletes.deletedAt }).from(s.athletes),
     db.select({ id: s.documents.id, data: s.documents.data, deletedAt: s.documents.deletedAt }).from(s.documents),
     db.select({ id: s.partners.id, data: s.partners.data, deletedAt: s.partners.deletedAt }).from(s.partners),
+    db.select({ id: s.videos.id, data: s.videos.data, deletedAt: s.videos.deletedAt }).from(s.videos),
     db.select({ slug: s.leaders.slug, data: s.leaders.data }).from(s.leaders),
     db.select({ key: s.settings.key, value: s.settings.value }).from(s.settings),
   ]);
@@ -200,8 +201,8 @@ export async function getMediaUsage(): Promise<Map<string, MediaUsage[]>> {
       usage.set(id, list);
     }
   };
-  const titleFields = { news: "title", competitions: "name", athletes: "name", documents: "title", partners: "name" };
-  const content = { news, competitions, athletes, documents, partners };
+  const titleFields = { news: "title", competitions: "name", athletes: "name", documents: "title", partners: "name", videos: "title" };
+  const content = { news, competitions, athletes, documents, partners, videos };
   for (const [entity, rows] of Object.entries(content)) {
     const field = titleFields[entity as keyof typeof titleFields];
     for (const r of rows) {

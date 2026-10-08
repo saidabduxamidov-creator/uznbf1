@@ -146,6 +146,27 @@ export async function seed(db: DB) {
       .onConflictDoNothing();
   }
 
+  // Oct 2026 update: Mikhail Volinkin (athlete and Head Coach) leads the list
+  // and Abdulla Jabborov joins the roster.
+  const [rosterMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.athletes-2026-10-roster", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (rosterMarker) {
+    const [volinkin] = await db.select().from(s.athletes).where(eq(s.athletes.slug, "mikhail-volinkin"));
+    if (volinkin) {
+      await db
+        .update(s.athletes)
+        .set({ sortOrder: 0, data: { ...(volinkin.data as Record<string, unknown>), headCoach: true }, updatedAt: new Date() })
+        .where(eq(s.athletes.slug, "mikhail-volinkin"));
+    }
+    await db
+      .insert(s.athletes)
+      .values(defaultAthletes.filter((a) => a.slug === "abdulla-jabborov").map(({ slug, sortOrder, ...data }) => ({ slug, sortOrder, published: true, data })))
+      .onConflictDoNothing();
+  }
+
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
   // Natural Olympia becomes the featured event only if none is featured yet.
   const [competitionsMarker] = await db

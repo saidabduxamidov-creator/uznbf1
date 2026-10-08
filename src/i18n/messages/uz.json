@@ -14,6 +14,7 @@
     "membership": "Aʼzolik",
     "regions": "Hududlar",
     "news": "Yangiliklar",
+    "media": "Media",
     "documents": "Hujjatlar",
     "contact": "Aloqa",
     "privacy": "Maxfiylik siyosati",
@@ -174,7 +175,9 @@
       "nameTba": "Ismi eʼlon qilinadi",
       "emptyTitle": "Sportchilar profillari tez orada",
       "emptyText": "Sportchilar profillari, musobaqa natijalari va yutuqlari shu yerda jamlanadi.",
-      "emptyCta": "Sportchi sifatida ariza berish"
+      "emptyCta": "Sportchi sifatida ariza berish",
+      "headCoachBadge": "Bosh trener",
+      "athleteAndCoach": "Sportchi va bosh trener"
     },
     "membership": {
       "lede": "Federatsiyaga shaxsan yoki tashkilot sifatida aʼzo boʻlish mumkin. Jismoniy aʼzolikka qoʻyiladigan talablar Nizomda belgilangan.",
@@ -229,6 +232,30 @@
       "title": "Yangiliklar",
       "cta": "Barcha yangiliklar",
       "empty": "Federatsiya yangiliklari tez orada shu yerda paydo boʻladi."
+    },
+    "media": {
+      "label": "Media",
+      "title": "Federatsiya videolarda",
+      "lede": "Musobaqalarimiz, memorandum imzolanishi, podkastlar va intervyular — qisqa videolarda.",
+      "cta": "Barcha videolar",
+      "empty": "Musobaqalar, imzolash marosimlari va podkastlarimiz videolari tez orada shu yerda paydo boʻladi.",
+      "soon": "Tez orada",
+      "play": "Videoni koʻrish: {title}",
+      "share": "Ulashish",
+      "copied": "Havola nusxalandi",
+      "watchOn": "{platform}da koʻrish",
+      "close": "Videoni yopish",
+      "prev": "Oldingi video",
+      "next": "Keyingi video",
+      "all": "Barchasi",
+      "filter": "Videolarni boʻlim boʻyicha saralash",
+      "categories": {
+        "competitions": "Musobaqalarimiz",
+        "memorandums": "Memorandumlar",
+        "podcasts": "Podkastlar",
+        "interviews": "Intervyular",
+        "other": "Boshqa videolar"
+      }
     },
     "partners": {
       "label": "Hamkorlar",
@@ -340,7 +367,8 @@
       "coach": "Murabbiy",
       "results": "Musobaqa natijalari",
       "noResults": "Natijalar rasmiy musobaqalardan keyin qoʻshiladi.",
-      "bio": "Sportchi haqida"
+      "bio": "Sportchi haqida",
+      "headCoachLink": "Bosh trener profili"
     },
     "membership": {
       "label": "Qoʻshiling",
@@ -375,6 +403,11 @@
         "athletes": "Sportchilar",
         "regions": "Hududlar"
       }
+    },
+    "media": {
+      "label": "Media",
+      "title": "Videolar",
+      "lede": "UZNBF tashkil etgan musobaqalar, hamkorlar bilan memorandum imzolanishi, podkastlar, intervyular va Federatsiyaning boshqa videolari."
     },
     "documents": {
       "label": "Rasmiy",

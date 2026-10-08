@@ -11,7 +11,7 @@
  * the single-record getters also return drafts, straight from the database.
  */
 import "server-only";
-import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
 import { getDb, schema } from "@/db/client";
@@ -28,6 +28,7 @@ import type {
   NewsArticle,
   Partner,
   Region,
+  Video,
 } from "@/content/types";
 
 export const CONTENT_TAG = "content";
@@ -223,6 +224,32 @@ export async function getArticle(slug: string) {
   }
   return (await getNews()).find((n) => n.slug === slug) ?? null;
 }
+
+/* ----------------------------------------------------------------- Videos */
+
+export const getVideos = cached("videos", async (): Promise<Video[]> => {
+  const db = await getDb();
+  const rows = await db
+    .select()
+    .from(schema.videos)
+    .where(and(eq(schema.videos.published, true), isNull(schema.videos.deletedAt)))
+    .orderBy(sql`${schema.videos.date} DESC NULLS LAST`, desc(schema.videos.createdAt));
+  return rows.map((r) => {
+    const d = r.data as Partial<Video>;
+    return {
+      slug: r.slug,
+      title: d.title!,
+      category: d.category ?? "other",
+      url: d.url ?? "",
+      format: d.format ?? "auto",
+      cover: d.cover ?? null,
+      coverText: d.coverText ?? null,
+      description: d.description ?? null,
+      date: r.date,
+      duration: d.duration ?? null,
+    };
+  });
+});
 
 /* ---------------------------------------------------- Documents, partners */
 

@@ -19,6 +19,7 @@ export default async function NewEntityPage({ params }: PageProps<"/admin/conten
   if (config.key === "news") Object.assign(defaults, { date: new Date().toISOString().slice(0, 10), category: "federation" });
   if (config.key === "competitions") Object.assign(defaults, { level: "national", status: "announced" });
   if (config.key === "documents") Object.assign(defaults, { kind: "other", official: true, languages: ["uz"] });
+  if (config.key === "videos") Object.assign(defaults, { date: new Date().toISOString().slice(0, 10), category: "competitions" });
 
   return (
     <>

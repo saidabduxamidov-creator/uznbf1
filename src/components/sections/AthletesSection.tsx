@@ -1,8 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import type { Athlete, Leader, Region } from "@/content/types";
+import type { Athlete, Region } from "@/content/types";
 import { AthleteCard } from "@/components/athletes/AthleteCard";
-import { HeadCoachLink } from "@/components/leadership/HeadCoachLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { SectionIntro } from "@/components/ui/SectionIntro";
@@ -11,18 +10,15 @@ import { href, routes } from "@/lib/paths";
 export function AthletesSection({
   athletes,
   regions,
-  headCoach,
   locale,
   t,
 }: {
   athletes: Athlete[];
   regions: Region[];
-  headCoach: Leader | null;
   locale: Locale;
   t: Dictionary;
 }) {
   const s = t.home.athletes;
-  const coach = headCoach && !headCoach.placeholder ? headCoach : null;
   const slots: (Athlete | null)[] = Array.from({ length: 4 }, (_, i) => athletes[i] ?? null);
 
   return (
@@ -34,11 +30,6 @@ export function AthletesSection({
           lede={s.lede}
           action={athletes.length > 0 ? <TextLink href={href(locale, routes.athletes)}>{s.cta}</TextLink> : undefined}
         />
-        {coach && (
-          <Reveal className="mt-12">
-            <HeadCoachLink coach={coach} locale={locale} t={t} />
-          </Reveal>
-        )}
       </div>
 
       {/* Four cards: real athletes first, empty slots until the roster is filled in the admin panel. */}

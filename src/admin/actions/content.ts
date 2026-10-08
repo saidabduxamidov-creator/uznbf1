@@ -5,6 +5,7 @@ import { updateTag } from "next/cache";
 import { getDb, schema } from "@/db/client";
 import { CONTENT_TAG } from "@/lib/content";
 import { audit } from "@/lib/server/audit";
+import { parseVideoUrl } from "@/lib/video";
 import { requireUser } from "@/lib/server/auth";
 import { entities, entityKeys, type EntityKey } from "../entities";
 import { normalize, slugify, type Values } from "../fields";
@@ -16,6 +17,7 @@ const tables: Record<EntityKey, any> = {
   competitions: schema.competitions,
   athletes: schema.athletes,
   news: schema.news,
+  videos: schema.videos,
   documents: schema.documents,
   partners: schema.partners,
 };
@@ -39,6 +41,7 @@ function toRow(key: EntityKey, data: Values, slug: string) {
     case "competitions":
       return { ...base, startDate: (doc.startDate as string) ?? null, featured: !!featured, data: { ...doc, featured: !!featured } };
     case "news":
+    case "videos":
       return { ...base, date: (doc.date as string) ?? null, data: doc };
     case "documents":
       return { ...base, sortOrder: (sortOrder as number) ?? 0, data: { ...doc, format: doc.file ? "PDF" : null, languages: doc.languages ?? [] } };
@@ -68,6 +71,8 @@ export async function saveEntity(keyRaw: string, id: string | null, input: Value
   const key = keyRaw;
   const config = entities[key];
   const { data, errors } = normalize(config.fields, input, t);
+  if (key === "videos" && data.url && !parseVideoUrl(data.url as string))
+    errors.url = t("Bu havoladan video ochib boʻlmaydi. YouTube, Instagram, Telegram yoki Facebook havolasini kiriting.");
   if (Object.keys(errors).length) return { ok: false, error: t("Belgilangan maydonlarni tekshiring."), fieldErrors: errors };
 
   const title = titleOf(key, data);

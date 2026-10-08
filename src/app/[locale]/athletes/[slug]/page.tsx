@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { Reveal } from "@/components/motion/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
-import { getAthlete, getRegion, l } from "@/lib/content";
+import { getAthlete, getLeaderByRole, getRegion, l } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
@@ -26,7 +26,11 @@ export default async function AthletePage({ params }: PageProps<"/[locale]/athle
   const { slug } = await params;
   const athlete = await getAthlete(slug);
   if (!athlete) notFound();
-  const region = athlete.regionSlug ? await getRegion(athlete.regionSlug) : null;
+  const [region, headCoach] = await Promise.all([
+    athlete.regionSlug ? getRegion(athlete.regionSlug) : null,
+    athlete.headCoach ? getLeaderByRole("head-coach") : null,
+  ]);
+  const coach = headCoach && !headCoach.placeholder ? headCoach : null;
   const p = t.pages.athletes;
   const name = l(athlete.name, locale) ?? t.home.athletes.nameTba;
 
@@ -58,11 +62,16 @@ export default async function AthletePage({ params }: PageProps<"/[locale]/athle
               className="aspect-[3/4] w-full animate-fade-in lg:col-span-5"
             />
             <div className="lg:col-span-7 lg:pb-4">
-              <div className="flex items-center gap-3 animate-fade-up">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 animate-fade-up">
                 <p className="flex items-center gap-3 t-label text-azure-400">
                   <span aria-hidden className="h-px w-6 bg-azure-500" />
-                  {t.home.athletes.profile}
+                  {athlete.headCoach ? t.home.athletes.athleteAndCoach : t.home.athletes.profile}
                 </p>
+                {athlete.headCoach && coach && (
+                  <TextLink href={href(locale, `${routes.leadership}/${coach.slug}`)} className="text-[0.8rem]">
+                    {p.headCoachLink}
+                  </TextLink>
+                )}
               </div>
               <h1 className="mt-6 t-display-xl [overflow-wrap:anywhere]">
                 <span className="block overflow-hidden pt-[0.12em] -mt-[0.12em] pb-[0.05em]">

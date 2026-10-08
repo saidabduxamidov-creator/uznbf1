@@ -8,7 +8,7 @@ import { href, routes } from "./paths";
 // Main menu = the homepage sections in page order; each section's button opens
 // the full page. Membership is reached through the "Join" button (header,
 // mobile menu, footer).
-const PRIMARY = ["federation", "leadership", "competitions", "athletes", "regions", "news"] as const;
+const PRIMARY = ["federation", "leadership", "competitions", "athletes", "regions", "news", "media"] as const;
 const SECONDARY = ["membership", "documents", "contact"] as const;
 
 export function getNavigation(locale: Locale, t: Dictionary) {
@@ -32,6 +32,7 @@ export async function getSearchIndex(locale: Locale, t: Dictionary): Promise<Sea
     { title: p.membership.applyTitle, description: p.membership.applyLede, href: href(locale, routes.membershipApply) },
     { title: p.regions.title, description: p.regions.lede, href: href(locale, routes.regions) },
     { title: p.news.title, description: p.news.lede, href: href(locale, routes.news) },
+    { title: p.media.title, description: p.media.lede, href: href(locale, routes.media) },
     { title: p.documents.title, description: p.documents.lede, href: href(locale, routes.documents) },
     { title: p.contact.title, description: p.contact.lede, href: href(locale, routes.contact) },
     { title: p.privacy.title, description: p.privacy.lede, href: href(locale, routes.privacy) },

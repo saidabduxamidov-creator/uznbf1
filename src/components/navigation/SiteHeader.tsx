@@ -20,25 +20,27 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 /*
  * Widths (measured per language, labels differ in length) from which the Join
  * button and the logo subtitle fit beside the full desktop menu (from 1280px).
+ * With seven menu items the Uzbek and Russian subtitles no longer fit at any
+ * width (the header row is capped by the shell's max width).
  */
 const JOIN_HIDDEN_BELOW: Record<Locale, string> = {
-  uz: "xl:max-[1399px]:hidden",
-  ru: "xl:max-[1439px]:hidden",
-  en: "",
+  uz: "xl:max-[1459px]:hidden",
+  ru: "xl:max-[1509px]:hidden",
+  en: "xl:max-[1339px]:hidden",
 };
 const SUBTITLE_FROM: Record<Locale, string> = {
-  uz: "min-[1640px]:block",
-  ru: "min-[1850px]:block",
-  en: "min-[1480px]:block",
+  uz: "",
+  ru: "",
+  en: "min-[1530px]:block",
 };
 
 /**
  * Homepage sections, in page order. Menu items whose key is listed here lead
  * to the homepage section with the same id (from any page); the section's own
- * button leads on to the full page. "partners" only marks where the news
+ * button leads on to the full page. "partners" only marks where the media
  * section ends.
  */
-const HOME_SECTIONS = ["federation", "leadership", "competitions", "athletes", "regions", "news", "partners"];
+const HOME_SECTIONS = ["federation", "leadership", "competitions", "athletes", "regions", "news", "media", "partners"];
 
 export function SiteHeader({
   locale,

@@ -33,6 +33,12 @@ export function AthleteCard({
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 75vw"
           className="aspect-[3/4]"
         />
+        {athlete?.headCoach && (
+          <span className="absolute left-3 top-3 inline-flex h-7 items-center gap-2 bg-ink-950/70 px-2.5 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.16em] text-azure-400 ring-1 ring-inset ring-azure-500/40 backdrop-blur-md">
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {s.headCoachBadge}
+          </span>
+        )}
         <span
           aria-hidden
           className="absolute bottom-3 right-4 font-display text-6xl font-extrabold leading-none text-bone-50/10 tabular"
@@ -41,7 +47,9 @@ export function AthleteCard({
         </span>
       </div>
       <div className="mt-5 flex items-center justify-between gap-3">
-        <p className="t-label text-stone-500">{s.profile}</p>
+        <p className={`t-label ${athlete?.headCoach ? "text-azure-400" : "text-stone-500"}`}>
+          {athlete?.headCoach ? s.athleteAndCoach : s.profile}
+        </p>
       </div>
       <h3 className="mt-3 flex items-start justify-between gap-3 t-display-sm">
         {athlete ? (

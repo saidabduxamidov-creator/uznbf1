@@ -22,6 +22,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         { href: "/admin/content/news", label: t("Yangiliklar") },
         { href: "/admin/content/competitions", label: t("Musobaqalar") },
         { href: "/admin/content/athletes", label: t("Sportchilar") },
+        { href: "/admin/content/videos", label: t("Videolar") },
         { href: "/admin/leadership", label: t("Rahbariyat") },
         { href: "/admin/regions", label: t("Hududlar") },
         { href: "/admin/content/documents", label: t("Hujjatlar") },

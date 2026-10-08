@@ -1,9 +1,8 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { AthleteCard } from "@/components/athletes/AthleteCard";
-import { HeadCoachLink } from "@/components/leadership/HeadCoachLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { getAthletes, getLeaderByRole, getRegions } from "@/lib/content";
+import { getAthletes, getRegions } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
@@ -16,8 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/athletes
 export default async function AthletesPage({ params }: PageProps<"/[locale]/athletes">) {
   const { locale, t } = await resolveLocale(params);
   const p = t.pages.athletes;
-  const [athletes, regions, headCoach] = await Promise.all([getAthletes(), getRegions(), getLeaderByRole("head-coach")]);
-  const coach = headCoach && !headCoach.placeholder ? headCoach : null;
+  const [athletes, regions] = await Promise.all([getAthletes(), getRegions()]);
 
   return (
     <>
@@ -28,9 +26,7 @@ export default async function AthletesPage({ params }: PageProps<"/[locale]/athl
         title={p.title}
         lede={p.lede}
         crumbs={[{ name: t.nav.athletes, path: routes.athletes }]}
-      >
-        {coach && <HeadCoachLink coach={coach} locale={locale} t={t} />}
-      </PageHero>
+      />
       <section className="bg-ink-950 pb-[var(--section-y)]">
         <div className="shell">
           <h2 className="sr-only">{p.title}</h2>

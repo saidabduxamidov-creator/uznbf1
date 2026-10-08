@@ -32,6 +32,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
     ["membership", routes.membership],
     ["regions", routes.regions],
     ["news", routes.news],
+    ["media", routes.media],
   ] as const;
   const resourceLinks = [
     ["documents", routes.documents],

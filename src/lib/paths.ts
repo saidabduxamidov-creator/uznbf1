@@ -13,6 +13,7 @@ export const routes = {
   membershipApply: "/membership#apply",
   regions: "/regions",
   news: "/news",
+  media: "/media",
   documents: "/documents",
   contact: "/contact",
   privacy: "/privacy",

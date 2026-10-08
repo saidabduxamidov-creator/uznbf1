@@ -1,7 +1,8 @@
 /**
  * Athlete profiles added once (Oct 2026); Admin → Sportchilar manages them
  * afterwards (portraits are uploaded there). Facts are taken from the
- * athletes' public records (Wikipedia, NPC News Online).
+ * athletes' public records (Wikipedia, NPC News Online) and, for Abdulla
+ * Jabborov, from his own public profiles; his results are added in the admin.
  */
 import type { Athlete, CompetitionResult, Localized } from "./types";
 
@@ -57,7 +58,8 @@ export const defaultAthletes: DefaultAthlete[] = [
   },
   {
     slug: "mikhail-volinkin",
-    sortOrder: 2,
+    sortOrder: 0,
+    headCoach: true,
     name: L("Mikhail Volinkin", "Mixail Volinkin", "Михаил Волинкин"),
     category: L("Bodybuilding · IFBB Pro", "Bodibilding · IFBB Pro", "Бодибилдинг · IFBB Pro"),
     regionSlug: "tashkent",
@@ -138,5 +140,32 @@ export const defaultAthletes: DefaultAthlete[] = [
       res(2018, L("Asian Bodybuilding and Physique Championship", "Osiyo bodibilding va fizik chempionati", "Чемпионат Азии по бодибилдингу и физику"), FIRST, L("", "", "")),
       res(2017, L("Asian Bodybuilding and Physique Championship", "Osiyo bodibilding va fizik chempionati", "Чемпионат Азии по бодибилдингу и физику"), FIRST, L("", "", "")),
     ],
+  },
+  {
+    slug: "abdulla-jabborov",
+    sortOrder: 5,
+    name: L("Abdulla Jabborov", "Abdulla Jabborov", "Абдулла Джабборов"),
+    category: L("Natural bodybuilding · WNBF", "Natural bodibilding · WNBF", "Натуральный бодибилдинг · WNBF"),
+    regionSlug: null,
+    coach: null,
+    portrait: null,
+    bio: {
+      en: [
+        "Abdulla Jabborov is a natural bodybuilder from Uzbekistan who competes in the drug-tested World Natural Bodybuilding Federation (WNBF).",
+        "A prize-winner of international competitions, he works as a professional fitness trainer and coach, helping clients reach their physique goals through natural training and an evidence-based approach.",
+        "He shares his training and nutrition experience with a wide audience on social media and promotes natural bodybuilding in Uzbekistan.",
+      ],
+      uz: [
+        "Abdulla Jabborov — oʻzbekistonlik natural bodibilder, doping-nazoratli World Natural Bodybuilding Federation (WNBF) sportchisi.",
+        "U xalqaro musobaqalar sovrindori, professional fitnes trener va murabbiy: mijozlariga tabiiy mashgʻulotlar va ilmiy asoslangan yondashuv orqali jismoniy maqsadlariga erishishda yordam beradi.",
+        "Ijtimoiy tarmoqlarda mashgʻulot va ovqatlanish boʻyicha tajribasini keng auditoriya bilan baham koʻradi va Oʻzbekistonda natural bodibildingni targʻib qiladi.",
+      ],
+      ru: [
+        "Абдулла Джабборов — натуральный бодибилдер из Узбекистана, спортсмен World Natural Bodybuilding Federation (WNBF) — федерации с обязательным допинг-контролем.",
+        "Призёр международных соревнований, профессиональный фитнес-тренер и наставник: помогает клиентам достигать целей в построении тела с помощью натуральных тренировок и научно обоснованного подхода.",
+        "В социальных сетях делится опытом тренировок и питания с широкой аудиторией и популяризирует натуральный бодибилдинг в Узбекистане.",
+      ],
+    },
+    results: [],
   },
 ];

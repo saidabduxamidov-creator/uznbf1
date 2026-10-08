@@ -68,7 +68,7 @@ export default async function EntityListPage({ params, searchParams }: PageProps
             <thead>
               <tr>
                 <th className={th}>{t("Nomi")}</th>
-                {config.key === "news" && <th className={th}>{t("Sana")}</th>}
+                {(config.key === "news" || config.key === "videos") && <th className={th}>{t("Sana")}</th>}
                 {config.key === "competitions" && <th className={th}>{t("Boshlanishi")}</th>}
                 <th className={th}>{t("Holati")}</th>
                 <th className={th}>{tab === "trash" ? t("Oʻchirilgan") : t("Yangilangan")}</th>
@@ -102,7 +102,7 @@ export default async function EntityListPage({ params, searchParams }: PageProps
                         </span>
                       </div>
                     </td>
-                    {config.key === "news" && <td className={`${td} whitespace-nowrap`}>{fmtDate(r.date)}</td>}
+                    {(config.key === "news" || config.key === "videos") && <td className={`${td} whitespace-nowrap`}>{fmtDate(r.date)}</td>}
                     {config.key === "competitions" && <td className={`${td} whitespace-nowrap`}>{fmtDate(r.startDate)}</td>}
                     <td className={td}>{r.deletedAt ? <Badge tone="red">{t("Savatda")}</Badge> : r.published ? <Badge tone="green">{t("Saytda")}</Badge> : <Badge>{t("Qoralama")}</Badge>}</td>
                     <td className={`${td} whitespace-nowrap text-stone-600`}>{fmtDateTime(r.deletedAt ?? r.updatedAt)}</td>

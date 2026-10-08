@@ -125,3 +125,24 @@ export const YoutubeIcon = (p: IconProps) => (
     <path d="m10 9 5 3-5 3z" />
   </svg>
 );
+export const PlayIcon = (p: IconProps) => (
+  <svg {...base(p)} fill="currentColor" stroke="none">
+    <path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2Z" />
+  </svg>
+);
+export const ShareIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />
+    <path d="M5 11.5V20h14v-8.5" />
+  </svg>
+);
+export const ChevronLeft = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m14.5 5-7 7 7 7" />
+  </svg>
+);
+export const ChevronRight = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m9.5 5 7 7-7 7" />
+  </svg>
+);

@@ -8,6 +8,7 @@ export const tables: Record<EntityKey, any> = {
   competitions: schema.competitions,
   athletes: schema.athletes,
   news: schema.news,
+  videos: schema.videos,
   documents: schema.documents,
   partners: schema.partners,
 };
@@ -29,6 +30,8 @@ export function publicPath(key: EntityKey, slug: string) {
       return `/uz/athletes/${slug}`;
     case "news":
       return `/uz/news/${slug}`;
+    case "videos":
+      return `/uz/media#${slug}`;
     case "documents":
       return `/uz/documents#${slug}`;
     case "partners":
@@ -42,7 +45,7 @@ export function previewPath(key: EntityKey, id: string) {
 }
 
 /** Image field shown as a thumbnail in lists. */
-export const thumbField: Partial<Record<EntityKey, string>> = { news: "image", competitions: "image", athletes: "portrait", partners: "logo" };
+export const thumbField: Partial<Record<EntityKey, string>> = { news: "image", competitions: "image", athletes: "portrait", partners: "logo", videos: "cover" };
 
 export type ListTab = "all" | "published" | "drafts" | "trash";
 export const PER_PAGE = 20;
@@ -63,7 +66,7 @@ export async function listRows(key: EntityKey, opts: { tab: ListTab; q: string; 
   const order =
     opts.tab === "trash"
       ? [desc(t.deletedAt)]
-      : key === "news"
+      : key === "news" || key === "videos"
         ? [sql`${t.date} DESC NULLS LAST`, desc(t.createdAt)]
         : key === "competitions"
           ? [sql`${t.startDate} DESC NULLS LAST`, desc(t.createdAt)]

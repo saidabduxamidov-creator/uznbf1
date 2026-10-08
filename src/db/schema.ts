@@ -196,6 +196,22 @@ export const partners = pgTable("partners", {
   deletedAt: timestamp("deleted_at", { withTimezone: true }),
 });
 
+export const videos = pgTable(
+  "videos",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    slug: text().notNull().unique(),
+    date: date(),
+    published: boolean().notNull().default(false),
+    data: jsonb().notNull(),
+    createdAt: now(),
+    updatedAt: now(),
+    /** Set when moved to the trash; trashed rows never reach the public site. */
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
+  },
+  (t) => [index("videos_date_idx").on(t.date)],
+);
+
 /* ------------------------------------------------------- Members & inbox */
 
 export type ApplicationStatus = "new" | "reviewing" | "approved" | "rejected";

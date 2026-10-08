@@ -15,6 +15,13 @@
       "when": 1790264210114,
       "tag": "0001_admin_upgrade",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791475325106,
+      "tag": "0002_videos",
+      "breakpoints": true
     }
   ]
 }

@@ -144,7 +144,8 @@ npm run admin:create -- email@uznbf.com "KuchliParol2026" "Ism Familiya"
 | **Rahbariyat** | 5 ta rasmiy lavozim: Prezident, 2 ta Vitse-prezident, Bosh trener, Bosh hakam. |
 | **Yangiliklar** | Maqolalar: formatlangan matn (sarlavha, qalin, roʻyxat, havola, matn ichida rasm), asosiy rasm. Uch tilda. Qidiruv, «Saytda / Qoralamalar / Savat» boʻyicha saralash. |
 | **Musobaqalar** | Musobaqalar taqvimi. «Bosh sahifada koʻrsatish» belgilansa, «Navbatdagi musobaqa» boʻlimida chiqadi. |
-| **Sportchilar** | Sportchi profillari va musobaqa natijalari. |
+| **Sportchilar** | Sportchi profillari va musobaqa natijalari. «Terma jamoa bosh treneri ham» belgisi yoqilgan sportchi kartasida «Sportchi va bosh trener» belgisi chiqadi. |
+| **Videolar** | Musobaqalar, memorandum imzolanishi, podkastlar, intervyular va boshqa videolar. Saytda bosh sahifadagi «Media» boʻlimida va `/media` sahifasida koʻrinadi. |
 | **Hududlar** | 14 ta hudud. Hududiy boʻlinma tashkil etilganda vakil va aloqa maʼlumotlari kiritiladi. |
 | **Hujjatlar** | Nizom va boshqa hujjatlar (PDF yuklanadi). |
 | **Hamkorlar** | Hamkor tashkilotlar logotiplari. |
@@ -196,6 +197,20 @@ Yangilik yoki musobaqada **«Nusxa olish»** tugmasi bor. Masalan, har yili oʻt
 - **Uzun matnlar** (tarjimai hol va h.k.) — xatboshilarni boʻsh qator bilan ajrating. Yangilik va musobaqa matni esa formatlangan muharrirda yoziladi.
 - **«Bosh sahifada koʻrsatish»** faqat bitta musobaqada yoqilgan boʻladi: boshqasida yoqsangiz, avvalgisidan avtomatik olinadi.
 - **Bo'sh maydonlar** saytda koʻrinmaydi. Faqat mavjud maʼlumotni kiriting.
+
+### Video qoʻshish (qadam-baqadam)
+
+Video faylning oʻzi saytga yuklanmaydi: u **YouTube, Instagram, Telegram kanali yoki Facebook**ka joylanadi, saytga esa uning havolasi kiritiladi. Shunda video tez ochiladi va hajm cheklovi boʻlmaydi.
+
+1. Videoni Federatsiyaning YouTube / Instagram / Telegram sahifasiga joylang va havolasini nusxalang (masalan, `https://www.youtube.com/shorts/…` yoki `https://www.instagram.com/reel/…`).
+2. **Videolar → «+ Video qoʻshish»**.
+3. Sarlavha (3 tilda), **Boʻlim** (Musobaqalarimiz, Memorandum va kelishuvlar, Podkastlar, Intervyular, Boshqa), sana va davomiyligini kiriting.
+4. **Video havolasi** maydoniga havolani qoʻying.
+5. **Muqova** — vertikal (9:16) rasm. YouTube videolari uchun ixtiyoriy (videoning oʻz rasmi olinadi). Instagram va Telegram uchun muqova yuklang: Reels’dan kadr yoki skrinshot mos keladi.
+6. Xohlasangiz: muqovadagi yirik yozuv (masalan, «MEMORANDUM») va qisqacha tavsif.
+7. **«Saytda koʻrsatilsin»**ni yoqib saqlang. Video bosh sahifadagi «Media» qatorida birinchi boʻlib chiqadi (eng yangi sana — birinchi).
+
+Saytda kartani bossangiz, video sayt ichida, toʻliq ekranli pleyerda ochiladi.
 
 ### Rahbariyatni toʻldirish
 

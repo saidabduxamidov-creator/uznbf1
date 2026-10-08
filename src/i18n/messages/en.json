@@ -14,6 +14,7 @@
     "membership": "Membership",
     "regions": "Regions",
     "news": "News",
+    "media": "Media",
     "documents": "Documents",
     "contact": "Contact",
     "privacy": "Privacy Policy",
@@ -174,7 +175,9 @@
       "nameTba": "Name to be announced",
       "emptyTitle": "Our first athletes are coming soon",
       "emptyText": "Profiles, results and achievements of our athletes will appear here. To register as an athlete, apply for membership.",
-      "emptyCta": "Apply as an athlete"
+      "emptyCta": "Apply as an athlete",
+      "headCoachBadge": "Head coach",
+      "athleteAndCoach": "Athlete & Head coach"
     },
     "membership": {
       "lede": "You can join the Federation as an individual or as an organisation. Requirements for individual members are set out in the Charter.",
@@ -229,6 +232,30 @@
       "title": "News & updates",
       "cta": "All news",
       "empty": "Federation news will appear here soon."
+    },
+    "media": {
+      "label": "Media",
+      "title": "Watch the federation",
+      "lede": "Our competitions, memorandum signings, podcasts and interviews — in short videos.",
+      "cta": "All videos",
+      "empty": "Videos from our competitions, signings and podcasts will appear here soon.",
+      "soon": "Coming soon",
+      "play": "Play video: {title}",
+      "share": "Share",
+      "copied": "Link copied",
+      "watchOn": "Watch on {platform}",
+      "close": "Close video",
+      "prev": "Previous video",
+      "next": "Next video",
+      "all": "All",
+      "filter": "Filter videos by category",
+      "categories": {
+        "competitions": "Our competitions",
+        "memorandums": "Memorandums",
+        "podcasts": "Podcasts",
+        "interviews": "Interviews",
+        "other": "Other videos"
+      }
     },
     "partners": {
       "label": "Partners",
@@ -340,7 +367,8 @@
       "coach": "Coach",
       "results": "Competition results",
       "noResults": "Results will be added after official competitions.",
-      "bio": "About the athlete"
+      "bio": "About the athlete",
+      "headCoachLink": "Head coach profile"
     },
     "membership": {
       "label": "Join",
@@ -375,6 +403,11 @@
         "athletes": "Athletes",
         "regions": "Regions"
       }
+    },
+    "media": {
+      "label": "Media",
+      "title": "Videos",
+      "lede": "Competitions organised by UZNBF, memorandum signings with partners, podcasts, interviews and other videos of the Federation."
     },
     "documents": {
       "label": "Official",
