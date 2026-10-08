@@ -8,6 +8,7 @@ import { defaultAthletes } from "@/content/athletes";
 import { defaultDocuments } from "@/content/documents";
 import { globalCompetitions } from "@/content/globalCompetitions";
 import { defaultLeaders } from "@/content/leadership";
+import { leaderProfiles } from "@/content/leaderProfiles";
 import { defaultMedia } from "@/content/media";
 import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad } from "@/content/news";
 import { defaultOrganization } from "@/content/organization";
@@ -165,6 +166,39 @@ export async function seed(db: DB) {
       .insert(s.athletes)
       .values(defaultAthletes.filter((a) => a.slug === "abdulla-jabborov").map(({ slug, sortOrder, ...data }) => ({ slug, sortOrder, published: true, data })))
       .onConflictDoNothing();
+  }
+
+  // Roster order (Oct 2026): Volinkin, Jabborov, Umurzakov, Bakhriev, Turdikulova.
+  const [orderMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.athletes-2026-10-order", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (orderMarker) {
+    const order = ["mikhail-volinkin", "abdulla-jabborov", "pavel-umurzakov", "farkhod-bakhriev", "guljahon-turdikulova"];
+    for (const [i, slug] of order.entries()) await db.update(s.athletes).set({ sortOrder: i }).where(eq(s.athletes.slug, slug));
+  }
+
+  // Public-record profiles for officials: once a position (other than the
+  // President) carries one of these names, its empty fields are filled once.
+  const leaderRows = await db.select().from(s.leaders);
+  for (const { key, match, profile } of leaderProfiles) {
+    const row = leaderRows.find((r) => {
+      const name = (r.data as { name?: Record<string, string> | null }).name;
+      return r.role !== "president" && !!name && Object.values(name).some((n) => match.test(n ?? ""));
+    });
+    if (!row) continue;
+    const [marker] = await db
+      .insert(s.settings)
+      .values({ key: `seed.leader-profile-${key}`, value: true })
+      .onConflictDoNothing()
+      .returning({ key: s.settings.key });
+    if (!marker) continue;
+    const data = { ...(row.data as Record<string, unknown>) };
+    const empty = (v: unknown) =>
+      v == null || v === "" || (typeof v === "object" && Object.values(v as object).every((x) => !x || (Array.isArray(x) && !x.length)));
+    for (const [field, value] of Object.entries(profile)) if (empty(data[field])) data[field] = value;
+    await db.update(s.leaders).set({ data, updatedAt: new Date() }).where(eq(s.leaders.slug, row.slug));
   }
 
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The

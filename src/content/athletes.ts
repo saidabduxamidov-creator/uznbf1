@@ -24,7 +24,7 @@ const WBPF_WORLDS = L("WBPF World Championship", "WBPF jahon chempionati", "Че
 export const defaultAthletes: DefaultAthlete[] = [
   {
     slug: "pavel-umurzakov",
-    sortOrder: 1,
+    sortOrder: 2,
     name: L("Pavel Umurzakov", "Pavel Umurzakov", "Павел Умурзаков"),
     category: BODYBUILDING,
     regionSlug: "tashkent",
@@ -143,7 +143,7 @@ export const defaultAthletes: DefaultAthlete[] = [
   },
   {
     slug: "abdulla-jabborov",
-    sortOrder: 5,
+    sortOrder: 1,
     name: L("Abdulla Jabborov", "Abdulla Jabborov", "Абдулла Джабборов"),
     category: L("Natural bodybuilding · WNBF", "Natural bodibilding · WNBF", "Натуральный бодибилдинг · WNBF"),
     regionSlug: null,
@@ -153,17 +153,17 @@ export const defaultAthletes: DefaultAthlete[] = [
       en: [
         "Abdulla Jabborov is a natural bodybuilder from Uzbekistan who competes in the drug-tested World Natural Bodybuilding Federation (WNBF).",
         "A prize-winner of international competitions, he works as a professional fitness trainer and coach, helping clients reach their physique goals through natural training and an evidence-based approach.",
-        "He shares his training and nutrition experience with a wide audience on social media and promotes natural bodybuilding in Uzbekistan.",
+        "He works as a master trainer and shares his training and nutrition experience with a wide audience on Instagram and YouTube, promoting natural bodybuilding in Uzbekistan.",
       ],
       uz: [
         "Abdulla Jabborov — oʻzbekistonlik natural bodibilder, doping-nazoratli World Natural Bodybuilding Federation (WNBF) sportchisi.",
         "U xalqaro musobaqalar sovrindori, professional fitnes trener va murabbiy: mijozlariga tabiiy mashgʻulotlar va ilmiy asoslangan yondashuv orqali jismoniy maqsadlariga erishishda yordam beradi.",
-        "Ijtimoiy tarmoqlarda mashgʻulot va ovqatlanish boʻyicha tajribasini keng auditoriya bilan baham koʻradi va Oʻzbekistonda natural bodibildingni targʻib qiladi.",
+        "Master-trener sifatida ishlaydi, Instagram va YouTube’da mashgʻulot va ovqatlanish boʻyicha tajribasini keng auditoriya bilan baham koʻradi va Oʻzbekistonda natural bodibildingni targʻib qiladi.",
       ],
       ru: [
         "Абдулла Джабборов — натуральный бодибилдер из Узбекистана, спортсмен World Natural Bodybuilding Federation (WNBF) — федерации с обязательным допинг-контролем.",
         "Призёр международных соревнований, профессиональный фитнес-тренер и наставник: помогает клиентам достигать целей в построении тела с помощью натуральных тренировок и научно обоснованного подхода.",
-        "В социальных сетях делится опытом тренировок и питания с широкой аудиторией и популяризирует натуральный бодибилдинг в Узбекистане.",
+        "Работает мастер-тренером, в Instagram и на YouTube делится опытом тренировок и питания с широкой аудиторией и популяризирует натуральный бодибилдинг в Узбекистане.",
       ],
     },
     results: [],
