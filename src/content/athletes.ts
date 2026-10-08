@@ -151,19 +151,16 @@ export const defaultAthletes: DefaultAthlete[] = [
     portrait: null,
     bio: {
       en: [
-        "Abdulla Jabborov is a natural bodybuilder from Uzbekistan who competes in the drug-tested World Natural Bodybuilding Federation (WNBF).",
-        "A prize-winner of international competitions, he works as a professional fitness trainer and coach, helping clients reach their physique goals through natural training and an evidence-based approach.",
-        "He works as a master trainer and shares his training and nutrition experience with a wide audience on Instagram and YouTube, promoting natural bodybuilding in Uzbekistan.",
+        "Natural bodybuilder competing in the drug-tested WNBF, prize-winner of international competitions.",
+        "Works as a professional fitness trainer and coach and promotes natural bodybuilding in Uzbekistan.",
       ],
       uz: [
-        "Abdulla Jabborov — oʻzbekistonlik natural bodibilder, doping-nazoratli World Natural Bodybuilding Federation (WNBF) sportchisi.",
-        "U xalqaro musobaqalar sovrindori, professional fitnes trener va murabbiy: mijozlariga tabiiy mashgʻulotlar va ilmiy asoslangan yondashuv orqali jismoniy maqsadlariga erishishda yordam beradi.",
-        "Master-trener sifatida ishlaydi, Instagram va YouTube’da mashgʻulot va ovqatlanish boʻyicha tajribasini keng auditoriya bilan baham koʻradi va Oʻzbekistonda natural bodibildingni targʻib qiladi.",
+        "Doping-nazoratli WNBF federatsiyasida chiqadigan natural bodibilder, xalqaro musobaqalar sovrindori.",
+        "Professional fitnes trener va murabbiy, Oʻzbekistonda natural bodibildingni targʻib qiladi.",
       ],
       ru: [
-        "Абдулла Джабборов — натуральный бодибилдер из Узбекистана, спортсмен World Natural Bodybuilding Federation (WNBF) — федерации с обязательным допинг-контролем.",
-        "Призёр международных соревнований, профессиональный фитнес-тренер и наставник: помогает клиентам достигать целей в построении тела с помощью натуральных тренировок и научно обоснованного подхода.",
-        "Работает мастер-тренером, в Instagram и на YouTube делится опытом тренировок и питания с широкой аудиторией и популяризирует натуральный бодибилдинг в Узбекистане.",
+        "Натуральный бодибилдер, выступает в WNBF — федерации с допинг-контролем, призёр международных соревнований.",
+        "Профессиональный фитнес-тренер и наставник, популяризирует натуральный бодибилдинг в Узбекистане.",
       ],
     },
     results: [],

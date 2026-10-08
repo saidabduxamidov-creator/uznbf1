@@ -8,6 +8,7 @@ import { defaultAthletes } from "@/content/athletes";
 import { defaultDocuments } from "@/content/documents";
 import { globalCompetitions } from "@/content/globalCompetitions";
 import { defaultLeaders } from "@/content/leadership";
+import { createHash } from "node:crypto";
 import { leaderProfiles } from "@/content/leaderProfiles";
 import { defaultMedia } from "@/content/media";
 import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad } from "@/content/news";
@@ -180,9 +181,10 @@ export async function seed(db: DB) {
   }
 
   // Public-record profiles for officials: once a position (other than the
-  // President) carries one of these names, its empty fields are filled once.
+  // President) carries one of these names, its fields are filled — only where
+  // still empty or still holding the first (longer) seeded text.
   const leaderRows = await db.select().from(s.leaders);
-  for (const { key, match, profile } of leaderProfiles) {
+  for (const { key, match, profile, previous } of leaderProfiles) {
     const row = leaderRows.find((r) => {
       const name = (r.data as { name?: Record<string, string> | null }).name;
       return r.role !== "president" && !!name && Object.values(name).some((n) => match.test(n ?? ""));
@@ -190,15 +192,26 @@ export async function seed(db: DB) {
     if (!row) continue;
     const [marker] = await db
       .insert(s.settings)
-      .values({ key: `seed.leader-profile-${key}`, value: true })
+      .values({ key: `seed.leader-profile-${key}-v2`, value: true })
       .onConflictDoNothing()
       .returning({ key: s.settings.key });
     if (!marker) continue;
     const data = { ...(row.data as Record<string, unknown>) };
-    const empty = (v: unknown) =>
-      v == null || v === "" || (typeof v === "object" && Object.values(v as object).every((x) => !x || (Array.isArray(x) && !x.length)));
-    for (const [field, value] of Object.entries(profile)) if (empty(data[field])) data[field] = value;
+    for (const field of new Set([...Object.keys(previous), ...Object.keys(profile)])) {
+      const current = data[field];
+      if (isEmpty(current) || digest(current) === previous[field]) data[field] = profile[field as keyof typeof profile] ?? null;
+    }
     await db.update(s.leaders).set({ data, updatedAt: new Date() }).where(eq(s.leaders.slug, row.slug));
+  }
+
+  // Shorter biography for Abdulla Jabborov, unless it was edited in the admin.
+  const [jabborov] = await db.select().from(s.athletes).where(eq(s.athletes.slug, "abdulla-jabborov"));
+  const jabborovBio = defaultAthletes.find((a) => a.slug === "abdulla-jabborov")?.bio;
+  if (jabborov && jabborovBio && ["a7b0b400cd4263a9", "5bf903fca96b94dc"].includes(digest((jabborov.data as { bio?: unknown }).bio))) {
+    await db
+      .update(s.athletes)
+      .set({ data: { ...(jabborov.data as Record<string, unknown>), bio: jabborovBio }, updatedAt: new Date() })
+      .where(eq(s.athletes.slug, "abdulla-jabborov"));
   }
 
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
@@ -228,3 +241,14 @@ export async function seed(db: DB) {
       .onConflictDoNothing();
   }
 }
+
+/** Key-order independent JSON (jsonb reorders object keys). */
+const stable = (v: unknown): string =>
+  Array.isArray(v)
+    ? `[${v.map(stable).join(",")}]`
+    : v && typeof v === "object"
+      ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(",")}}`
+      : JSON.stringify(v ?? null);
+const digest = (v: unknown) => createHash("sha1").update(stable(v)).digest("hex").slice(0, 16);
+const isEmpty = (v: unknown) =>
+  v == null || v === "" || (typeof v === "object" && Object.values(v as object).every((x) => !x || (Array.isArray(x) && !x.length)));
