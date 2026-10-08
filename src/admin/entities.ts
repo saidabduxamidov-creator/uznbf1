@@ -45,7 +45,7 @@ export const entities: Record<EntityKey, EntityConfig> = {
       { type: "heading", name: "_main", label: "Asosiy maʼlumotlar" },
       { type: "ltext", name: "name", label: "Musobaqa nomi", required: true },
       slugField,
-      { type: "select", name: "level", label: "Darajasi", required: true, width: "half", options: [
+      { type: "select", name: "level", label: "Darajasi", required: true, width: "half", help: "«Xalqaro» — saytda «Xalqaro musobaqalar» boʻlimida, qolganlari — «Mahalliy musobaqalar» boʻlimida koʻrinadi.", options: [
         { value: "national", label: "Respublika" },
         { value: "regional", label: "Hududiy" },
         { value: "international", label: "Xalqaro" },

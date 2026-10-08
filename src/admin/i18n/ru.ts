@@ -264,6 +264,8 @@ const strings: Record<string, string> = {
     "Например: toshkent-chempionati-2026. Если оставить пустым, адрес создаётся из заголовка.",
   "Darajasi": "Уровень",
   "Respublika": "Республиканский",
+  "«Xalqaro» — saytda «Xalqaro musobaqalar» boʻlimida, qolganlari — «Mahalliy musobaqalar» boʻlimida koʻrinadi.":
+    "«Международный» — показывается на сайте в блоке «Международные соревнования», остальные — в блоке «Местные соревнования».",
   "Hududiy": "Региональный",
   "Xalqaro": "Международный",
   "Oʻquv-mashgʻulot / Federatsiya tadbiri": "Учебно-тренировочное / мероприятие федерации",

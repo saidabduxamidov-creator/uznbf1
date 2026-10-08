@@ -7,3 +7,6 @@ export const competitionLevels: Array<{ level: CompetitionLevel; index: string }
   { level: "international", index: "03" },
   { level: "federation", index: "04" },
 ];
+
+/** Global = international events; everything else is held locally, in Uzbekistan. */
+export const isGlobalCompetition = (level: CompetitionLevel) => level === "international";

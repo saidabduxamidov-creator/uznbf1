@@ -3,7 +3,7 @@ import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { AthletesSection } from "@/components/sections/AthletesSection";
-import { CompetitionLevels } from "@/components/sections/CompetitionLevels";
+import { CompetitionsSection } from "@/components/sections/CompetitionsSection";
 import { Hero } from "@/components/sections/Hero";
 import { LeadershipSection } from "@/components/sections/LeadershipSection";
 import { Mission } from "@/components/sections/Mission";
@@ -13,6 +13,7 @@ import { PartnersSection } from "@/components/sections/PartnersSection";
 import { RegionsSection } from "@/components/sections/RegionsSection";
 import {
   getAthletes,
+  getCompetitions,
   getLeaderByRole,
   getLeaders,
   getMediaSlots,
@@ -29,13 +30,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  const [leaders, athletes, regions, news, partners, next, headCoach, photos, org] = await Promise.all([
+  const [leaders, athletes, regions, news, partners, next, competitions, headCoach, photos, org] = await Promise.all([
     getLeaders(),
     getAthletes(),
     getRegions(),
     getNews(),
     getPartners(),
     getNextCompetition(),
+    getCompetitions(),
     getLeaderByRole("head-coach"),
     getMediaSlots(),
     getOrganization(),
@@ -48,7 +50,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Mission locale={locale} t={t} />
       <LeadershipSection leaders={leaders} locale={locale} t={t} />
       <NextCompetition event={next} locale={locale} t={t} />
-      <CompetitionLevels locale={locale} t={t} />
+      <CompetitionsSection events={competitions} locale={locale} t={t} />
       <AthletesSection athletes={athletes} regions={regions} headCoach={headCoach} locale={locale} t={t} />
       <RegionsSection regions={regions} locale={locale} t={t} />
       <NewsSection news={news} locale={locale} t={t} />

@@ -6,6 +6,7 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { defaultAthletes } from "@/content/athletes";
 import { defaultDocuments } from "@/content/documents";
+import { globalCompetitions } from "@/content/globalCompetitions";
 import { defaultLeaders } from "@/content/leadership";
 import { defaultMedia } from "@/content/media";
 import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad } from "@/content/news";
@@ -142,6 +143,33 @@ export async function seed(db: DB) {
     await db
       .insert(s.athletes)
       .values(defaultAthletes.map(({ slug, sortOrder, ...data }) => ({ slug, sortOrder, published: true, data })))
+      .onConflictDoNothing();
+  }
+
+  // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
+  // Natural Olympia becomes the featured event only if none is featured yet.
+  const [competitionsMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.competitions-inba-2026", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (competitionsMarker) {
+    const [alreadyFeatured] = await db
+      .select({ id: s.competitions.id })
+      .from(s.competitions)
+      .where(and(eq(s.competitions.featured, true), isNull(s.competitions.deletedAt)))
+      .limit(1);
+    await db
+      .insert(s.competitions)
+      .values(
+        globalCompetitions.map(({ slug, featured, ...data }) => ({
+          slug,
+          startDate: data.startDate,
+          featured: featured && !alreadyFeatured,
+          published: true,
+          data,
+        })),
+      )
       .onConflictDoNothing();
   }
 }
