@@ -4,7 +4,8 @@
  * these people, the seed fills only the fields that are still empty, so
  * nothing entered in the admin is overwritten.
  *
- * Sources: Wikipedia (Khamid Nizamov, Mikhail Volinkin), uz24.uz, IMDb.
+ * Sources: Wikipedia (Khamid Nizamov, Mikhail Volinkin), uz24.uz, IMDb; for
+ * Sardor Boisov: Forbes Councils, isft.uz, IBTimes (kept brief: business, not sport).
  */
 import type { Leader, Localized } from "./types";
 
@@ -160,6 +161,41 @@ export const leaderProfiles: Array<{ key: string; match: RegExp; profile: Leader
         ["Preparing national team athletes for international competitions", "Sharing competition experience with athletes and coaches across the regions"],
         ["Terma jamoa sportchilarini xalqaro musobaqalarga tayyorlash", "Musobaqa tajribasini hududlardagi sportchi va murabbiylar bilan boʻlishish"],
         ["Подготовка спортсменов сборной к международным соревнованиям", "Передача соревновательного опыта спортсменам и тренерам в регионах"],
+      ),
+    },
+  },
+  {
+    key: "boisov",
+    match: /boisov|boysov|боисов|бойсов/i,
+    profile: {
+      shortBio: L(
+        "Sardor Boisov is an entrepreneur and education manager: co-founder and CEO of the technology company Dodson AI and a member of the Forbes Business Council. He brings management and international partnership experience to the Federation.",
+        "Sardor Boisov — tadbirkor va taʼlim sohasi rahbari: Dodson AI texnologiya kompaniyasining hammuassisi va bosh direktori, Forbes Business Council aʼzosi. Federatsiyaga boshqaruv va xalqaro hamkorlik tajribasini olib keladi.",
+        "Сардор Боисов — предприниматель и руководитель в сфере образования: сооснователь и генеральный директор технологической компании Dodson AI, член Forbes Business Council. Привносит в работу Федерации опыт управления и международного партнёрства.",
+      ),
+      fullBio: list(
+        [
+          "Sardor Boisov is a graduate of Westminster International University in Tashkent. He is the co-founder and CEO of Dodson AI, a digital transformation and software development company, and a member of the Forbes Business Council.",
+          "At the ISFT Institute in Tashkent he has served as Deputy Rector for International Relations and Public Communications and led the launch of the institute’s learning management system, built together with Dodson AI.",
+        ],
+        [
+          "Sardor Boisov Toshkentdagi Westminster xalqaro universiteti bitiruvchisi. U raqamli transformatsiya va dasturiy taʼminot ishlab chiqish bilan shugʻullanuvchi Dodson AI kompaniyasining hammuassisi va bosh direktori, Forbes Business Council aʼzosi.",
+          "Toshkentdagi ISFT institutida xalqaro aloqalar va jamoatchilik bilan ishlash boʻyicha prorektor lavozimida ishlagan va institutning Dodson AI bilan birga yaratilgan elektron taʼlim platformasini ishga tushirishga rahbarlik qilgan.",
+        ],
+        [
+          "Сардор Боисов — выпускник Международного Вестминстерского университета в Ташкенте. Сооснователь и генеральный директор Dodson AI — компании в сфере цифровой трансформации и разработки программного обеспечения, член Forbes Business Council.",
+          "В институте ISFT в Ташкенте занимал должность проректора по международным связям и связям с общественностью и руководил запуском платформы дистанционного обучения института, созданной совместно с Dodson AI.",
+        ],
+      ),
+      professionalExperience: list(
+        ["Co-founder and CEO, Dodson AI", "Deputy Rector for International Relations and Public Communications, ISFT Institute", "Member of the Forbes Business Council"],
+        ["Dodson AI hammuassisi va bosh direktori", "ISFT instituti — xalqaro aloqalar va jamoatchilik bilan ishlash boʻyicha prorektor", "Forbes Business Council aʼzosi"],
+        ["Сооснователь и генеральный директор Dodson AI", "Проректор по международным связям и связям с общественностью, институт ISFT", "Член Forbes Business Council"],
+      ),
+      qualifications: list(
+        ["Westminster International University in Tashkent"],
+        ["Toshkentdagi Westminster xalqaro universiteti"],
+        ["Международный Вестминстерский университет в Ташкенте"],
       ),
     },
   },
