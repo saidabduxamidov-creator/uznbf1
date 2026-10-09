@@ -5,6 +5,7 @@ import { AthleteCard } from "@/components/athletes/AthleteCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { SectionIntro } from "@/components/ui/SectionIntro";
+import { SnapRail } from "@/components/ui/SnapRail";
 import { href, routes } from "@/lib/paths";
 
 export function AthletesSection({
@@ -19,7 +20,7 @@ export function AthletesSection({
   t: Dictionary;
 }) {
   const s = t.home.athletes;
-  const slots: (Athlete | null)[] = Array.from({ length: 4 }, (_, i) => athletes[i] ?? null);
+  const slots: (Athlete | null)[] = Array.from({ length: Math.max(4, Math.min(athletes.length, 8)) }, (_, i) => athletes[i] ?? null);
 
   return (
     <section id="athletes" className="anchor-section grain relative bg-ink-950 section-y">
@@ -32,11 +33,15 @@ export function AthletesSection({
         />
       </div>
 
-      {/* Four cards: real athletes first, empty slots until the roster is filled in the admin panel. */}
-      <ul className="no-scrollbar shell mt-16 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto pb-2 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible">
+      {/* Desktop: four cards (empty slots until the roster is filled in the
+          admin panel). Mobile: a swipeable row with every athlete. */}
+      <SnapRail
+        labels={t.common}
+        className="no-scrollbar shell mt-12 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto sm:mt-16 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible"
+      >
         {slots.map((a, i) => (
-          <li key={a?.slug ?? `slot-${i}`} className="w-[74%] shrink-0 snap-start xs:w-[58%] sm:w-[42%] lg:w-auto">
-            <Reveal delay={i * 0.08}>
+          <li key={a?.slug ?? `slot-${i}`} className={`w-[78%] shrink-0 snap-start xs:w-[56%] sm:w-[42%] lg:w-auto ${i >= 4 ? "lg:hidden" : ""}`}>
+            <Reveal delay={Math.min(i, 3) * 0.08}>
               <AthleteCard
                 athlete={a}
                 index={i + 1}
@@ -47,7 +52,7 @@ export function AthletesSection({
             </Reveal>
           </li>
         ))}
-      </ul>
+      </SnapRail>
 
       {athletes.length === 0 && (
         <div className="shell mt-14 lg:mt-20">

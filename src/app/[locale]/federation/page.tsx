@@ -1,3 +1,4 @@
+import { features } from "@/lib/features";
 import Link from "next/link";
 import { brand } from "@/content/organization";
 import { getOrganization } from "@/lib/content";
@@ -142,7 +143,8 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
         </div>
       </section>
 
-      {/* Charter */}
+      {/* Charter (shown while the Documents page is enabled) */}
+      {features.documents && (
       <section className="surface-light section-y">
         <div className="shell">
         <div className="grid items-center gap-10 border border-ink-950/15 p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
@@ -159,6 +161,7 @@ export default async function FederationPage({ params }: PageProps<"/[locale]/fe
         </div>
         </div>
       </section>
+      )}
     </>
   );
 }

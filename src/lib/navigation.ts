@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { NavItem, SearchItem } from "@/components/navigation/types";
 import { getDocuments, getLeaders, getNews, getRegions, l } from "./content";
+import { features } from "./features";
 import { href, routes } from "./paths";
 
 // Main menu = the homepage sections in page order; each section's button opens
@@ -17,7 +18,8 @@ export function getNavigation(locale: Locale, t: Dictionary) {
     label: t.nav[key],
     href: href(locale, routes[key]),
   });
-  return { primary: PRIMARY.map(item), secondary: SECONDARY.map(item) };
+  const secondary = SECONDARY.filter((k) => k !== "documents" || features.documents);
+  return { primary: PRIMARY.map(item), secondary: secondary.map(item) };
 }
 
 /** Builds the per-locale client-side search index from pages and content. */
@@ -33,7 +35,7 @@ export async function getSearchIndex(locale: Locale, t: Dictionary): Promise<Sea
     { title: p.regions.title, description: p.regions.lede, href: href(locale, routes.regions) },
     { title: p.news.title, description: p.news.lede, href: href(locale, routes.news) },
     { title: p.media.title, description: p.media.lede, href: href(locale, routes.media) },
-    { title: p.documents.title, description: p.documents.lede, href: href(locale, routes.documents) },
+    ...(features.documents ? [{ title: p.documents.title, description: p.documents.lede, href: href(locale, routes.documents) }] : []),
     { title: p.contact.title, description: p.contact.lede, href: href(locale, routes.contact) },
     { title: p.privacy.title, description: p.privacy.lede, href: href(locale, routes.privacy) },
   ].map((x) => ({ ...x, group: t.search.groups.pages }));
@@ -52,7 +54,7 @@ export async function getSearchIndex(locale: Locale, t: Dictionary): Promise<Sea
     group: t.search.groups.leadership,
   }));
 
-  const documents = (await getDocuments()).map((d) => ({
+  const documents = (features.documents ? await getDocuments() : []).map((d) => ({
     title: l(d.title, locale),
     description: l(d.description, locale),
     href: href(locale, `${routes.documents}#${d.slug}`),

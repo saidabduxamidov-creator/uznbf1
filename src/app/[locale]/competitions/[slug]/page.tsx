@@ -1,3 +1,4 @@
+import { features } from "@/lib/features";
 import { notFound } from "next/navigation";
 import { PageHeroCrumbsOnly } from "@/components/layout/PageHeroCrumbsOnly";
 import { EventFacts } from "@/components/competitions/EventFacts";
@@ -127,9 +128,11 @@ export default async function CompetitionPage({ params }: PageProps<"/[locale]/c
                 ) : (
                   <p className="mt-4 t-small text-bone-100/60">{p.registrationClosed}</p>
                 )}
-                <ButtonLink href={href(locale, routes.documents)} variant="secondary" arrow={false} className="mt-3 w-full">
-                  {p.regulations}
-                </ButtonLink>
+                {features.documents && (
+                  <ButtonLink href={href(locale, routes.documents)} variant="secondary" arrow={false} className="mt-3 w-full">
+                    {p.regulations}
+                  </ButtonLink>
+                )}
               </div>
             </div>
           </aside>

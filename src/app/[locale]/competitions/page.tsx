@@ -1,3 +1,4 @@
+import { features } from "@/lib/features";
 import { PageHero } from "@/components/layout/PageHero";
 import { CompetitionGroups } from "@/components/competitions/CompetitionGroups";
 import { CompetitionLevels } from "@/components/sections/CompetitionLevels";
@@ -37,7 +38,7 @@ export default async function CompetitionsPage({ params }: PageProps<"/[locale]/
             <SectionLabel>{p.listTitle}</SectionLabel>
             <h2 className="mt-6 t-display-lg">{p.listTitle}</h2>
           </div>
-          <TextLink href={href(locale, routes.documents)}>{p.regulations}</TextLink>
+          {features.documents && <TextLink href={href(locale, routes.documents)}>{p.regulations}</TextLink>}
         </div>
         <div className="shell mt-16">
           <CompetitionGroups events={events} locale={locale} t={t} />

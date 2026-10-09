@@ -1,3 +1,4 @@
+import { features } from "@/lib/features";
 import type { MetadataRoute } from "next";
 import { defaultLocale, hrefLang, locales } from "@/i18n/config";
 import { getAthletes, getCompetitions, getLeaders, getNews, getRegions } from "@/lib/content";
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const paths: Array<{ path: string; priority: number }> = [
     { path: "", priority: 1 },
-    ...[routes.federation, routes.leadership, routes.competitions, routes.athletes, routes.membership, routes.regions, routes.news, routes.media, routes.documents, routes.contact].map(
+    ...[routes.federation, routes.leadership, routes.competitions, routes.athletes, routes.membership, routes.regions, routes.news, routes.media, ...(features.documents ? [routes.documents] : []), routes.contact].map(
       (p) => ({ path: p, priority: 0.8 }),
     ),
     { path: routes.privacy, priority: 0.3 },

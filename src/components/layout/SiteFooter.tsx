@@ -6,6 +6,7 @@ import { brand, socialNetworks, type OrganizationSettings, type SocialNetwork } 
 import { FlagRule } from "@/components/ui/FlagRule";
 import { GlobeMotif } from "@/components/ui/Motifs";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon } from "@/components/ui/icons";
+import { features } from "@/lib/features";
 import { href, routes } from "@/lib/paths";
 
 const socialIcon: Record<SocialNetwork, typeof TelegramIcon> = {
@@ -35,7 +36,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
     ["media", routes.media],
   ] as const;
   const resourceLinks = [
-    ["documents", routes.documents],
+    ...(features.documents ? ([["documents", routes.documents]] as const) : []),
     ["contact", routes.contact],
     ["privacy", routes.privacy],
   ] as const;

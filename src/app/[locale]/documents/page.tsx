@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { features } from "@/lib/features";
 import { localeLabel } from "@/i18n/config";
 import { PageHero } from "@/components/layout/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
@@ -16,6 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/document
 }
 
 export default async function DocumentsPage({ params }: PageProps<"/[locale]/documents">) {
+  if (!features.documents) notFound();
   const { locale, t } = await resolveLocale(params);
   const p = t.pages.documents;
   const docs = await getDocuments();
