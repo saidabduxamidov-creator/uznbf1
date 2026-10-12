@@ -1,4 +1,13 @@
 import Image from "next/image";
+
+/** Documentary photography; illustrative, not claimed to depict the named event. */
+const editorialPhotos: Record<string, { src: string; credit: string }> = {
+  "/media/competitions/inba-pnba-natural-olympia-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
+  "/media/competitions/inba-pnba-world-cup-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-002.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
+  "/media/competitions/inba-pnba-european-championships-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
+  "/media/news/what-is-natural-bodybuilding.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
+  "/media/news/preparing-for-your-first-competition.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-002.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
+};
 import type { Locale } from "@/i18n/config";
 import type { MediaAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -28,17 +37,24 @@ export function MediaFrame({
   patternId: string;
 }) {
   if (media) {
+    const editorial = editorialPhotos[media.src];
     return (
       <div className={cn("relative overflow-hidden bg-ink-800", className)}>
         <Image
-          src={media.src}
+          src={editorial?.src ?? media.src}
           alt={media.alt[locale]}
           fill
+          unoptimized={!!editorial}
           sizes={sizes}
           priority={priority}
-          className="object-cover"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
           style={media.focus ? { objectPosition: media.focus } : undefined}
         />
+        {editorial && (
+          <span className="absolute bottom-2 right-2 max-w-[85%] rounded-sm bg-ink-950/75 px-2 py-1 text-right text-[10px] leading-tight text-bone-50/85 backdrop-blur-sm">
+            Illustrative photo · {editorial.credit}
+          </span>
+        )}
       </div>
     );
   }
