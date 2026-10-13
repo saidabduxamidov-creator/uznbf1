@@ -1,13 +1,6 @@
 import Image from "next/image";
 
-/** Documentary photography; illustrative, not claimed to depict the named event. */
-const editorialPhotos: Record<string, { src: string; credit: string }> = {
-  "/media/competitions/inba-pnba-natural-olympia-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
-  "/media/competitions/inba-pnba-world-cup-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-002.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
-  "/media/competitions/inba-pnba-european-championships-2026.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
-  "/media/news/what-is-natural-bodybuilding.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-001.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
-  "/media/news/preparing-for-your-first-competition.webp": { src: "https://commons.wikimedia.org/wiki/Special:FilePath/Bodybuilding%2C%20shaping%20a%20competitive%20spirit%20161104-M-WY908-002.jpg", credit: "U.S. Marine Corps / Wikimedia Commons (public domain)" },
-};
+import { editorialPhotos, illustrativePhotoLabel } from "@/lib/editorial-photography";
 import type { Locale } from "@/i18n/config";
 import type { MediaAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -38,22 +31,29 @@ export function MediaFrame({
 }) {
   if (media) {
     const editorial = editorialPhotos[media.src];
+    const src = editorial?.src ?? media.src;
     return (
-      <div className={cn("relative overflow-hidden bg-ink-800", className)}>
+      <div
+        className={cn("relative isolate overflow-hidden bg-ink-800", className)}
+        style={editorial ? { backgroundImage: `url("${media.src}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
+      >
         <Image
-          src={editorial?.src ?? media.src}
-          alt={media.alt[locale]}
+          src={src}
+          alt={editorial?.alt[locale] ?? media.alt[locale]}
           fill
           unoptimized={!!editorial}
           sizes={sizes}
           priority={priority}
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-          style={media.focus ? { objectPosition: media.focus } : undefined}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
+          style={editorial?.focus || media.focus ? { objectPosition: editorial?.focus ?? media.focus } : undefined}
         />
         {editorial && (
-          <span className="absolute bottom-2 right-2 max-w-[85%] rounded-sm bg-ink-950/75 px-2 py-1 text-right text-[10px] leading-tight text-bone-50/85 backdrop-blur-sm">
-            Illustrative photo · {editorial.credit}
-          </span>
+          <>
+            <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />
+            <span className="pointer-events-none absolute bottom-3 left-3 border border-bone-50/20 bg-ink-950/65 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.07em] text-bone-50/90 backdrop-blur-md sm:bottom-4 sm:left-4">
+              {illustrativePhotoLabel[locale]}
+            </span>
+          </>
         )}
       </div>
     );
