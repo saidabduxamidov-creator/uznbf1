@@ -1,0 +1,39 @@
+name: Verify UZNBF site
+
+on:
+  push:
+    branches:
+      - claude/focused-ramanujan-xcpva1
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Next.js build uses dynamic database routes and needs no live DB secrets.
+      NEXT_PUBLIC_SITE_URL: https://uznbf.com
+    steps:
+      - name: Checkout the actual commit
+        uses: actions/checkout@v4
+      - name: Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
