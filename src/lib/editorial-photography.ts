@@ -38,13 +38,13 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
     "Атлеты позируют на сцене соревнований по бодибилдингу; иллюстративное фото",
   ),
   "/media/competitions/inba-pnba-world-cup-2026.webp": photo(
-    20400627,
+    17852467,
     "Bodybuilders performing on a competition stage; illustrative photograph",
     "Musobaqa sahnasida chiqish qilayotgan bodibildingchilar; illyustrativ surat",
     "Бодибилдеры выступают на соревновательной сцене; иллюстративное фото",
   ),
   "/media/competitions/inba-pnba-european-championships-2026.webp": photo(
-    20419336,
+    11267101,
     "A bodybuilder posing during a stage competition; illustrative photograph",
     "Musobaqada pozaga tushayotgan bodibildingchi; illyustrativ surat",
     "Бодибилдер позирует на соревнованиях; иллюстративное фото",
@@ -62,7 +62,7 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
     "Бодибилдер выступает при сценическом освещении; иллюстративное фото",
   ),
   "/media/competitions/inba-pnba-asia-pacific-2026.webp": photo(
-    20400629,
+    17852467,
     "Close-up portrait of a physique athlete; illustrative photograph",
     "Bodibilding sportchisining yaqin masofadan olingan portreti; illyustrativ surat",
     "Портрет атлета-бодибилдера крупным планом; иллюстративное фото",
@@ -70,19 +70,19 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
 
   // News: photography follows the article subject, never falsely documents it.
   "/media/news/uznbf-website-launch.webp": photo(
-    13451633,
+    11385975,
     "Bodybuilding athletes and a coach together in a gym; illustrative photograph",
     "Sportchilar va murabbiy sport zalida birga; illyustrativ surat",
     "Спортсмены и тренер вместе в зале; иллюстративное фото",
   ),
   "/media/news/what-is-natural-bodybuilding.webp": photo(
-    20574058,
+    3014237,
     "Natural physique-style athlete in a studio portrait; illustrative photograph",
     "Bodibilding sportchisining studiya portreti; illyustrativ surat",
     "Студийный портрет атлета-бодибилдера; иллюстративное фото",
   ),
   "/media/news/how-natural-athletes-are-tested.webp": photo(
-    8442543,
+    3735728,
     "Laboratory specialist examining test samples; illustrative photograph",
     "Laboratoriya mutaxassisi tahlil namunalarini tekshirmoqda; illyustrativ surat",
     "Специалист лаборатории исследует образцы; иллюстративное фото",
@@ -94,16 +94,16 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
     "Атлет тренируется с гантелями; иллюстративное фото",
   ),
   "/media/news/wnbf-world-championships-calgary-2026.webp": photo(
-    20400627,
+    17852467,
     "Bodybuilders posing during a stage contest; illustrative photograph, not the Calgary event",
     "Sahna musobaqasida bodibildingchilar; Kalgari musobaqasidan emas, illyustrativ surat",
     "Бодибилдеры на сцене; иллюстративное фото, не с турнира в Калгари",
   ),
   "/media/news/wnbf-new-countries-2026.webp": photo(
-    24809797,
-    "Two female strength athletes posing in a gym; illustrative photograph",
-    "Ikki ayol sportchi sport zalida; illyustrativ surat",
-    "Две спортсменки в тренажёрном зале; иллюстративное фото",
+    4398350,
+    "Athlete training in a gym; illustrative photograph",
+    "Sportchi zalda mashgʻulot qilmoqda; illyustrativ surat",
+    "Спортсмен на тренировке в зале; иллюстративное фото",
   ),
   "/media/news/natural-pro-shows-2026.webp": photo(
     20400630,
@@ -112,7 +112,7 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
     "Спортсмены на сцене соревнований по бодибилдингу; иллюстративное фото",
   ),
   "/media/news/study-seven-month-contest-prep.webp": photo(
-    4218662,
+    32695888,
     "Athlete training intensely in the gym; illustrative photograph",
     "Sportchi zalda intensiv mashq qilmoqda; illyustrativ surat",
     "Атлет интенсивно тренируется в зале; иллюстративное фото",
