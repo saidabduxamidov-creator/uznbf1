@@ -7,6 +7,7 @@ import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Octagram } from "@/components/ui/Motifs";
+import { MediaFrame } from "@/components/ui/MediaFrame";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { l } from "@/lib/content";
 import { href, routes, type RouteKey } from "@/lib/paths";
@@ -55,7 +56,16 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
                   </ButtonLink>
                 </div>
               </div>
-              <div className="border-t border-bone-50/10 p-6 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-14">
+              <div className="border-t border-bone-50/10 p-6 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-12">
+                {event.image && (
+                  <MediaFrame
+                    media={event.image}
+                    locale={locale}
+                    patternId={`featured-${event.slug}`}
+                    sizes="(min-width: 1024px) 35vw, 100vw"
+                    className="mb-8 aspect-[16/9] border border-bone-50/10 lg:mb-10"
+                  />
+                )}
                 <EventFacts event={event} locale={locale} t={t} layout="sidebar" />
               </div>
             </div>
