@@ -1,6 +1,9 @@
 # Netlify build settings (Next.js is detected automatically; these pin the basics).
 # Required environment variables (Site configuration → Environment variables):
 # DATABASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD, NEXT_PUBLIC_SITE_URL — see NETLIFY.md.
+# Netlify publishes only the `production` branch (Project configuration → Build &
+# deploy → Branches and deploy contexts). Daily work is tested on Vercel first;
+# see TEST_SITE.md.
 [build]
   command = "npm run build"
   publish = ".next"

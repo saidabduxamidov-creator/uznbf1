@@ -67,13 +67,14 @@ visit.
 
 ## 2. Which branch goes live
 
-All our latest work is on the branch **`claude/focused-ramanujan-xcpva1`**. The
-repository's default branch (`claude/uznbf-federation-website-vupr4k`) still
-has the old version.
+Netlify publishes the **`production`** branch. Daily work happens on
+**`claude/focused-ramanujan-xcpva1`**, which updates the free test site on
+Vercel. Approved changes are then moved to `production`. The full workflow
+is in **TEST_SITE.md**.
 
-In step 3 you tell Netlify to publish **`claude/focused-ramanujan-xcpva1`**.
-Later, a pull request can move everything onto the default branch, and Netlify
-can be switched over with one setting.
+> When this guide was first written, Netlify published
+> `claude/focused-ramanujan-xcpva1` directly. If you are setting up a new
+> Netlify project, choose `production` instead.
 
 ---
 
@@ -247,9 +248,10 @@ leadership, documents and settings:
 **Changing code, texts in files or design**, the same way as on your laptop:
 
 1. Edit in VS Code and check it locally with `npm run dev`.
-2. `git add .` → `git commit -m "what changed"` → `git push`, to the branch
-   Netlify publishes.
-3. Netlify rebuilds automatically. In 2–3 minutes the change is live.
+2. Push to `claude/focused-ramanujan-xcpva1` and check the change on the
+   Vercel test site (see TEST_SITE.md).
+3. When it's approved, move it to the `production` branch. Netlify rebuilds
+   automatically, and in 2–3 minutes the change is live.
 4. Deploys never touch the database, so news, members and photos are always
    kept.
 
@@ -299,8 +301,8 @@ password and removes any login lock.
 
 - **Netlify free plan:** you get a monthly allowance of "credits". Visits use
   a little, and **each production deploy (every push to the live branch) uses
-  noticeably more**. Group your code changes into fewer pushes instead of
-  pushing every small fix. Netlify emails you before the allowance runs out.
+  noticeably more**. That's why changes are tested on Vercel first and only
+  approved batches go to `production` (see TEST_SITE.md). Netlify emails you before the allowance runs out.
   The current numbers are on Netlify's pricing page. Adding content in the
   admin panel doesn't use deploys.
 - **Uploads:** photos are fine because they're resized automatically. PDFs

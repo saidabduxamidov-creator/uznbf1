@@ -1,4 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"]
+  "regions": ["iad1"],
+  "git": {
+    "deploymentEnabled": {
+      "production": false,
+      "claude/uznbf-federation-website-vupr4k": false
+    }
+  }
 }

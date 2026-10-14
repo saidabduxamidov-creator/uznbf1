@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { getT } from "@/admin/i18n/server";
 import { PreviewBanner } from "@/components/layout/PreviewBanner";
 import { getOrganization, isPreview } from "@/lib/content";
+import { isTestSite } from "@/lib/site-env";
 import { getNavigation, getSearchIndex } from "@/lib/navigation";
 import { href, routes } from "@/lib/paths";
 import { buildMetadata, metadataBase } from "@/lib/seo";
@@ -58,6 +59,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html lang={htmlLang[locale]} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body>
+        {isTestSite && (
+          <p className="pointer-events-none fixed bottom-3 right-3 z-[90] bg-crimson-500 px-3 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-white">
+            Test site
+          </p>
+        )}
         <a
           href="#main"
           className="sr-only z-[100] bg-azure-500 px-4 py-3 t-nav text-ink-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

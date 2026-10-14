@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - claude/focused-ramanujan-xcpva1
+      - production
   pull_request:
   workflow_dispatch:
 
