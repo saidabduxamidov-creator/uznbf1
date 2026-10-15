@@ -40,7 +40,7 @@ const SUBTITLE_FROM: Record<Locale, string> = {
  * button leads on to the full page. "partners" only marks where the media
  * section ends.
  */
-const HOME_SECTIONS = ["federation", "leadership", "competitions", "athletes", "regions", "news", "media", "partners"];
+const HOME_SECTIONS = ["federation", "leadership", "news", "competitions", "athletes", "regions", "media", "partners"];
 
 export function SiteHeader({
   locale,

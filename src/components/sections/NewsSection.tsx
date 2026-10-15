@@ -16,7 +16,7 @@ export function NewsSection({ news, locale, t }: { news: NewsArticle[]; locale: 
   const s = t.home.news;
   const [featured, ...rest] = news;
   return (
-    <section id="news" className="anchor-section bg-bone-50 text-ink-950 [color-scheme:light] section-y">
+    <section id="news" className="anchor-section border-t border-ink-950/10 bg-bone-50 text-ink-950 [color-scheme:light] section-y">
       <div className="shell">
         <SectionIntro tone="light" label={s.label} title={s.title} size="lg" />
 

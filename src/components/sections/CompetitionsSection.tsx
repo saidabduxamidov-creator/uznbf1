@@ -7,7 +7,18 @@ import { SectionIntro } from "@/components/ui/SectionIntro";
 import { href, routes } from "@/lib/paths";
 
 /** Homepage competitions: global events first, then local ones. */
-export function CompetitionsSection({ events, locale, t }: { events: Competition[]; locale: Locale; t: Dictionary }) {
+export function CompetitionsSection({
+  events,
+  featured,
+  locale,
+  t,
+}: {
+  events: Competition[];
+  /** Slug of the event shown in the "Next competition" block, not repeated here. */
+  featured?: string | null;
+  locale: Locale;
+  t: Dictionary;
+}) {
   const s = t.home.competitions;
   return (
     <section className="bg-ink-900 section-y">
@@ -19,7 +30,7 @@ export function CompetitionsSection({ events, locale, t }: { events: Competition
           action={<TextLink href={href(locale, routes.competitions)}>{s.cta}</TextLink>}
         />
         <div className="mt-16 lg:mt-24">
-          <CompetitionGroups events={events} locale={locale} t={t} limit={3} />
+          <CompetitionGroups events={events} locale={locale} t={t} limit={3} exclude={featured} />
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { editorialPhotos, illustrativePhotoLabel } from "@/lib/editorial-photography";
+import { editorialPhotos } from "@/lib/editorial-photography";
 import type { Locale } from "@/i18n/config";
 import type { MediaAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -47,14 +47,7 @@ export function MediaFrame({
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           style={editorial?.focus || media.focus ? { objectPosition: editorial?.focus ?? media.focus } : undefined}
         />
-        {editorial && (
-          <>
-            <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />
-            <span className="pointer-events-none absolute bottom-3 left-3 border border-bone-50/20 bg-ink-950/65 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.07em] text-bone-50/90 backdrop-blur-md sm:bottom-4 sm:left-4">
-              {illustrativePhotoLabel[locale]}
-            </span>
-          </>
-        )}
+        {editorial && <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />}
       </div>
     );
   }

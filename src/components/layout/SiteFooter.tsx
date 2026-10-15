@@ -28,11 +28,11 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
   const federationLinks = [
     ["federation", routes.federation],
     ["leadership", routes.leadership],
+    ["news", routes.news],
     ["competitions", routes.competitions],
     ["athletes", routes.athletes],
     ["membership", routes.membership],
     ["regions", routes.regions],
-    ["news", routes.news],
     ["media", routes.media],
   ] as const;
   const resourceLinks = [

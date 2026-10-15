@@ -2,10 +2,12 @@
 
 import { and, eq, isNotNull, isNull, ne } from "drizzle-orm";
 import { updateTag } from "next/cache";
+import { after } from "next/server";
 import { getDb, schema } from "@/db/client";
 import { CONTENT_TAG } from "@/lib/content";
 import { audit } from "@/lib/server/audit";
 import { parseVideoUrl } from "@/lib/video";
+import { ensureVideoCovers } from "@/lib/server/videoCovers";
 import { requireUser } from "@/lib/server/auth";
 import { entities, entityKeys, type EntityKey } from "../entities";
 import { normalize, slugify, type Values } from "../fields";
@@ -96,6 +98,8 @@ export async function saveEntity(keyRaw: string, id: string | null, input: Value
   }
 
   updateTag(CONTENT_TAG);
+  // Instagram video without a cover: fetch the post's image after responding.
+  if (key === "videos" && !data.cover && parseVideoUrl(data.url as string)?.platform === "instagram") after(() => ensureVideoCovers(true));
   await audit(user, id ? "update" : "create", key, savedId, title);
   return { ok: true, id: savedId! };
 }

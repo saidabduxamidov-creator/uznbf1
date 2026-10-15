@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { PageHero } from "@/components/layout/PageHero";
 import { toVideoItems } from "@/components/media/items";
 import { VideoGallery } from "@/components/media/VideoGallery";
@@ -5,6 +6,7 @@ import { getVideos } from "@/lib/content";
 import { resolveLocale } from "@/lib/page";
 import { routes } from "@/lib/paths";
 import { buildMetadata } from "@/lib/seo";
+import { ensureVideoCovers } from "@/lib/server/videoCovers";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/media">) {
   const { locale, t } = await resolveLocale(params);
@@ -15,6 +17,7 @@ export default async function MediaPage({ params }: PageProps<"/[locale]/media">
   const { locale, t } = await resolveLocale(params);
   const p = t.pages.media;
   const videos = toVideoItems(await getVideos(), locale);
+  if (videos.some((v) => v.source.platform === "instagram" && !v.cover)) after(() => ensureVideoCovers());
   return (
     <>
       <PageHero locale={locale} t={t} label={p.label} title={p.title} lede={p.lede} crumbs={[{ name: t.nav.media, path: routes.media }]} />

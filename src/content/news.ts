@@ -35,6 +35,11 @@ const WADA_LIST = "https://www.wada-ama.org/en/prohibited-list";
  * site's style; key content sits in the middle so the wide crops keep it.
  */
 const coverAlt: Record<string, Localized> = {
+  "inba-season-finale-2026": {
+    en: "A natural bodybuilder training with weights",
+    uz: "Natural bodibilder ogʻirlik bilan mashq qilmoqda",
+    ru: "Натуральный бодибилдер тренируется с отягощениями",
+  },
   "uznbf-website-launch": {
     en: "The UZNBF homepage at uznbf.com in a browser window",
     uz: "Brauzer oynasida uznbf.com — UZNBF bosh sahifasi",
@@ -682,6 +687,53 @@ export const newsFromAbroad: DefaultArticle[] = (() => {
             ],
           },
           study.ru,
+        ],
+      }),
+    },
+  ];
+})();
+
+/**
+ * Oct 2026: replaces the website-launch announcement on the homepage with
+ * news from our partner federation's season (dates as listed on
+ * naturalbodybuilding.com/events-schedule).
+ */
+export const newsSeasonFinale: DefaultArticle[] = (() => {
+  const schedule = source(SOURCE, "INBA / PNBA — Events schedule", "https://www.naturalbodybuilding.com/events-schedule/");
+  return [
+    {
+      slug: "inba-season-finale-2026",
+      category: "competitions",
+      date: "2026-10-15",
+      image: newsCover("inba-season-finale-2026"),
+      title: {
+        en: "Three championships in three weeks: the INBA / PNBA season finale",
+        uz: "Uch hafta — uch chempionat: INBA / PNBA mavsumining final bosqichi",
+        ru: "Три чемпионата за три недели: финал сезона INBA / PNBA",
+      },
+      excerpt: {
+        en: "Bucharest, El Segundo and Las Vegas: our partner federation closes 2026 with the European Championships, the World Cup and the Natural Olympia.",
+        uz: "Buxarest, El-Segundo va Las-Vegas: hamkor federatsiyamiz 2026-yilni Yevropa chempionati, Jahon kubogi va Natural Olympia bilan yakunlaydi.",
+        ru: "Бухарест, Эль-Сегундо и Лас-Вегас: федерация-партнёр завершает 2026 год чемпионатом Европы, Кубком мира и Natural Olympia.",
+      },
+      body: body({
+        en: [
+          "The INBA / PNBA, our partner in natural bodybuilding, ends its 2026 season with three major events in a row:",
+          { ul: ["23 October — Pro/Am European Championships, Bucharest (Romania)", "7 November — Pro/Am World Cup, El Segundo (California, USA)", "12 November — Natural Olympia, Golden Nugget, Las Vegas (USA)"] },
+          "The Natural Olympia is the federation’s flagship championship, where the season’s best drug-tested athletes meet. Results will be published in our news.",
+          schedule.en,
+        ],
+        uz: [
+          "Natural bodibilding boʻyicha hamkorimiz INBA / PNBA 2026-yilgi mavsumni ketma-ket uchta yirik musobaqa bilan yakunlaydi:",
+          { ul: ["23-oktabr — Pro/Am Yevropa chempionati, Buxarest (Ruminiya)", "7-noyabr — Pro/Am Jahon kubogi, El-Segundo (Kaliforniya, AQSh)", "12-noyabr — Natural Olympia, Golden Nugget, Las-Vegas (AQSh)"] },
+          "Natural Olympia — federatsiyaning bosh chempionati boʻlib, unda mavsumning eng kuchli doping-nazoratdan oʻtgan sportchilari bellashadi. Natijalar yangiliklarimizda eʼlon qilinadi.",
+          schedule.uz,
+        ],
+        ru: [
+          "INBA / PNBA, наш партнёр в натуральном бодибилдинге, завершает сезон 2026 года тремя крупными турнирами подряд:",
+          { ul: ["23 октября — Pro/Am чемпионат Европы, Бухарест (Румыния)", "7 ноября — Pro/Am Кубок мира, Эль-Сегундо (Калифорния, США)", "12 ноября — Natural Olympia, Golden Nugget, Лас-Вегас (США)"] },
+          "Natural Olympia — главный чемпионат федерации, где встречаются лучшие спортсмены сезона, прошедшие допинг-контроль. Результаты мы опубликуем в новостях.",
+          schedule.ru,
         ],
       }),
     },

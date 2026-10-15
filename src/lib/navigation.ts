@@ -9,7 +9,7 @@ import { href, routes } from "./paths";
 // Main menu = the homepage sections in page order; each section's button opens
 // the full page. Membership is reached through the "Join" button (header,
 // mobile menu, footer).
-const PRIMARY = ["federation", "leadership", "competitions", "athletes", "regions", "news", "media"] as const;
+const PRIMARY = ["federation", "leadership", "news", "competitions", "athletes", "regions", "media"] as const;
 const SECONDARY = ["membership", "documents", "contact"] as const;
 
 export function getNavigation(locale: Locale, t: Dictionary) {

@@ -18,21 +18,24 @@ export function calendarOrder(events: Competition[]) {
 
 /**
  * Competitions split into global (international) and local (held in
- * Uzbekistan) — global first. `limit` caps each list (homepage).
+ * Uzbekistan) — global first. `limit` caps each list (homepage). `exclude`
+ * leaves out the event already shown in the "Next competition" block above.
  */
 export function CompetitionGroups({
   events,
   locale,
   t,
   limit,
+  exclude,
 }: {
   events: Competition[];
   locale: Locale;
   t: Dictionary;
   limit?: number;
+  exclude?: string | null;
 }) {
   const p = t.pages.competitions;
-  const ordered = calendarOrder(events);
+  const ordered = calendarOrder(events.filter((e) => e.slug !== exclude));
   const global = ordered.filter((e) => isGlobalCompetition(e.level)).slice(0, limit);
   const local = ordered.filter((e) => !isGlobalCompetition(e.level)).slice(0, limit);
 

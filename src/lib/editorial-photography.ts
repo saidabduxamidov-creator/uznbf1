@@ -7,8 +7,8 @@ import type { Locale } from "@/i18n/config";
  * URL and therefore takes precedence without any manual migration.
  *
  * These photographs do NOT depict the named INBA/PNBA/WNBF events or UZNBF
- * members. The UI identifies them as illustrative; do not present them as
- * event reportage or imply the photographer/subject endorses UZNBF.
+ * members; replace them with official event photos (Admin upload) when
+ * available. Each photo is used once, so no two cards repeat an image.
  *
  * Sources and photographer credits are recorded in EDITORIAL_PHOTOS.md.
  * Photos: Pexels License, https://www.pexels.com/license/
@@ -33,94 +33,88 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
   // Competitions: actual photographed contests rather than abstract posters.
   "/media/competitions/inba-pnba-natural-olympia-2026.webp": photo(
     20400630,
-    "Bodybuilding athletes posing onstage at a competition; illustrative photograph",
-    "Bodibilding musobaqasi sahnasida pozaga tushgan sportchilar; illyustrativ surat",
-    "Атлеты позируют на сцене соревнований по бодибилдингу; иллюстративное фото",
+    "Bodybuilding athletes posing onstage at a competition",
+    "Bodibilding musobaqasi sahnasida pozaga tushgan sportchilar",
+    "Атлеты позируют на сцене соревнований по бодибилдингу",
   ),
   "/media/competitions/inba-pnba-world-cup-2026.webp": photo(
     17852467,
-    "Bodybuilders performing on a competition stage; illustrative photograph",
-    "Musobaqa sahnasida chiqish qilayotgan bodibildingchilar; illyustrativ surat",
-    "Бодибилдеры выступают на соревновательной сцене; иллюстративное фото",
+    "Bodybuilders performing on a competition stage",
+    "Musobaqa sahnasida chiqish qilayotgan bodibildingchilar",
+    "Бодибилдеры выступают на соревновательной сцене",
   ),
   "/media/competitions/inba-pnba-european-championships-2026.webp": photo(
     11267101,
-    "A bodybuilder posing during a stage competition; illustrative photograph",
-    "Musobaqada pozaga tushayotgan bodibildingchi; illyustrativ surat",
-    "Бодибилдер позирует на соревнованиях; иллюстративное фото",
+    "A bodybuilder posing during a stage competition",
+    "Musobaqada pozaga tushayotgan bodibildingchi",
+    "Бодибилдер позирует на соревнованиях",
   ),
   "/media/competitions/inba-pnba-natural-universe-2026.webp": photo(
     11267102,
-    "An athlete displaying his physique onstage; illustrative photograph",
-    "Sahnada jismoniy tayyorgarligini namoyish etayotgan sportchi; illyustrativ surat",
-    "Атлет демонстрирует физическую форму на сцене; иллюстративное фото",
+    "An athlete displaying his physique onstage",
+    "Sahnada jismoniy tayyorgarligini namoyish etayotgan sportchi",
+    "Атлет демонстрирует физическую форму на сцене",
   ),
   "/media/competitions/inba-pnba-world-championships-2026.webp": photo(
-    11267101,
-    "A bodybuilder presenting his physique under stage lighting; illustrative photograph",
-    "Sahna yoritgichlari ostida chiqish qilayotgan bodibildingchi; illyustrativ surat",
-    "Бодибилдер выступает при сценическом освещении; иллюстративное фото",
+    7005757,
+    "A bodybuilder holding a winner’s trophy",
+    "Gʻoliblik kubogini ushlab turgan bodibildingchi",
+    "Бодибилдер с кубком победителя",
   ),
   "/media/competitions/inba-pnba-asia-pacific-2026.webp": photo(
-    17852467,
-    "Close-up portrait of a physique athlete; illustrative photograph",
-    "Bodibilding sportchisining yaqin masofadan olingan portreti; illyustrativ surat",
-    "Портрет атлета-бодибилдера крупным планом; иллюстративное фото",
+    5327535,
+    "A physique athlete flexing his muscles",
+    "Mushaklarini namoyish etayotgan sportchi",
+    "Атлет демонстрирует мускулатуру",
   ),
 
   // News: photography follows the article subject, never falsely documents it.
-  "/media/news/uznbf-website-launch.webp": photo(
-    11385975,
-    "Bodybuilding athletes and a coach together in a gym; illustrative photograph",
-    "Sportchilar va murabbiy sport zalida birga; illyustrativ surat",
-    "Спортсмены и тренер вместе в зале; иллюстративное фото",
+  "/media/news/inba-season-finale-2026.webp": photo(
+    29825221,
+    "A natural bodybuilder training with weights",
+    "Natural bodibilder ogʻirlik bilan mashq qilmoqda",
+    "Натуральный бодибилдер тренируется с отягощениями",
   ),
   "/media/news/what-is-natural-bodybuilding.webp": photo(
     3014237,
-    "Natural physique-style athlete in a studio portrait; illustrative photograph",
-    "Bodibilding sportchisining studiya portreti; illyustrativ surat",
-    "Студийный портрет атлета-бодибилдера; иллюстративное фото",
+    "Natural physique-style athlete in a studio portrait",
+    "Bodibilding sportchisining studiya portreti",
+    "Студийный портрет атлета-бодибилдера",
   ),
   "/media/news/how-natural-athletes-are-tested.webp": photo(
     3735728,
-    "Laboratory specialist examining test samples; illustrative photograph",
-    "Laboratoriya mutaxassisi tahlil namunalarini tekshirmoqda; illyustrativ surat",
-    "Специалист лаборатории исследует образцы; иллюстративное фото",
+    "Laboratory specialist examining test samples",
+    "Laboratoriya mutaxassisi tahlil namunalarini tekshirmoqda",
+    "Специалист лаборатории исследует образцы",
   ),
   "/media/news/preparing-for-your-first-competition.webp": photo(
     5327476,
-    "Athlete working with dumbbells during a strength training session; illustrative photograph",
-    "Sportchi kuch mashg‘ulotida gantel ko‘tarmoqda; illyustrativ surat",
-    "Атлет тренируется с гантелями; иллюстративное фото",
+    "Athlete working with dumbbells during a strength training session",
+    "Sportchi kuch mashg‘ulotida gantel ko‘tarmoqda",
+    "Атлет тренируется с гантелями",
   ),
   "/media/news/wnbf-world-championships-calgary-2026.webp": photo(
-    17852467,
-    "Bodybuilders posing during a stage contest; illustrative photograph, not the Calgary event",
-    "Sahna musobaqasida bodibildingchilar; Kalgari musobaqasidan emas, illyustrativ surat",
-    "Бодибилдеры на сцене; иллюстративное фото, не с турнира в Калгари",
+    5327541,
+    "A bodybuilder flexing his muscles",
+    "Mushaklarini koʻrsatayotgan bodibildingchi",
+    "Бодибилдер демонстрирует мускулатуру",
   ),
   "/media/news/wnbf-new-countries-2026.webp": photo(
     4398350,
-    "Athlete training in a gym; illustrative photograph",
-    "Sportchi zalda mashgʻulot qilmoqda; illyustrativ surat",
-    "Спортсмен на тренировке в зале; иллюстративное фото",
+    "Athlete training in a gym",
+    "Sportchi zalda mashgʻulot qilmoqda",
+    "Спортсмен на тренировке в зале",
   ),
   "/media/news/natural-pro-shows-2026.webp": photo(
-    20400630,
-    "Athletes at a bodybuilding stage competition; illustrative photograph",
-    "Bodibilding musobaqasidagi sportchilar; illyustrativ surat",
-    "Спортсмены на сцене соревнований по бодибилдингу; иллюстративное фото",
+    8875307,
+    "A muscular athlete flexing his biceps",
+    "Bitsepsini koʻrsatayotgan sportchi",
+    "Атлет демонстрирует бицепс",
   ),
   "/media/news/study-seven-month-contest-prep.webp": photo(
     32695888,
-    "Athlete training intensely in the gym; illustrative photograph",
-    "Sportchi zalda intensiv mashq qilmoqda; illyustrativ surat",
-    "Атлет интенсивно тренируется в зале; иллюстративное фото",
+    "Athlete training intensely in the gym",
+    "Sportchi zalda intensiv mashq qilmoqda",
+    "Атлет интенсивно тренируется в зале",
   ),
-};
-
-export const illustrativePhotoLabel: Record<Locale, string> = {
-  en: "Illustrative photo",
-  uz: "Illyustrativ surat",
-  ru: "Иллюстративное фото",
 };

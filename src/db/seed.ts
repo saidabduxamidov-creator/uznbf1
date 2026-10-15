@@ -11,7 +11,7 @@ import { defaultLeaders } from "@/content/leadership";
 import { createHash } from "node:crypto";
 import { leaderProfiles } from "@/content/leaderProfiles";
 import { defaultMedia } from "@/content/media";
-import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad } from "@/content/news";
+import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad, newsSeasonFinale } from "@/content/news";
 import { defaultOrganization } from "@/content/organization";
 import { defaultPartners, fitcityDescription } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
@@ -100,6 +100,7 @@ export async function seed(db: DB) {
   const newsBatches = [
     { key: "seed.news-2026-10", articles: defaultNews },
     { key: "seed.news-2026-10-abroad", articles: newsFromAbroad },
+    { key: "seed.news-2026-10-season", articles: newsSeasonFinale },
   ];
   for (const batch of newsBatches) {
     const [added] = await db
@@ -212,6 +213,56 @@ export async function seed(db: DB) {
       .update(s.athletes)
       .set({ data: { ...(jabborov.data as Record<string, unknown>), bio: jabborovBio }, updatedAt: new Date() })
       .where(eq(s.athletes.slug, "abdulla-jabborov"));
+  }
+
+  // The website-launch announcement is retired from the homepage (moved to the
+  // admin trash, restorable for 30 days).
+  const [launchMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.news-retire-launch-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (launchMarker) {
+    await db
+      .update(s.news)
+      .set({ deletedAt: new Date() })
+      .where(and(eq(s.news.slug, "uznbf-website-launch"), isNull(s.news.deletedAt)));
+  }
+
+  // Federation videos from Instagram (Oct 2026), first link shown first. Cover,
+  // title and category are taken from each post in the background
+  // (lib/server/videoCovers.ts); everything stays editable in Admin → Videolar.
+  const [videosMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.videos-instagram-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (videosMarker) {
+    const links = ["DXUaMk_iE7R", "Dd3EATOtawW", "DVsn3rMjJWO", "DdT8ooMNN_W", "Dcv-ShnMRD-"];
+    const now = Date.now();
+    await db
+      .insert(s.videos)
+      .values(
+        links.map((code, i) => ({
+          slug: `ig-${code.toLowerCase().replace(/[^a-z0-9-]/g, "-")}`,
+          date: null,
+          published: true,
+          createdAt: new Date(now - i * 1000),
+          data: {
+            title: { en: "UZNBF on Instagram", uz: "UZNBF Instagramʼda", ru: "UZNBF в Instagram" },
+            category: "other",
+            url: `https://www.instagram.com/p/${code}/`,
+            format: null,
+            cover: null,
+            coverText: null,
+            description: null,
+            duration: null,
+            autoTitle: true,
+            autoCategory: true,
+          },
+        })),
+      )
+      .onConflictDoNothing();
   }
 
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The

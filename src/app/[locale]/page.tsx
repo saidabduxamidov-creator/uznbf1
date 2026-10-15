@@ -50,11 +50,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero locale={locale} t={t} photo={photos.hero} />
       <Mission locale={locale} t={t} />
       <LeadershipSection leaders={leaders} locale={locale} t={t} />
+      <NewsSection news={news} locale={locale} t={t} />
       <NextCompetition event={next} locale={locale} t={t} />
-      <CompetitionsSection events={competitions} locale={locale} t={t} />
+      <CompetitionsSection events={competitions} featured={next?.slug} locale={locale} t={t} />
       <AthletesSection athletes={athletes} regions={regions} locale={locale} t={t} />
       <RegionsSection regions={regions} locale={locale} t={t} />
-      <NewsSection news={news} locale={locale} t={t} />
       <MediaSection videos={videos} locale={locale} t={t} />
       <PartnersSection partners={partners} locale={locale} t={t} />
     </>

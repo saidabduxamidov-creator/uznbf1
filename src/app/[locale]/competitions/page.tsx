@@ -41,7 +41,7 @@ export default async function CompetitionsPage({ params }: PageProps<"/[locale]/
           {features.documents && <TextLink href={href(locale, routes.documents)}>{p.regulations}</TextLink>}
         </div>
         <div className="shell mt-16">
-          <CompetitionGroups events={events} locale={locale} t={t} />
+          <CompetitionGroups events={events} locale={locale} t={t} exclude={next?.slug} />
         </div>
       </section>
 
