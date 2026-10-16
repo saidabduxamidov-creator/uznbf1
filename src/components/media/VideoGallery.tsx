@@ -57,13 +57,14 @@ export function VideoGallery({
   const shown = filter === "all" ? videos : videos.filter((v) => v.category === filter);
   const present = CATEGORIES.filter((c) => videos.some((v) => v.category === c));
 
-  // Media page: /media#slug opens that video (links shared from the cards).
+  // Media page: /media#slug opens that video in the on-site player (YouTube);
+  // Instagram and other posts are only scrolled to (the browser does that).
   useEffect(() => {
     if (layout !== "grid") return;
     const slug = decodeURIComponent(window.location.hash.slice(1));
     const i = videos.findIndex((v) => v.slug === slug);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once after hydration
-    if (i >= 0) setOpen(i);
+    if (i >= 0 && playsOnSite(videos[i])) setOpen(i);
   }, [layout, videos]);
 
   const tabs = present.length > 1 && (
