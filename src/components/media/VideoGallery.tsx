@@ -445,7 +445,7 @@ function Player({
           {video.source.platform === "file" ? (
             <video src={video.source.embed} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
           ) : video.source.platform === "instagram" ? (
-            <InstagramFrame src={video.source.embed} title={video.title} />
+            <InstagramFrame src={video.source.embed} title={video.title} vertical={video.vertical} />
           ) : (
             <iframe
               src={video.source.embed}
@@ -488,29 +488,31 @@ function Player({
 /**
  * Instagram's embed page shows the account header, the post and a likes /
  * comments box. Only the video is wanted here, so the embed is drawn at a
- * fixed width and scaled and shifted until its video (9:16, centred in the
- * embed's 4:5 media box under a 54px header) exactly fills the frame.
+ * fixed width, then scaled and shifted until its video exactly fills the
+ * frame: a vertical video sits centred in a 4:5 media box, a landscape one
+ * fills the full width at 16:9; both start under a 54px header.
  */
 const IG = { width: 400, header: 54 } as const;
-const IG_MEDIA_H = IG.width * 1.25;
-const IG_VIDEO_W = (IG_MEDIA_H * 9) / 16;
 
-function InstagramFrame({ src, title }: { src: string; title: string }) {
+function InstagramFrame({ src, title, vertical }: { src: string; title: string; vertical: boolean }) {
   const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0);
+  const [frameW, setFrameW] = useState(0);
+  const mediaH = vertical ? IG.width * 1.25 : (IG.width * 9) / 16;
+  const videoW = vertical ? (mediaH * 9) / 16 : IG.width;
 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / IG_VIDEO_W));
+    const ro = new ResizeObserver(([entry]) => setFrameW(entry.contentRect.width));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
+  const scale = frameW / videoW;
   // 3% overscan hides hairlines if Instagram's layout differs by a pixel or two.
   const z = scale * 1.03;
-  const x = ((IG.width - IG_VIDEO_W) / 2) * z + (IG_VIDEO_W * (z - scale)) / 2;
-  const y = IG.header * z + (IG_MEDIA_H * (z - scale)) / 2;
+  const x = ((IG.width - videoW) / 2) * z + (videoW * (z - scale)) / 2;
+  const y = IG.header * z + (mediaH * (z - scale)) / 2;
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden">
       <iframe
@@ -522,9 +524,9 @@ function InstagramFrame({ src, title }: { src: string; title: string }) {
         className="absolute left-0 top-0 origin-top-left border-0"
         style={{
           width: IG.width,
-          height: IG.header + IG_MEDIA_H + 320,
+          height: IG.header + mediaH + 320,
           transform: `translate(${-x}px, ${-y}px) scale(${z})`,
-          visibility: scale ? "visible" : "hidden",
+          visibility: frameW ? "visible" : "hidden",
         }}
       />
     </div>

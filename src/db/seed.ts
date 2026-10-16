@@ -265,6 +265,43 @@ export async function seed(db: DB) {
       .onConflictDoNothing();
   }
 
+  // Covers, titles and order for the Instagram videos (supplied by the
+  // federation, Oct 2026). Only fields still holding the seeded defaults change.
+  const [videoCoversMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.videos-instagram-covers-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (videoCoversMarker) {
+    const L = (en: string, uz: string, ru: string) => ({ en, uz, ru });
+    const setup = [
+      { slug: "ig-dcv-shnmrd-", category: "memorandums", format: null, title: L("Memorandum signing with FitCity", "FitCity bilan memorandum imzolandi", "Подписание меморандума с FitCity") },
+      { slug: "ig-dxuamk-ie7r", category: "other", format: "horizontal", title: L("Opening of a FitCity club", "FitCity klubining ochilishi", "Открытие клуба FitCity") },
+      { slug: "ig-dd3eatotaww", category: "other", format: null, title: L("FitCity opening ceremony", "FitCity ochilish marosimi", "Церемония открытия FitCity") },
+      { slug: "ig-ddt8oomnn-w", category: "other", format: null, title: L("Inside FitCity", "FitCity ichida", "Внутри FitCity") },
+      { slug: "ig-dvsn3rmjjwo", category: "other", format: "horizontal", title: L("FitCity event", "FitCity tadbiri", "Мероприятие FitCity") },
+    ];
+    const rows = await db.select().from(s.videos).where(inArray(s.videos.slug, setup.map((v) => v.slug)));
+    const base = Date.now();
+    for (const [i, v] of setup.entries()) {
+      const row = rows.find((r) => r.slug === v.slug);
+      if (!row) continue;
+      const data = { ...(row.data as Record<string, unknown>) };
+      if (!data.cover) data.cover = { src: `/media/videos/${v.slug}.webp`, alt: v.title, width: 1080, height: 1920 };
+      if (data.autoTitle) data.title = v.title;
+      if (data.autoCategory) data.category = v.category;
+      if (!data.format) data.format = v.format;
+      delete data.autoTitle;
+      delete data.autoCategory;
+      delete data.coverTriedAt;
+      // Newest first on the site, so the first video gets the latest timestamp.
+      await db
+        .update(s.videos)
+        .set({ data, createdAt: new Date(base - i * 1000), updatedAt: new Date() })
+        .where(eq(s.videos.slug, v.slug));
+    }
+  }
+
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
   // Natural Olympia becomes the featured event only if none is featured yet.
   const [competitionsMarker] = await db
