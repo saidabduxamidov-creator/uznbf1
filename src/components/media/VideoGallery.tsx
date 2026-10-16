@@ -57,14 +57,13 @@ export function VideoGallery({
   const shown = filter === "all" ? videos : videos.filter((v) => v.category === filter);
   const present = CATEGORIES.filter((c) => videos.some((v) => v.category === c));
 
-  // Media page: /media#slug opens that video in the on-site player (YouTube);
-  // Instagram and other posts are only scrolled to (the browser does that).
+  // Media page: /media#slug opens that video (links shared from the cards).
   useEffect(() => {
     if (layout !== "grid") return;
     const slug = decodeURIComponent(window.location.hash.slice(1));
     const i = videos.findIndex((v) => v.slug === slug);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once after hydration
-    if (i >= 0 && playsOnSite(videos[i])) setOpen(i);
+    if (i >= 0) setOpen(i);
   }, [layout, videos]);
 
   const tabs = present.length > 1 && (
@@ -263,9 +262,6 @@ function Pattern({ id }: { id: string }) {
   );
 }
 
-/** YouTube and direct files play in the on-site player; posts on other platforms open there. */
-const playsOnSite = (v: VideoItem) => v.source.platform === "youtube" || v.source.platform === "file";
-
 function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels: MediaLabels; locale: Locale; onOpen: () => void }) {
   const [copied, setCopied] = useState(false);
 
@@ -313,16 +309,10 @@ function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels
           </p>
         )}
 
-        {/* The whole card plays the video. */}
-        {playsOnSite(video) ? (
-          <button type="button" onClick={onOpen} aria-label={label} className={hit}>
-            {play}
-          </button>
-        ) : (
-          <a href={video.source.watch} target="_blank" rel="noopener noreferrer" aria-label={label} className={hit}>
-            {play}
-          </a>
-        )}
+        {/* The whole card opens the player. */}
+        <button type="button" onClick={onOpen} aria-label={label} className={hit}>
+          {play}
+        </button>
 
         <button
           type="button"
@@ -438,7 +428,7 @@ function Player({
       </div>
 
       <div
-        className="relative flex min-h-0 flex-1 flex-col items-center gap-5 overflow-y-auto px-4 pb-6 sm:px-6 lg:flex-row lg:justify-center lg:gap-12 lg:overflow-visible lg:px-24 lg:pb-14"
+        className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-4 pb-6 sm:px-6 lg:px-24 lg:pb-10"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -448,12 +438,14 @@ function Player({
           className={cn(
             "relative shrink-0 overflow-hidden bg-black ring-1 ring-bone-50/10",
             video.vertical
-              ? "aspect-[9/16] w-[min(100%,calc((100svh-16rem)*9/16))] lg:w-[min(calc((100svh-10rem)*9/16),30rem)]"
-              : "aspect-video w-[min(100%,calc((100svh-16rem)*16/9))] lg:w-[min(calc(100vw-36rem),calc((100svh-10rem)*16/9),75rem)]",
+              ? "aspect-[9/16] w-[min(100%,calc((100svh-10rem)*9/16),30rem)]"
+              : "aspect-video w-[min(100%,calc((100svh-10rem)*16/9),75rem)] lg:w-[min(calc(100vw-12rem),calc((100svh-10rem)*16/9),75rem)]",
           )}
         >
           {video.source.platform === "file" ? (
             <video src={video.source.embed} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
+          ) : video.source.platform === "instagram" ? (
+            <InstagramFrame src={video.source.embed} title={video.title} />
           ) : (
             <iframe
               src={video.source.embed}
@@ -466,24 +458,16 @@ function Player({
           )}
         </div>
 
-        <aside className="w-full max-w-[min(100%,36rem)] shrink-0 lg:w-80 lg:max-w-none">
-          <p className="t-label text-azure-400">{labels.categories[video.category]}</p>
-          <h2 className="mt-3 t-display-sm text-bone-50">{video.title}</h2>
-          {(video.date || video.duration) && (
-            <p className="mt-3 t-small text-stone-400">{[video.date, video.duration].filter(Boolean).join(" · ")}</p>
-          )}
-          {video.description && <p className="mt-5 t-body text-bone-100/75">{video.description}</p>}
-          <a
-            href={video.source.watch}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-7 inline-flex items-center gap-3 border-t border-bone-50/10 pt-5 t-nav font-semibold text-bone-50 transition-colors hover:text-azure-400"
-          >
-            <Platform size={18} />
-            {labels.watchOn.replace("{platform}", platformName[video.source.platform])}
-            <ArrowUpRight size={16} className="text-stone-500" />
-          </a>
-        </aside>
+        <a
+          href={video.source.watch}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-stone-400 transition-colors hover:text-bone-50"
+        >
+          <Platform size={16} />
+          {labels.watchOn.replace("{platform}", platformName[video.source.platform])}
+          <ArrowUpRight size={14} />
+        </a>
 
         {many && (
           <>
@@ -498,5 +482,51 @@ function Player({
       </div>
     </m.div>,
     document.body,
+  );
+}
+
+/**
+ * Instagram's embed page shows the account header, the post and a likes /
+ * comments box. Only the video is wanted here, so the embed is drawn at a
+ * fixed width and scaled and shifted until its video (9:16, centred in the
+ * embed's 4:5 media box under a 54px header) exactly fills the frame.
+ */
+const IG = { width: 400, header: 54 } as const;
+const IG_MEDIA_H = IG.width * 1.25;
+const IG_VIDEO_W = (IG_MEDIA_H * 9) / 16;
+
+function InstagramFrame({ src, title }: { src: string; title: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / IG_VIDEO_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // 3% overscan hides hairlines if Instagram's layout differs by a pixel or two.
+  const z = scale * 1.03;
+  const x = ((IG.width - IG_VIDEO_W) / 2) * z + (IG_VIDEO_W * (z - scale)) / 2;
+  const y = IG.header * z + (IG_MEDIA_H * (z - scale)) / 2;
+  return (
+    <div ref={box} className="absolute inset-0 overflow-hidden">
+      <iframe
+        src={src}
+        title={title}
+        scrolling="no"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share"
+        allowFullScreen
+        className="absolute left-0 top-0 origin-top-left border-0"
+        style={{
+          width: IG.width,
+          height: IG.header + IG_MEDIA_H + 320,
+          transform: `translate(${-x}px, ${-y}px) scale(${z})`,
+          visibility: scale ? "visible" : "hidden",
+        }}
+      />
+    </div>
   );
 }
