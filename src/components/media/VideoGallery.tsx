@@ -262,10 +262,11 @@ function Pattern({ id }: { id: string }) {
   );
 }
 
+/** YouTube and direct files play in the on-site player; posts on other platforms open there. */
+const playsOnSite = (v: VideoItem) => v.source.platform === "youtube" || v.source.platform === "file";
+
 function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels: MediaLabels; locale: Locale; onOpen: () => void }) {
   const [copied, setCopied] = useState(false);
-  const Platform = platformIcon[video.source.platform];
-  const watchOn = labels.watchOn.replace("{platform}", platformName[video.source.platform]);
 
   const share = async () => {
     const url = `${window.location.origin}/${locale}/media#${video.slug}`;
@@ -278,6 +279,14 @@ function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const play = (
+    <span className="grid size-14 place-items-center rounded-full bg-bone-50/15 text-bone-50 ring-1 ring-bone-50/50 backdrop-blur-md transition-all duration-500 ease-out-expo group-hover:scale-110 group-hover:bg-azure-500 group-hover:text-ink-950 group-hover:ring-azure-500 lg:size-16">
+      <PlayIcon size={22} className="translate-x-px" />
+    </span>
+  );
+  const hit = "absolute inset-0 grid place-items-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-azure-400";
+  const label = labels.play.replace("{title}", video.title);
+
   return (
     <article id={video.slug} className="group relative scroll-mt-32">
       <div className={cn(frame, "transition-shadow duration-500 group-hover:ring-bone-50/30")}>
@@ -286,18 +295,13 @@ function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels
           sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 62vw"
           className="transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
         />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,8,8,0.55),transparent_28%,transparent_52%,rgba(8,8,8,0.92))]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_60%,rgba(8,8,8,0.6))]" />
 
-        <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
-          <span className="inline-flex h-7 items-center bg-ink-950/55 px-2.5 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.14em] text-bone-50 backdrop-blur-md">
-            {labels.categories[video.category]}
+        {video.duration && (
+          <span className="absolute right-3 top-3 inline-flex h-7 items-center bg-ink-950/55 px-2 text-[0.7rem] font-semibold text-bone-50 tabular backdrop-blur-md">
+            {video.duration}
           </span>
-          {video.duration && (
-            <span className="inline-flex h-7 items-center bg-ink-950/55 px-2 text-[0.7rem] font-semibold text-bone-50 tabular backdrop-blur-md">
-              {video.duration}
-            </span>
-          )}
-        </div>
+        )}
 
         {video.coverText && (
           <p
@@ -308,31 +312,26 @@ function VideoCard({ video, labels, locale, onOpen }: { video: VideoItem; labels
           </p>
         )}
 
+        {/* The whole card plays the video. */}
+        {playsOnSite(video) ? (
+          <button type="button" onClick={onOpen} aria-label={label} className={hit}>
+            {play}
+          </button>
+        ) : (
+          <a href={video.source.watch} target="_blank" rel="noopener noreferrer" aria-label={label} className={hit}>
+            {play}
+          </a>
+        )}
+
         <button
           type="button"
-          onClick={onOpen}
-          aria-label={labels.play.replace("{title}", video.title)}
-          className="absolute inset-0 grid place-items-center outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-azure-400"
+          onClick={share}
+          aria-label={copied ? labels.copied : labels.share}
+          title={copied ? labels.copied : labels.share}
+          className={cn(railButton, "absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4")}
         >
-          <span className="grid size-14 place-items-center rounded-full bg-bone-50/15 text-bone-50 ring-1 ring-bone-50/50 backdrop-blur-md transition-all duration-500 ease-out-expo group-hover:scale-110 group-hover:bg-azure-500 group-hover:text-ink-950 group-hover:ring-azure-500 lg:size-16">
-            <PlayIcon size={22} className="translate-x-px" />
-          </span>
+          {copied ? <span className="text-[0.95rem] leading-none">✓</span> : <ShareIcon size={17} />}
         </button>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-3.5 sm:p-4">
-          <div className="min-w-0 flex-1">
-            <h3 className="line-clamp-3 text-[0.92rem] font-semibold leading-snug text-bone-50">{video.title}</h3>
-            {video.date && <p className="mt-1.5 text-[0.7rem] text-bone-100/60">{video.date}</p>}
-          </div>
-          <div className="pointer-events-auto flex shrink-0 flex-col gap-2">
-            <button type="button" onClick={share} aria-label={copied ? labels.copied : labels.share} title={copied ? labels.copied : labels.share} className={railButton}>
-              {copied ? <span className="text-[0.95rem] leading-none">✓</span> : <ShareIcon size={17} />}
-            </button>
-            <a href={video.source.watch} target="_blank" rel="noopener noreferrer" aria-label={watchOn} title={watchOn} className={railButton}>
-              <Platform size={17} />
-            </a>
-          </div>
-        </div>
       </div>
     </article>
   );
