@@ -102,7 +102,7 @@
     color-scheme: dark;
     --gutter: clamp(1.25rem, 4vw, 4rem);
     --header-h: 76px;
-    --section-y: clamp(5rem, 11vw, 10.5rem);
+    --section-y: clamp(3.5rem, 11vw, 10.5rem);
   }
 
   html {
@@ -190,6 +190,10 @@
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(2.6rem, 1rem + 6.6vw, 8.25rem);
+  /* Phones: a little smaller, so headlines take fewer lines. */
+  @media (width < 40rem) {
+    font-size: clamp(2.25rem, 0.5rem + 7.2vw, 3rem);
+  }
   line-height: 0.88;
   letter-spacing: -0.005em;
 }
@@ -199,6 +203,9 @@
   font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(2.15rem, 1rem + 4.2vw, 5.5rem);
+  @media (width < 40rem) {
+    font-size: clamp(1.9rem, 0.6rem + 4.6vw, 2.4rem);
+  }
   line-height: 0.92;
 }
 

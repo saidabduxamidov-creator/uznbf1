@@ -34,14 +34,14 @@ export function EventFacts({
     <dl
       className={cn(
         "grid gap-px bg-bone-50/10",
-        layout === "grid" ? "grid-cols-1 xs:grid-cols-2" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-1",
+        layout === "grid" ? "grid-cols-2" : "grid-cols-2 lg:grid-cols-1",
         className,
       )}
     >
       {rows.map(([label, value]) => (
-        <div key={label} className="bg-ink-900 px-0 py-5 xs:px-5">
-          <dt className="t-label text-stone-500">{label}</dt>
-          <dd className={cn("mt-2.5 text-lg leading-snug", value ? "text-bone-50" : "text-stone-500")}>
+        <div key={label} className="min-w-0 bg-ink-900 py-3.5 pr-3 xs:px-5 sm:py-5">
+          <dt className="t-label text-stone-500 max-sm:text-[0.62rem]">{label}</dt>
+          <dd className={cn("mt-1.5 text-[0.95rem] leading-snug sm:mt-2.5 sm:text-lg", value ? "text-bone-50" : "text-stone-500")}>
             {value ?? tba}
           </dd>
         </div>

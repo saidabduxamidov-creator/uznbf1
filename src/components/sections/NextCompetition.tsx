@@ -21,7 +21,7 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
       <div className="shell">
         <SectionLabel>{s.label}</SectionLabel>
 
-        <div className="relative mt-10 overflow-hidden border border-bone-50/10">
+        <div className="relative mt-6 overflow-hidden border sm:mt-10 border-bone-50/10">
           <Octagram className="absolute -right-24 -top-24 w-[28rem] text-bone-50 opacity-[0.05]" />
           <div
             aria-hidden
@@ -31,20 +31,20 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
 
           {event ? (
             <div className="relative grid lg:grid-cols-12">
-              <div className="flex flex-col p-6 sm:p-10 lg:col-span-7 lg:p-14">
+              <div className="flex flex-col p-5 sm:p-10 lg:col-span-7 lg:p-14">
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="t-label text-stone-400">{s.title}</p>
                   <Chip tone={statusTone(event.status)} dot>
                     {t.status[event.status]}
                   </Chip>
                 </div>
-                <LineReveal as="h2" lines={[l(event.name, locale) ?? s.title]} className="mt-8 max-w-[18ch] t-display-lg" />
+                <LineReveal as="h2" lines={[l(event.name, locale) ?? s.title]} className="mt-5 max-w-[18ch] t-display-lg sm:mt-8" />
                 {event.summary && (
                   <Reveal delay={0.1}>
-                    <p className="mt-8 max-w-lg t-body text-bone-100/65">{l(event.summary, locale)}</p>
+                    <p className="mt-4 max-w-lg t-small text-bone-100/65 sm:mt-8 sm:t-body">{l(event.summary, locale)}</p>
                   </Reveal>
                 )}
-                <div className="mt-12 flex flex-col gap-3 xs:flex-row lg:mt-auto lg:pt-14">
+                <div className="mt-6 flex flex-col gap-3 xs:flex-row sm:mt-12 lg:mt-auto lg:pt-14">
                   {event.status === "registration-open" && event.registrationUrl && (
                     <ButtonLink href={event.registrationUrl}>{s.register}</ButtonLink>
                   )}
@@ -56,14 +56,14 @@ export function NextCompetition({ event, locale, t }: { event: Competition | nul
                   </ButtonLink>
                 </div>
               </div>
-              <div className="border-t border-bone-50/10 p-6 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-12">
+              <div className="border-t border-bone-50/10 p-5 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:p-12">
                 {event.image && (
                   <MediaFrame
                     media={event.image}
                     locale={locale}
                     patternId={`featured-${event.slug}`}
                     sizes="(min-width: 1024px) 35vw, 100vw"
-                    className="mb-8 aspect-[16/9] border border-bone-50/10 lg:mb-10"
+                    className="mb-5 aspect-[16/9] border border-bone-50/10 sm:mb-8 lg:mb-10"
                   />
                 )}
                 <EventFacts event={event} locale={locale} t={t} layout="sidebar" />

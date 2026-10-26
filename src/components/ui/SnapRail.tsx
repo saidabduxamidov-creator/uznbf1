@@ -49,7 +49,7 @@ export function SnapRail({
         {children}
       </ul>
       {count > 1 && (
-        <div className="shell mt-8 flex items-center gap-5 lg:hidden">
+        <div className="shell mt-6 flex items-center gap-5 lg:hidden">
           <p className="t-label text-stone-400 tabular">
             <span className="text-bone-50">{pad(index + 1)}</span> / {pad(count)}
           </p>

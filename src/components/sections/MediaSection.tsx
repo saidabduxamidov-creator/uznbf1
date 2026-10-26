@@ -30,7 +30,7 @@ export function MediaSection({ videos, locale, t }: { videos: Video[]; locale: L
           action={items.length > 0 ? <TextLink href={href(locale, routes.media)}>{s.cta}</TextLink> : undefined}
         />
       </div>
-      <div className="mt-14 lg:mt-20">
+      <div className="mt-10 sm:mt-14 lg:mt-20">
         <VideoGallery videos={items} labels={s} locale={locale} layout="rail" />
       </div>
     </section>

@@ -36,7 +36,7 @@ export function LeaderProfileCard({
 
   return (
     <article
-      className={cn("group relative flex h-full flex-col border-t pt-5", light ? "border-ink-950/20" : "border-bone-50/15")}
+      className={cn("group relative flex h-full min-w-0 flex-col border-t pt-4 sm:pt-5", light ? "border-ink-950/20" : "border-bone-50/15")}
     >
       <div className="flex items-baseline justify-between gap-4">
         <p className={cn("min-h-[2.4em] t-label", light ? "text-azure-700" : "text-azure-400")}>{l(leader.title, locale)}</p>
@@ -46,7 +46,7 @@ export function LeaderProfileCard({
         </span>
       </div>
 
-      <div className="relative mt-5 overflow-hidden">
+      <div className="relative mt-3 overflow-hidden sm:mt-5">
         <Portrait
           media={leader.portrait}
           locale={locale}
@@ -58,9 +58,9 @@ export function LeaderProfileCard({
       </div>
 
       {vacant || !name ? (
-        <H className={cn("mt-6 t-display-sm", light ? "text-ink-950/35" : "text-bone-50/35")}>{t.home.leadership.vacant}</H>
+        <H className={cn("mt-4 t-display-sm max-sm:text-[1.15rem] sm:mt-6", light ? "text-ink-950/35" : "text-bone-50/35")}>{t.home.leadership.vacant}</H>
       ) : (
-        <H className="mt-6 t-display-sm [overflow-wrap:anywhere]">
+        <H className="mt-4 t-display-sm [overflow-wrap:anywhere] max-sm:text-[1.15rem] sm:mt-6">
           <Link
             href={href(locale, `${routes.leadership}/${leader.slug}`)}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -74,7 +74,7 @@ export function LeaderProfileCard({
       )}
 
       {leader.shortBio && (
-        <p className={cn("mt-4 t-small", light ? "text-ink-950/70" : "text-bone-100/65")}>{l(leader.shortBio, locale)}</p>
+        <p className={cn("mt-3 t-small max-sm:line-clamp-3 sm:mt-4", light ? "text-ink-950/70" : "text-bone-100/65")}>{l(leader.shortBio, locale)}</p>
       )}
 
       {specialization && (
@@ -102,7 +102,7 @@ export function LeaderProfileCard({
       {!vacant && (
         <span
           className={cn(
-            "mt-auto inline-flex items-center gap-2 pt-7 text-[0.7rem] font-semibold uppercase tracking-[0.16em]",
+            "mt-auto inline-flex items-center gap-2 pt-4 text-[0.7rem] sm:pt-7 font-semibold uppercase tracking-[0.16em]",
             light ? "text-ink-950" : "text-bone-50",
           )}
         >

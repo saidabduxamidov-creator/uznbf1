@@ -27,13 +27,13 @@ export function EventCard({ event, locale, t }: { event: Competition; locale: Lo
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         className="aspect-[4/3] transition-transform duration-700 ease-out group-hover:scale-[0.985]"
       />
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
         <Chip tone={statusTone(event.status)} dot>
           {t.status[event.status]}
         </Chip>
         <Chip tone="muted">{t.levels[event.level].title}</Chip>
       </div>
-      <h3 className="mt-4 flex items-start justify-between gap-4 t-display-sm text-bone-50">
+      <h3 className="mt-3 flex items-start sm:mt-4 justify-between gap-4 t-display-sm text-bone-50">
         <span>{l(event.name, locale) ?? t.common.tba}</span>
         <ArrowUpRight className="mt-1 shrink-0 text-stone-500 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-azure-400" />
       </h3>

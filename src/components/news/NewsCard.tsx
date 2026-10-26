@@ -23,7 +23,12 @@ export function NewsCard({
 }) {
   const light = tone === "light";
   return (
-    <article className={cn("group relative", featured && "lg:grid lg:grid-cols-12 lg:gap-10")}>
+    <article
+      className={cn(
+        "group relative",
+        featured ? "lg:grid lg:grid-cols-12 lg:gap-10" : "max-md:grid max-md:grid-cols-[6.5rem_1fr] max-md:items-start max-md:gap-4",
+      )}
+    >
       <MediaFrame
         media={article.image}
         locale={locale}
@@ -32,16 +37,16 @@ export function NewsCard({
         sizes={featured ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"}
         className={cn(
           "transition-transform duration-700 ease-out group-hover:scale-[0.985]",
-          featured ? "aspect-[16/10] lg:col-span-7" : "aspect-[16/10]",
+          featured ? "aspect-[16/10] lg:col-span-7" : "aspect-[16/10] max-md:aspect-square",
         )}
       />
-      <div className={cn("mt-6", featured && "lg:col-span-5 lg:mt-0 lg:flex lg:flex-col lg:justify-end")}>
-        <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 t-label", light ? "text-stone-600" : "text-stone-400")}>
+      <div className={cn(featured ? "mt-4 sm:mt-6 lg:col-span-5 lg:mt-0 lg:flex lg:flex-col lg:justify-end" : "mt-6 max-md:mt-0 max-md:min-w-0")}>
+        <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 t-label", !featured && "max-md:gap-x-2.5 max-md:text-[0.62rem]", light ? "text-stone-600" : "text-stone-400")}>
           <span className={light ? "text-azure-700" : "text-azure-400"}>{t.pages.news.categories[article.category] ?? t.pages.news.categories.federation}</span>
           <span aria-hidden className="h-px w-4 bg-current opacity-40" />
           <time dateTime={article.date ?? undefined}>{formatDate(article.date, locale) ?? t.common.tba}</time>
         </div>
-        <h3 className={cn("mt-4", featured ? "t-display-md" : "t-display-sm")}>
+        <h3 className={cn("mt-3 sm:mt-4", featured ? "t-display-md" : "t-display-sm max-md:mt-2 max-md:text-[1.05rem] max-md:leading-[1.08]")}>
           <Link
             href={href(locale, `${routes.news}/${article.slug}`)}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
@@ -51,7 +56,7 @@ export function NewsCard({
             </span>
           </Link>
         </h3>
-        <p className={cn("mt-4 t-small", light ? "text-ink-950/60" : "text-bone-100/60", featured ? "max-w-md" : "line-clamp-3")}>
+        <p className={cn("mt-4 t-small", light ? "text-ink-950/60" : "text-bone-100/60", featured ? "max-w-md max-sm:line-clamp-3" : "line-clamp-3 max-md:hidden")}>
           {l(article.excerpt, locale)}
         </p>
       </div>

@@ -23,7 +23,7 @@ export function LeadershipSection({ leaders, locale, t }: { leaders: Leader[]; l
             </TextLink>
           }
         />
-        <div className="mt-16 lg:mt-24">
+        <div className="mt-8 sm:mt-16 lg:mt-24">
           <LeadershipShowcase leaders={leaders} locale={locale} t={t} />
         </div>
       </div>

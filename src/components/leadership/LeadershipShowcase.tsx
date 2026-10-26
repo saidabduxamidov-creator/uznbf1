@@ -31,7 +31,7 @@ export function LeadershipShowcase({
           <PresidentFeature leader={president} locale={locale} t={t} total={total} />
         </Reveal>
       )}
-      <ul className="mt-16 grid gap-x-6 gap-y-16 md:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-x-8">
+      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-16 sm:gap-x-6 sm:gap-y-16 lg:mt-20 lg:grid-cols-4 lg:gap-x-8">
         {others.map((p, i) => (
           <li key={p.slug}>
             <Reveal delay={i * 0.08} className="h-full">

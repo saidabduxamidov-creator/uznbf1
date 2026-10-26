@@ -37,10 +37,10 @@ export function AthletesSection({
           admin panel). Mobile: a swipeable row with every athlete. */}
       <SnapRail
         labels={t.common}
-        className="no-scrollbar shell mt-12 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto sm:mt-16 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible"
+        className="no-scrollbar shell mt-10 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto sm:mt-16 sm:gap-6 lg:mt-24 lg:grid lg:grid-cols-4 lg:gap-8 lg:overflow-visible"
       >
         {slots.map((a, i) => (
-          <li key={a?.slug ?? `slot-${i}`} className={`w-[78%] shrink-0 snap-start xs:w-[56%] sm:w-[42%] lg:w-auto ${i >= 4 ? "lg:hidden" : ""}`}>
+          <li key={a?.slug ?? `slot-${i}`} className={`w-[62%] shrink-0 snap-start xs:w-[46%] sm:w-[42%] lg:w-auto ${i >= 4 ? "lg:hidden" : ""}`}>
             <Reveal delay={Math.min(i, 3) * 0.08}>
               <AthleteCard
                 athlete={a}

@@ -91,7 +91,7 @@ export function UzbekistanMap({
   return (
     <div
       ref={root}
-      className="grid gap-10 lg:grid-cols-12 lg:gap-10"
+      className="grid gap-6 sm:gap-10 lg:grid-cols-12"
       onBlur={(e) => {
         // Keyboard focus moved to another element outside the map (clicks are handled
         // above). A container of the map taking focus (e.g. <main> after a click on
@@ -166,7 +166,7 @@ export function UzbekistanMap({
 
       {/* Detail panel */}
       <div className="lg:col-span-4" aria-live="polite">
-        <div className="min-h-[19rem] border-t border-bone-50/15 pt-6">
+        <div className={cn("lg:min-h-[19rem] lg:border-t lg:border-bone-50/15 lg:pt-6", current && "border-t border-bone-50/15 pt-6")}>
           {current ? (
             <div key={current.slug} className="animate-fade-up [animation-duration:500ms]">
               <p className="t-label text-stone-500">
@@ -200,7 +200,7 @@ export function UzbekistanMap({
               </Link>
             </div>
           ) : (
-            <div className="flex h-full flex-col justify-between gap-10">
+            <div className="hidden h-full flex-col justify-between gap-10 lg:flex">
               <p className="t-label text-stone-500">{labels.hint}</p>
               <p className="font-display text-[5.5rem] font-extrabold leading-none text-bone-50/10 tabular">
                 {String(regions.length).padStart(2, "0")}
@@ -213,7 +213,7 @@ export function UzbekistanMap({
       {showList && (
         <div className="lg:col-span-12">
           <h3 className="sr-only">{labels.listTitle}</h3>
-          <ul className="grid grid-cols-1 border-t border-bone-50/10 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 border-t border-bone-50/10 md:grid-cols-3 lg:gap-x-0 lg:grid-cols-4">
             {regions.map((r) => (
               <li key={r.slug} className="border-b border-bone-50/10">
                 <Link
@@ -223,7 +223,7 @@ export function UzbekistanMap({
                   onFocus={() => setHovered(r.slug)}
                   onBlur={() => setHovered(null)}
                   className={cn(
-                    "group flex items-center justify-between gap-3 py-4 pr-4 text-[0.95rem] transition-colors",
+                    "group flex items-center justify-between gap-2 py-3 text-[0.85rem] transition-colors max-sm:leading-snug sm:gap-3 sm:py-4 sm:pr-4 sm:text-[0.95rem]",
                     active === r.slug ? "text-azure-400" : "text-bone-100/80 hover:text-bone-50",
                   )}
                 >

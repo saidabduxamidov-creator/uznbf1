@@ -51,12 +51,12 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
         />
 
         {partners.length > 0 && (
-          <ul className={cn("mt-16 grid gap-4 lg:mt-20", single ? "lg:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4")}>
+          <ul className={cn("mt-8 grid gap-4 sm:mt-16 lg:mt-20", single ? "lg:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4")}>
             {partners.map((p, i) => {
               const category = l(p.category, locale);
               const description = l(p.description ?? null, locale);
               const logo = (
-                <span className={cn("flex flex-1 items-center justify-center px-8 py-10", single ? "min-h-56 md:min-h-72" : "min-h-48")}>
+                <span className={cn("flex flex-1 items-center justify-center px-8 py-8 sm:py-10", single ? "min-h-36 sm:min-h-56 md:min-h-72" : "min-h-36 sm:min-h-48")}>
                   {p.logo ? (
                     <span className="relative block max-w-full shrink" style={logoBox(p.logo)}>
                       <Image
@@ -73,14 +73,14 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
                 </span>
               );
               const text = (
-                <span className={cn("block", single ? "flex flex-col justify-center p-6 sm:p-10" : "border-t border-ink-950/10 px-6 py-5")}>
+                <span className={cn("block", single ? "flex flex-col justify-center p-5 sm:p-10" : "border-t border-ink-950/10 px-6 py-5")}>
                   <span className={cn("block font-semibold leading-snug text-ink-950", single && "t-display-sm")}>{p.name}</span>
                   {category && <span className={cn("block t-small text-stone-600", single ? "mt-2" : "mt-1")}>{category}</span>}
                   {description && (
-                    <span className={cn("block t-small text-ink-950/70", single ? "mt-6 max-w-prose t-body" : "mt-4")}>{description}</span>
+                    <span className={cn("block t-small text-ink-950/70", single ? "mt-4 max-w-prose t-body sm:mt-6" : "mt-4")}>{description}</span>
                   )}
                   {single && p.url && (
-                    <span className="mt-8 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700">
+                    <span className="mt-5 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700 sm:mt-8">
                       {p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                       <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
@@ -137,7 +137,7 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
               <Reveal delay={partners.length * 0.07} className="h-full">
                 <a
                   href={partnerHref}
-                  className="group flex h-full min-h-72 flex-col justify-between border border-dashed border-ink-950/25 p-6 transition-colors duration-300 hover:border-azure-600 hover:bg-azure-500/[0.04]"
+                  className="group flex h-full flex-col justify-between border border-dashed border-ink-950/25 p-5 sm:min-h-72 sm:p-6 transition-colors duration-300 hover:border-azure-600 hover:bg-azure-500/[0.04]"
                 >
                   <span
                     aria-hidden
@@ -145,11 +145,11 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
                   >
                     +
                   </span>
-                  <span className="mt-10 block">
+                  <span className="mt-5 block sm:mt-10">
                     <span className="block t-display-sm">{s.inviteTitle}</span>
                     <span className="mt-3 block t-small text-ink-950/65">{s.inviteText}</span>
                   </span>
-                  <span className="mt-8 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700">
+                  <span className="mt-5 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700 sm:mt-8">
                     {s.cta}
                     <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

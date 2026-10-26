@@ -29,8 +29,8 @@ export function CompetitionsSection({
           lede={s.lede}
           action={<TextLink href={href(locale, routes.competitions)}>{s.cta}</TextLink>}
         />
-        <div className="mt-16 lg:mt-24">
-          <CompetitionGroups events={events} locale={locale} t={t} limit={3} exclude={featured} />
+        <div className="mt-10 sm:mt-16 lg:mt-24">
+          <CompetitionGroups events={events} locale={locale} t={t} limit={3} exclude={featured} rail />
         </div>
       </div>
     </section>

@@ -190,7 +190,7 @@ function Rail({ children, tabs, labels }: { children: React.ReactElement[]; tabs
         {children.map((card, i) => (
           <li
             key={card.key}
-            className="w-[62%] shrink-0 snap-start xs:w-[44%] sm:w-[31%] md:w-[27%] lg:w-[calc((100%-3*1.5rem)/4)] xl:w-[calc((100%-4*1.5rem)/5)]"
+            className="w-[46%] shrink-0 snap-start xs:w-[40%] sm:w-[31%] md:w-[27%] lg:w-[calc((100%-3*1.5rem)/4)] xl:w-[calc((100%-4*1.5rem)/5)]"
           >
             <Reveal delay={Math.min(i, 4) * 0.07}>{card}</Reveal>
           </li>

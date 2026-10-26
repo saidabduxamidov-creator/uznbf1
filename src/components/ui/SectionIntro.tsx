@@ -31,7 +31,7 @@ export function SectionIntro({
   return (
     <div
       className={cn(
-        "grid gap-8",
+        "grid gap-5 sm:gap-8",
         layout === "split" && "lg:grid-cols-12 lg:items-end lg:gap-10",
         className,
       )}
@@ -41,14 +41,14 @@ export function SectionIntro({
         <LineReveal
           as={as}
           lines={lines}
-          className={cn("mt-6 lg:mt-8", size === "xl" ? "t-display-xl" : "t-display-lg")}
+          className={cn("mt-4 sm:mt-6 lg:mt-8", size === "xl" ? "t-display-xl" : "t-display-lg")}
         />
       </div>
       {(lede || action) && (
         <Reveal
           delay={0.15}
           className={cn(
-            "flex flex-col items-start gap-8",
+            "flex flex-col items-start gap-5 sm:gap-8",
             layout === "split" && "lg:col-span-4 lg:col-start-9 lg:pb-2",
           )}
         >

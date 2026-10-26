@@ -21,7 +21,7 @@ export function NewsSection({ news, locale, t }: { news: NewsArticle[]; locale: 
         <SectionIntro tone="light" label={s.label} title={s.title} size="lg" />
 
         {featured ? (
-          <Reveal className="mt-16 lg:mt-20">
+          <Reveal className="mt-8 sm:mt-16 lg:mt-20">
             <NewsCard article={featured} locale={locale} t={t} featured />
           </Reveal>
         ) : (
@@ -29,7 +29,7 @@ export function NewsSection({ news, locale, t }: { news: NewsArticle[]; locale: 
         )}
 
         {rest.length > 0 && (
-          <ul className="mt-16 grid gap-14 border-t border-ink-950/10 pt-14 md:grid-cols-2 lg:gap-10">
+          <ul className="mt-8 grid gap-6 border-t border-ink-950/10 pt-8 sm:mt-16 sm:gap-14 sm:pt-14 md:grid-cols-2 lg:gap-10">
             {rest.slice(0, 2).map((a, i) => (
               <li key={a.slug}>
                 <Reveal delay={i * 0.08}>
@@ -40,7 +40,7 @@ export function NewsSection({ news, locale, t }: { news: NewsArticle[]; locale: 
           </ul>
         )}
 
-        <Reveal className="mt-16 flex justify-center border-t border-ink-950/10 pt-12 lg:mt-20">
+        <Reveal className="mt-8 flex justify-center border-t border-ink-950/10 pt-8 sm:mt-16 sm:pt-12 lg:mt-20">
           <ButtonLink href={href(locale, routes.news)} tone="light">
             {s.cta}
           </ButtonLink>

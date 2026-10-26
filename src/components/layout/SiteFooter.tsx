@@ -48,11 +48,11 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
     <footer className="relative overflow-hidden border-t border-bone-50/[0.08] bg-ink-950 text-bone-100">
       <GlobeMotif className="absolute -right-[18rem] -top-40 w-[46rem] text-bone-50 opacity-[0.035]" />
 
-      <div className="shell relative pb-10 pt-20 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
+      <div className="shell relative pb-10 pt-14 sm:pt-20 lg:pt-28">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-y-14 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 lg:col-span-5">
             <div className="flex items-center gap-5">
-              <Image src="/brand/uznbf-emblem.png" alt="UZNBF" width={88} height={88} className="size-20 rounded-full sm:size-22" />
+              <Image src="/brand/uznbf-emblem.png" alt="UZNBF" width={88} height={88} className="size-16 rounded-full sm:size-22" />
               <div>
                 <p className="font-display text-4xl font-extrabold leading-none tracking-[0.03em] text-bone-50">UZNBF</p>
                 <p className="mt-2 t-label text-stone-400">
@@ -60,7 +60,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
                 </p>
               </div>
             </div>
-            <p className="mt-8 max-w-sm t-body text-stone-400">{org.officialName[locale]}</p>
+            <p className="mt-6 max-w-sm t-body text-stone-400 sm:mt-8">{org.officialName[locale]}</p>
             {org.address && (
               <p className="mt-6 max-w-sm t-small text-stone-400">
                 <span className="block t-label text-stone-500">{t.footer.address}</span>
@@ -95,7 +95,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
             </ul>
           </nav>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-2">
             <h2 className="t-label text-stone-500">{t.footer.contact}</h2>
             <ul className="mt-6 space-y-3.5">
               {org.email && (
@@ -145,7 +145,7 @@ export function SiteFooter({ locale, t, org }: { locale: Locale; t: Dictionary; 
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-5 border-t border-bone-50/[0.08] pt-8 t-small text-stone-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-5 border-t sm:mt-16 border-bone-50/[0.08] pt-8 t-small text-stone-500 md:flex-row md:items-center md:justify-between">
           <p>
             © {years} UZNBF. {t.footer.rights}
           </p>

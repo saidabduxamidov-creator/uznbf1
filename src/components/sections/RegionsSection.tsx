@@ -24,7 +24,7 @@ export function RegionsSection({ regions, locale, t }: { regions: Region[]; loca
           lede={s.lede}
           action={<TextLink href={href(locale, routes.regions)}>{s.cta}</TextLink>}
         />
-        <Reveal className="mt-16 lg:mt-20">
+        <Reveal className="mt-8 sm:mt-16 lg:mt-20">
           <UzbekistanMap regions={toMapRegions(regions, locale)} labels={mapLabels(t)} />
         </Reveal>
       </div>
