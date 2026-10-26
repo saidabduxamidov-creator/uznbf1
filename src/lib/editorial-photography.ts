@@ -90,7 +90,7 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
   "/media/news/preparing-for-your-first-competition.webp": photo(
     5327476,
     "Athlete working with dumbbells during a strength training session",
-    "Sportchi kuch mashg‘ulotida gantel ko‘tarmoqda",
+    "Sportchi kuch mashgʻulotida gantel koʻtarmoqda",
     "Атлет тренируется с гантелями",
   ),
   "/media/news/wnbf-world-championships-calgary-2026.webp": photo(

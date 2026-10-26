@@ -128,7 +128,7 @@ export async function getLeaderByRole(role: Leader["role"]) {
 
 /* --------------------------------------------------------- Competitions */
 
-export const getCompetitions = cached("competitions", async (): Promise<Competition[]> => {
+const getStoredCompetitions = cached("competitions", async (): Promise<Competition[]> => {
   const db = await getDb();
   const rows = await db
     .select()
@@ -137,18 +137,31 @@ export const getCompetitions = cached("competitions", async (): Promise<Competit
     .orderBy(desc(schema.competitions.startDate));
   return rows.map(toCompetition);
 });
+export async function getCompetitions() {
+  return (await getStoredCompetitions()).map(withDateStatus);
+}
 const toCompetition = (r: typeof schema.competitions.$inferSelect): Competition => ({
   ...(r.data as Competition),
   slug: r.slug,
   featured: r.featured,
   placeholder: false,
 });
+/**
+ * An event whose last day has passed is shown as completed. Applied when the
+ * page is rendered, outside the cache; the status stored in the Admin panel is
+ * left unchanged.
+ */
+const withDateStatus = (c: Competition): Competition => {
+  const last = c.endDate ?? c.startDate;
+  const today = new Date().toISOString().slice(0, 10);
+  return last && last < today && c.status !== "completed" ? { ...c, status: "completed" } : c;
+};
 export async function getCompetition(slug: string) {
   if (await isPreview()) {
     const db = await getDb();
     const t = schema.competitions;
     const [row] = await db.select().from(t).where(and(eq(t.slug, slug), isNull(t.deletedAt)));
-    return row ? toCompetition(row) : null;
+    return row ? withDateStatus(toCompetition(row)) : null;
   }
   return (await getCompetitions()).find((c) => c.slug === slug) ?? null;
 }

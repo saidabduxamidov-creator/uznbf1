@@ -4,6 +4,7 @@ import { editorialPhotos } from "@/lib/editorial-photography";
 import type { Locale } from "@/i18n/config";
 import type { MediaAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { FallbackImage } from "./FallbackImage";
 import { GirihPattern, Octagram } from "./Motifs";
 
 /**
@@ -32,12 +33,14 @@ export function MediaFrame({
   if (media) {
     const editorial = editorialPhotos[media.src];
     const src = editorial?.src ?? media.src;
+    const ImageTag = editorial ? FallbackImage : Image;
     return (
       <div
         className={cn("relative isolate overflow-hidden bg-ink-800", className)}
         style={editorial ? { backgroundImage: `url("${media.src}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
       >
-        <Image
+        {/* External photos step aside if they fail, uncovering the local cover behind them. */}
+        <ImageTag
           src={src}
           alt={editorial?.alt[locale] ?? media.alt[locale]}
           fill
