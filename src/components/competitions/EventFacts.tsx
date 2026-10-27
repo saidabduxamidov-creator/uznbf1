@@ -39,8 +39,8 @@ export function EventFacts({
       )}
     >
       {rows.map(([label, value]) => (
-        <div key={label} className="min-w-0 bg-ink-900 py-3.5 pr-3 xs:px-5 sm:py-5">
-          <dt className="t-label text-stone-500 max-sm:text-[0.62rem]">{label}</dt>
+        <div key={label} className="min-w-0 bg-ink-900 py-3.5 pr-3 max-xs:even:pl-4 xs:px-5 sm:py-5">
+          <dt className="t-label text-stone-500">{label}</dt>
           <dd className={cn("mt-1.5 text-[0.95rem] leading-snug sm:mt-2.5 sm:text-lg", value ? "text-bone-50" : "text-stone-500")}>
             {value ?? tba}
           </dd>

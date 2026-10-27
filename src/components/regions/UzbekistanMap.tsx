@@ -223,7 +223,7 @@ export function UzbekistanMap({
                   onFocus={() => setHovered(r.slug)}
                   onBlur={() => setHovered(null)}
                   className={cn(
-                    "group flex items-center justify-between gap-2 py-3 text-[0.85rem] transition-colors max-sm:leading-snug sm:gap-3 sm:py-4 sm:pr-4 sm:text-[0.95rem]",
+                    "group flex items-center justify-between gap-2 py-3 text-[0.9rem] transition-colors max-sm:leading-snug sm:gap-3 sm:py-4 sm:pr-4 sm:text-[0.95rem]",
                     active === r.slug ? "text-azure-400" : "text-bone-100/80 hover:text-bone-50",
                   )}
                 >

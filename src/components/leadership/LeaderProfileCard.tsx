@@ -58,9 +58,9 @@ export function LeaderProfileCard({
       </div>
 
       {vacant || !name ? (
-        <H className={cn("mt-4 t-display-sm max-sm:text-[1.15rem] sm:mt-6", light ? "text-ink-950/35" : "text-bone-50/35")}>{t.home.leadership.vacant}</H>
+        <H className={cn("mt-4 t-display-sm max-sm:text-[1.25rem] sm:mt-6", light ? "text-ink-950/35" : "text-bone-50/35")}>{t.home.leadership.vacant}</H>
       ) : (
-        <H className="mt-4 t-display-sm [overflow-wrap:anywhere] max-sm:text-[1.15rem] sm:mt-6">
+        <H className="mt-4 t-display-sm [overflow-wrap:anywhere] max-sm:text-[1.25rem] sm:mt-6">
           <Link
             href={href(locale, `${routes.leadership}/${leader.slug}`)}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"

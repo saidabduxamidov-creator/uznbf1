@@ -34,7 +34,7 @@ export function AthleteCard({
           className="aspect-[3/4]"
         />
         {athlete?.headCoach && (
-          <span className="absolute left-3 top-3 inline-flex h-7 items-center gap-2 bg-ink-950/70 px-2.5 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.16em] text-azure-400 ring-1 ring-inset ring-azure-500/40 backdrop-blur-md">
+          <span className="absolute left-3 top-3 inline-flex h-7 items-center gap-2 bg-ink-950/70 px-2.5 text-[0.62rem] font-semibold uppercase leading-none tracking-[0.16em] max-sm:text-[0.68rem] max-sm:tracking-[0.1em] text-azure-400 ring-1 ring-inset ring-azure-500/40 backdrop-blur-md">
             <span aria-hidden className="size-1.5 rounded-full bg-current" />
             {s.headCoachBadge}
           </span>

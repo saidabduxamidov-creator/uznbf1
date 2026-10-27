@@ -4,6 +4,7 @@ import type { Competition } from "@/content/types";
 import { isGlobalCompetition } from "@/content/competitions";
 import { EventCard } from "@/components/competitions/EventCard";
 import { Reveal } from "@/components/motion/Reveal";
+import { SnapRail } from "@/components/ui/SnapRail";
 import { cn } from "@/lib/cn";
 
 /** Upcoming events first (soonest first), then completed ones (most recent first). */
@@ -48,6 +49,13 @@ export function CompetitionGroups({
     { key: "local", index: "02", title: p.localTitle, text: null, items: local },
   ];
 
+  const grid = "mt-6 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-12 lg:grid-cols-3 lg:gap-8";
+  const card = (e: Competition, i: number) => (
+    <Reveal delay={i * 0.06}>
+      <EventCard event={e} locale={locale} t={t} />
+    </Reveal>
+  );
+
   return (
     <div className="space-y-12 sm:space-y-20 lg:space-y-28">
       {groups.map((g) => (
@@ -61,21 +69,22 @@ export function CompetitionGroups({
           </div>
           {g.items.length === 0 ? (
             <p className="py-6 t-lede text-stone-400 sm:py-10">{p.localEmpty}</p>
-          ) : (
-            <ul
-              className={cn(
-                "mt-6 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-12 lg:grid-cols-3 lg:gap-8",
-                rail
-                  ? "no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] sm:mx-0 sm:overflow-visible sm:px-0"
-                  : "grid gap-10",
-              )}
+          ) : rail ? (
+            <SnapRail
+              labels={t.common}
+              controlsClassName="sm:hidden"
+              className={cn(grid, "no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] sm:mx-0 sm:overflow-visible sm:px-0")}
             >
               {g.items.map((e, i) => (
-                <li key={e.slug} className={cn(rail && "w-[78%] shrink-0 snap-start sm:w-auto")}>
-                  <Reveal delay={i * 0.06}>
-                    <EventCard event={e} locale={locale} t={t} />
-                  </Reveal>
+                <li key={e.slug} className="w-[78%] shrink-0 snap-start sm:w-auto">
+                  {card(e, i)}
                 </li>
+              ))}
+            </SnapRail>
+          ) : (
+            <ul className={cn(grid, "grid gap-10")}>
+              {g.items.map((e, i) => (
+                <li key={e.slug}>{card(e, i)}</li>
               ))}
             </ul>
           )}

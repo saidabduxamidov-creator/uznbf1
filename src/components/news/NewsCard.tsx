@@ -41,12 +41,12 @@ export function NewsCard({
         )}
       />
       <div className={cn(featured ? "mt-4 sm:mt-6 lg:col-span-5 lg:mt-0 lg:flex lg:flex-col lg:justify-end" : "mt-6 max-md:mt-0 max-md:min-w-0")}>
-        <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 t-label", !featured && "max-md:gap-x-2.5 max-md:text-[0.62rem]", light ? "text-stone-600" : "text-stone-400")}>
+        <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2 t-label", !featured && "max-md:gap-x-2.5 max-md:text-[0.7rem]", light ? "text-stone-600" : "text-stone-400")}>
           <span className={light ? "text-azure-700" : "text-azure-400"}>{t.pages.news.categories[article.category] ?? t.pages.news.categories.federation}</span>
           <span aria-hidden className="h-px w-4 bg-current opacity-40" />
           <time dateTime={article.date ?? undefined}>{formatDate(article.date, locale) ?? t.common.tba}</time>
         </div>
-        <h3 className={cn("mt-3 sm:mt-4", featured ? "t-display-md" : "t-display-sm max-md:mt-2 max-md:text-[1.05rem] max-md:leading-[1.08]")}>
+        <h3 className={cn("mt-3 sm:mt-4", featured ? "t-display-md" : "t-display-sm max-md:mt-2 max-md:text-[1.2rem] max-md:leading-[1.05]")}>
           <Link
             href={href(locale, `${routes.news}/${article.slug}`)}
             className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"

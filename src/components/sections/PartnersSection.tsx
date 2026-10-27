@@ -77,7 +77,7 @@ export function PartnersSection({ partners, locale, t }: { partners: Partner[]; 
                   <span className={cn("block font-semibold leading-snug text-ink-950", single && "t-display-sm")}>{p.name}</span>
                   {category && <span className={cn("block t-small text-stone-600", single ? "mt-2" : "mt-1")}>{category}</span>}
                   {description && (
-                    <span className={cn("block t-small text-ink-950/70", single ? "mt-4 max-w-prose t-body sm:mt-6" : "mt-4")}>{description}</span>
+                    <span className={cn("block t-small text-ink-950/70", single ? "mt-4 max-w-prose sm:mt-6" : "mt-4")}>{description}</span>
                   )}
                   {single && p.url && (
                     <span className="mt-5 inline-flex items-center gap-2 t-nav text-ink-950 transition-colors group-hover:text-azure-700 sm:mt-8">

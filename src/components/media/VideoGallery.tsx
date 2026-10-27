@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/config";
 import type { VideoCategory } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { GirihPattern } from "@/components/ui/Motifs";
+import { SnapRail } from "@/components/ui/SnapRail";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -183,8 +184,9 @@ function Rail({ children, tabs, labels }: { children: React.ReactElement[]; tabs
           )}
         </div>
       )}
-      <ul
-        ref={list}
+      <SnapRail
+        listRef={list}
+        labels={{ previous: labels.prev, next: labels.next }}
         className="no-scrollbar shell flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto pb-2 sm:gap-5 lg:gap-6"
       >
         {children.map((card, i) => (
@@ -195,7 +197,7 @@ function Rail({ children, tabs, labels }: { children: React.ReactElement[]; tabs
             <Reveal delay={Math.min(i, 4) * 0.07}>{card}</Reveal>
           </li>
         ))}
-      </ul>
+      </SnapRail>
     </>
   );
 }

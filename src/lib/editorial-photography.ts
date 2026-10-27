@@ -36,6 +36,8 @@ export const editorialPhotos: Record<string, EditorialPhoto> = {
     "Bodybuilding athletes posing onstage at a competition",
     "Bodibilding musobaqasi sahnasida pozaga tushgan sportchilar",
     "Атлеты позируют на сцене соревнований по бодибилдингу",
+    // Keep the athletes' heads in frame in wide crops.
+    "50% 12%",
   ),
   "/media/competitions/inba-pnba-world-cup-2026.webp": photo(
     17852467,
