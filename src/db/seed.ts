@@ -332,6 +332,37 @@ export async function seed(db: DB) {
     }
   }
 
+  // Ribbon-cutting video from our own file, shown first (Oct 2026). Added
+  // once; afterwards title, category and order are managed in Admin → Videolar.
+  const [ribbonMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.videos-ribbon-cutting-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (ribbonMarker) {
+    const title = { en: "Ribbon-cutting ceremony", uz: "Lenta kesish marosimi", ru: "Церемония перерезания ленты" };
+    await db
+      .insert(s.videos)
+      .values({
+        slug: "ribbon-cutting-ceremony",
+        date: null,
+        published: true,
+        // Newest entry, so it leads the Media section.
+        createdAt: new Date(),
+        data: {
+          title,
+          category: "other",
+          url: "/media/videos/ribbon-cutting.mp4",
+          format: "vertical",
+          cover: { src: "/media/videos/ribbon-cutting.webp", alt: title, width: 400, height: 712 },
+          coverText: null,
+          description: null,
+          duration: "0:11",
+        },
+      })
+      .onConflictDoNothing();
+  }
+
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
   // Natural Olympia becomes the featured event only if none is featured yet.
   const [competitionsMarker] = await db
