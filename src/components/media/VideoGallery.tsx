@@ -445,7 +445,15 @@ function Player({
           )}
         >
           {video.source.platform === "file" ? (
-            <video src={video.source.embed} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
+            <video
+              src={video.source.embed}
+              poster={video.cover?.src}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              className="absolute inset-0 size-full bg-black object-contain"
+            />
           ) : video.source.platform === "instagram" ? (
             <InstagramFrame src={video.source.embed} title={video.title} vertical={video.vertical} />
           ) : (
@@ -460,16 +468,19 @@ function Player({
           )}
         </div>
 
-        <a
-          href={video.source.watch}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-stone-400 transition-colors hover:text-bone-50"
-        >
-          <Platform size={16} />
-          {labels.watchOn.replace("{platform}", platformName[video.source.platform])}
-          <ArrowUpRight size={14} />
-        </a>
+        {/* Videos stored on the site have no other place to watch them. */}
+        {video.source.platform !== "file" && (
+          <a
+            href={video.source.watch}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-stone-400 transition-colors hover:text-bone-50"
+          >
+            <Platform size={16} />
+            {labels.watchOn.replace("{platform}", platformName[video.source.platform])}
+            <ArrowUpRight size={14} />
+          </a>
+        )}
 
         {many && (
           <>

@@ -18,8 +18,15 @@ export interface VideoSource {
 
 const YT_ID = /^[\w-]{11}$/;
 
+const VIDEO_FILE = /\.(mp4|webm|mov|m4v)$/i;
+
 export function parseVideoUrl(raw: string | null | undefined): VideoSource | null {
   if (!raw) return null;
+  // A video file stored on this site, e.g. /media/videos/opening.mp4
+  const path = raw.trim();
+  if (/^\/[\w-]/.test(path) && !/\s/.test(path) && VIDEO_FILE.test(path)) {
+    return { platform: "file", embed: path, watch: path, vertical: false, thumbnail: null };
+  }
   let u: URL;
   try {
     u = new URL(raw.trim());
@@ -93,7 +100,7 @@ export function parseVideoUrl(raw: string | null | undefined): VideoSource | nul
   }
 
   // Direct video file
-  if (/\.(mp4|webm|mov|m4v)$/i.test(u.pathname)) {
+  if (VIDEO_FILE.test(u.pathname)) {
     return { platform: "file", embed: u.toString(), watch: u.toString(), vertical: false, thumbnail: null };
   }
 

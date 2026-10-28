@@ -20,7 +20,12 @@ interface Base {
 }
 
 export type FieldDef =
-  | (Base & { type: "text" | "email" | "url" | "tel"; placeholder?: string })
+  | (Base & {
+      type: "text" | "email" | "url" | "tel";
+      placeholder?: string;
+      /** url: also accept a path on this site, e.g. /media/videos/clip.mp4 */
+      allowSitePath?: boolean;
+    })
   | (Base & { type: "textarea"; rows?: number })
   | (Base & { type: "ltext"; placeholder?: string })
   | (Base & { type: "ltextarea"; rows?: number })
@@ -70,7 +75,8 @@ export function normalize(fields: FieldDef[], input: Values, t: T = tUz, prefix 
           break;
         }
         if (f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) err(f.name, t("Email notoʻgʻri"));
-        if (f.type === "url" && !/^https?:\/\/\S+$/i.test(v)) err(f.name, t("Havola https:// bilan boshlanishi kerak"));
+        if (f.type === "url" && !/^https?:\/\/\S+$/i.test(v) && !(f.allowSitePath && /^\/[\w-]\S*$/.test(v)))
+          err(f.name, t("Havola https:// bilan boshlanishi kerak"));
         data[f.name] = v.slice(0, f.type === "textarea" ? 5000 : 500);
         break;
       }

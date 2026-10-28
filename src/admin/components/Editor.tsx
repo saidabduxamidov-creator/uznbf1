@@ -286,7 +286,8 @@ function Field({
           <Label htmlFor={id} def={def} t={t} />
           <input
             id={id}
-            type={def.type}
+            type={def.type === "url" && def.allowSitePath ? "text" : def.type}
+            inputMode={def.type === "url" ? "url" : undefined}
             value={(value as string) ?? ""}
             placeholder={def.placeholder ? t(def.placeholder) : undefined}
             aria-invalid={invalid}

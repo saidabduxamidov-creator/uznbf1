@@ -302,6 +302,36 @@ export async function seed(db: DB) {
     }
   }
 
+  // The memorandum signing and the opening ceremony are played from our own
+  // files instead of Instagram (Oct 2026), with covers taken from their best
+  // moments. Only videos still linked to the original posts change, and only
+  // fields still holding the seeded values; title and order stay as they are.
+  const [ownFilesMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.videos-own-files-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (ownFilesMarker) {
+    const own = [
+      { slug: "ig-dcv-shnmrd-", post: "Dcv-ShnMRD-", file: "fitcity-memorandum", duration: "0:43" },
+      { slug: "ig-dd3eatotaww", post: "Dd3EATOtawW", file: "fitcity-opening", duration: "0:29" },
+    ];
+    const rows = await db.select().from(s.videos).where(inArray(s.videos.slug, own.map((v) => v.slug)));
+    for (const v of own) {
+      const row = rows.find((r) => r.slug === v.slug);
+      const data = { ...((row?.data ?? {}) as Record<string, unknown>) };
+      if (!row || !String(data.url ?? "").includes(v.post)) continue;
+      const cover = data.cover as { src?: string; alt?: unknown } | null | undefined;
+      data.url = `/media/videos/${v.file}.mp4`;
+      data.format = "vertical";
+      if (!data.duration) data.duration = v.duration;
+      if (!cover?.src || cover.src === `/media/videos/${v.slug}.webp`) {
+        data.cover = { src: `/media/videos/${v.file}.webp`, alt: cover?.alt ?? data.title, width: 720, height: 1280 };
+      }
+      await db.update(s.videos).set({ data, updatedAt: new Date() }).where(eq(s.videos.slug, v.slug));
+    }
+  }
+
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
   // Natural Olympia becomes the featured event only if none is featured yet.
   const [competitionsMarker] = await db

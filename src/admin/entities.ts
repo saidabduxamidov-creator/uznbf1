@@ -146,7 +146,7 @@ export const entities: Record<EntityKey, EntityConfig> = {
       ] },
       { type: "date", name: "date", label: "Sana", width: "third" },
       { type: "text", name: "duration", label: "Davomiyligi", width: "third", placeholder: "Masalan: 1:24" },
-      { type: "url", name: "url", label: "Video havolasi", required: true, help: "YouTube (oddiy video yoki Shorts), Instagram Reels / post, Telegram kanal posti yoki Facebook video havolasini kiriting. Masalan: https://www.youtube.com/watch?v=… yoki https://www.instagram.com/reel/…" },
+      { type: "url", name: "url", label: "Video havolasi", required: true, allowSitePath: true, help: "YouTube (oddiy video yoki Shorts), Instagram Reels / post, Telegram kanal posti yoki Facebook video havolasini kiriting. Masalan: https://www.youtube.com/watch?v=… yoki https://www.instagram.com/reel/…" },
       { type: "select", name: "format", label: "Video formati", width: "half", allowEmpty: true, help: "Boʻsh qoldirilsa havoladan aniqlanadi: Shorts, Reels va Telegram — vertikal, oddiy YouTube video — gorizontal.", options: [
         { value: "vertical", label: "Vertikal (9:16 — Reels, Shorts)" },
         { value: "horizontal", label: "Gorizontal (16:9 — podkast, uzun video)" },
