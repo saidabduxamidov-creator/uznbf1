@@ -363,6 +363,20 @@ export async function seed(db: DB) {
       .onConflictDoNothing();
   }
 
+  // Media shows only the federation's own video files (Oct 2026): the three
+  // remaining Instagram posts go to the admin trash (restorable for 30 days).
+  const [instagramOffMarker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.videos-instagram-retired-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (instagramOffMarker) {
+    await db
+      .update(s.videos)
+      .set({ deletedAt: new Date() })
+      .where(and(inArray(s.videos.slug, ["ig-dxuamk-ie7r", "ig-ddt8oomnn-w", "ig-dvsn3rmjjwo"]), isNull(s.videos.deletedAt)));
+  }
+
   // Major international (INBA / PNBA) competitions, added once (Oct 2026). The
   // Natural Olympia becomes the featured event only if none is featured yet.
   const [competitionsMarker] = await db
