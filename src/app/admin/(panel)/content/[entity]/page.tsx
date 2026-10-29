@@ -90,7 +90,7 @@ export default async function EntityListPage({ params, searchParams }: PageProps
                                 // Logos are shown whole, never cropped.
                                 <Image src={img.src} alt="" fill sizes="56px" className="bg-white object-contain p-1" />
                               ) : (
-                                <Image src={img.src} alt="" fill sizes="56px" className="object-cover" style={{ objectPosition: img.focus }} />
+                                <Image src={img.src} alt="" fill sizes="56px" unoptimized={/^https?:\/\//.test(img.src)} className="object-cover" style={{ objectPosition: img.focus }} />
                               ))}
                           </span>
                         )}

@@ -3,8 +3,9 @@ import type { Locale } from "@/i18n/config";
 /**
  * Licensed, illustrative editorial photography for the original seeded covers.
  *
- * Only exact seeded paths are replaced. An image uploaded in Admin has its own
- * URL and therefore takes precedence without any manual migration.
+ * Copied once into the matching news and competition records (db/seed.ts), so
+ * the Admin panel shows and controls exactly the photo the site shows; a
+ * record whose image was already replaced in the Admin is left alone.
  *
  * These photographs do NOT depict the named INBA/PNBA/WNBF events or UZNBF
  * members; replace them with official event photos (Admin upload) when

@@ -274,6 +274,7 @@ const strings: Record<string, string> = {
   "Roʻyxatdan oʻtish ochiq": "Регистрация открыта",
   "Roʻyxatdan oʻtish yopilgan": "Регистрация закрыта",
   "Yakunlangan": "Завершено",
+  "Sana oʻtgach, saytda avtomatik «Yakunlangan» deb koʻrsatiladi.": "После даты события сайт автоматически показывает «Завершено».",
   "Bosh sahifada «Navbatdagi musobaqa» sifatida koʻrsatish": "Показывать на главной как «Ближайшее соревнование»",
   "Sana va joy": "Дата и место",
   "Boshlanish sanasi": "Дата начала",

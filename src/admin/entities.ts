@@ -51,7 +51,7 @@ export const entities: Record<EntityKey, EntityConfig> = {
         { value: "international", label: "Xalqaro" },
         { value: "federation", label: "Oʻquv-mashgʻulot / Federatsiya tadbiri" },
       ] },
-      { type: "select", name: "status", label: "Holati", required: true, width: "half", options: [
+      { type: "select", name: "status", label: "Holati", required: true, width: "half", help: "Sana oʻtgach, saytda avtomatik «Yakunlangan» deb koʻrsatiladi.", options: [
         { value: "announced", label: "Eʼlon qilingan" },
         { value: "upcoming", label: "Yaqinlashmoqda" },
         { value: "registration-open", label: "Roʻyxatdan oʻtish ochiq" },

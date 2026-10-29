@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { editorialPhotos } from "@/lib/editorial-photography";
 import type { Locale } from "@/i18n/config";
 import type { MediaAsset } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -31,26 +30,24 @@ export function MediaFrame({
   patternId: string;
 }) {
   if (media) {
-    const editorial = editorialPhotos[media.src];
-    const src = editorial?.src ?? media.src;
-    const ImageTag = editorial ? FallbackImage : Image;
+    // Photos linked from another site (e.g. Pexels) are shown as they are and
+    // step aside if they fail, uncovering the designed pattern behind them.
+    const external = /^https?:\/\//.test(media.src);
+    const ImageTag = external ? FallbackImage : Image;
     return (
-      <div
-        className={cn("relative isolate overflow-hidden bg-ink-800", className)}
-        style={editorial ? { backgroundImage: `url("${media.src}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-      >
-        {/* External photos step aside if they fail, uncovering the local cover behind them. */}
+      <div className={cn("relative isolate overflow-hidden bg-ink-800", className)}>
+        {external && <GirihPattern id={`${patternId}-bg`} className="text-bone-50 opacity-[0.05]" />}
         <ImageTag
-          src={src}
-          alt={editorial?.alt[locale] ?? media.alt[locale]}
+          src={media.src}
+          alt={media.alt[locale] ?? ""}
           fill
-          unoptimized={!!editorial}
+          unoptimized={external}
           sizes={sizes}
           priority={priority}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
-          style={editorial?.focus || media.focus ? { objectPosition: editorial?.focus ?? media.focus } : undefined}
+          style={media.focus ? { objectPosition: media.focus } : undefined}
         />
-        {editorial && <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />}
+        {external && <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/45 via-transparent to-transparent" />}
       </div>
     );
   }

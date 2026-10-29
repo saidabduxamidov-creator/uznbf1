@@ -3,6 +3,7 @@ import { getDb, schema } from "@/db/client";
 import { logoutAction } from "@/admin/actions/account";
 import { Sidebar, type NavGroup } from "@/admin/components/Sidebar";
 import { getT } from "@/admin/i18n/server";
+import { features } from "@/lib/features";
 import { requireUser } from "@/lib/server/auth";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
@@ -25,7 +26,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         { href: "/admin/content/videos", label: t("Videolar") },
         { href: "/admin/leadership", label: t("Rahbariyat") },
         { href: "/admin/regions", label: t("Hududlar") },
-        { href: "/admin/content/documents", label: t("Hujjatlar") },
+        // Hidden like the Documents section of the site (lib/features.ts).
+        ...(features.documents ? [{ href: "/admin/content/documents", label: t("Hujjatlar") }] : []),
         { href: "/admin/content/partners", label: t("Hamkorlar") },
         { href: "/admin/media", label: t("Fayllar kutubxonasi") },
       ],

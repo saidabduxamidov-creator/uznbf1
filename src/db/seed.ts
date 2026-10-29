@@ -15,6 +15,7 @@ import { defaultNews, newsCover, newsCoverSlugs, newsFromAbroad, newsSeasonFinal
 import { defaultOrganization } from "@/content/organization";
 import { defaultPartners, fitcityDescription } from "@/content/partners";
 import { defaultRegions } from "@/content/regions";
+import { editorialPhotos } from "@/lib/editorial-photography";
 import type { DB } from "./client";
 import * as s from "./schema";
 
@@ -402,6 +403,33 @@ export async function seed(db: DB) {
         })),
       )
       .onConflictDoNothing();
+  }
+
+  await photosIntoRecords(db);
+}
+
+/**
+ * One-time (Oct 2026): the stock photos shown on news and competition cards
+ * become the records' own images, so the Admin panel shows exactly what the
+ * site shows and every change there reaches the site. Runs after all records
+ * above exist; images already replaced in the Admin are kept.
+ */
+async function photosIntoRecords(db: DB) {
+  const [marker] = await db
+    .insert(s.settings)
+    .values({ key: "seed.photos-into-records-2026-10", value: true })
+    .onConflictDoNothing()
+    .returning({ key: s.settings.key });
+  if (!marker) return;
+  for (const table of [s.news, s.competitions]) {
+    const rows = await db.select({ id: table.id, data: table.data }).from(table);
+    for (const row of rows) {
+      const data = row.data as { image?: { src?: string } | null };
+      const photo = data.image?.src ? editorialPhotos[data.image.src] : undefined;
+      if (!photo) continue;
+      const image = { src: photo.src, alt: photo.alt, ...(photo.focus ? { focus: photo.focus } : {}) };
+      await db.update(table).set({ data: { ...data, image }, updatedAt: new Date() }).where(eq(table.id, row.id));
+    }
   }
 }
 
