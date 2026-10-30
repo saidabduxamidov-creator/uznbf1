@@ -130,6 +130,49 @@ export const PlayIcon = (p: IconProps) => (
     <path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1L8.92 4.7A.6.6 0 0 0 8 5.2Z" />
   </svg>
 );
+export const PauseIcon = (p: IconProps) => (
+  <svg {...base(p)} fill="currentColor" stroke="none">
+    <rect x="6.5" y="5" width="3.6" height="14" rx=".6" />
+    <rect x="13.9" y="5" width="3.6" height="14" rx=".6" />
+  </svg>
+);
+export const VolumeIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />
+  </svg>
+);
+export const MutedIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+    <path d="m16 9.5 5 5M21 9.5l-5 5" />
+  </svg>
+);
+export const ExpandIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+  </svg>
+);
+export const ShrinkIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" />
+  </svg>
+);
+export const ReplayIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4" />
+  </svg>
+);
+export const BackIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M11 7 6 12l5 5M18 7l-5 5 5 5" />
+  </svg>
+);
+export const ForwardIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m13 7 5 5-5 5M6 7l5 5-5 5" />
+  </svg>
+);
 export const ShareIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" />

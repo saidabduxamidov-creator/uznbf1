@@ -10,6 +10,7 @@ import type { VideoCategory } from "@/content/types";
 import { Reveal } from "@/components/motion/Reveal";
 import { GirihPattern } from "@/components/ui/Motifs";
 import { SnapRail } from "@/components/ui/SnapRail";
+import { FilePlayer } from "./FilePlayer";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -367,6 +368,8 @@ function Player({
   const video = items[index];
   const closeButton = useRef<HTMLButtonElement>(null);
   const many = items.length > 1;
+  // Sound choice carries over when switching videos.
+  const [muted, setMuted] = useState(false);
   const go = useCallback((dir: 1 | -1) => onNavigate((index + dir + items.length) % items.length), [index, items.length, onNavigate]);
 
   useEffect(() => {
@@ -382,6 +385,8 @@ function Player({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Arrow keys on the progress bar move the video, not to another one.
+      if ((e.target as HTMLElement | null)?.closest("input")) return;
       if (e.key === "Escape") onClose();
       else if (many && e.key === "ArrowRight") go(1);
       else if (many && e.key === "ArrowLeft") go(-1);
@@ -439,20 +444,28 @@ function Player({
           key={video.slug}
           className={cn(
             "relative shrink-0 overflow-hidden bg-black ring-1 ring-bone-50/10",
-            video.vertical
-              ? "aspect-[9/16] w-[min(100%,calc((100svh-10rem)*9/16),30rem)]"
-              : "aspect-video w-[min(100%,calc((100svh-10rem)*16/9),75rem)] lg:w-[min(calc(100vw-12rem),calc((100svh-10rem)*16/9),75rem)]",
+            // Height left for the video: screen minus the top bar and (with several videos) the strip below.
+            many
+              ? video.vertical
+                ? "aspect-[9/16] w-[min(100%,calc((100svh-15rem)*9/16),30rem)]"
+                : "aspect-video w-[min(100%,calc((100svh-15rem)*16/9),75rem)] lg:w-[min(calc(100vw-12rem),calc((100svh-15rem)*16/9),75rem)]"
+              : video.vertical
+                ? "aspect-[9/16] w-[min(100%,calc((100svh-10rem)*9/16),30rem)]"
+                : "aspect-video w-[min(100%,calc((100svh-10rem)*16/9),75rem)] lg:w-[min(calc(100vw-12rem),calc((100svh-10rem)*16/9),75rem)]",
           )}
         >
           {video.source.platform === "file" ? (
-            <video
+            <FilePlayer
+              key={video.slug}
               src={video.source.embed}
               poster={video.cover?.src}
-              controls
-              autoPlay
-              playsInline
-              preload="auto"
-              className="absolute inset-0 size-full bg-black object-contain"
+              labels={labels.player}
+              nextLabel={labels.next}
+              muted={muted}
+              onMutedChange={setMuted}
+              onPrev={many ? () => go(-1) : undefined}
+              onNext={many ? () => go(1) : undefined}
+              onClose={onClose}
             />
           ) : video.source.platform === "instagram" ? (
             <InstagramFrame src={video.source.embed} title={video.title} vertical={video.vertical} />
@@ -480,6 +493,33 @@ function Player({
             {labels.watchOn.replace("{platform}", platformName[video.source.platform])}
             <ArrowUpRight size={14} />
           </a>
+        )}
+
+        {/* Every video as a small cover: jump straight to any of them. */}
+        {many && (
+          <nav aria-label={labels.player.upNext} className="no-scrollbar flex max-w-full shrink-0 gap-2 overflow-x-auto px-1 py-1">
+            {items.map((it, i) => {
+              const src = it.cover?.src ?? it.thumbnail;
+              return (
+                <button
+                  key={it.slug}
+                  type="button"
+                  onClick={() => onNavigate(i)}
+                  aria-label={labels.play.replace("{title}", it.title)}
+                  aria-current={i === index ? "true" : undefined}
+                  className={cn(
+                    "relative h-16 w-11 shrink-0 overflow-hidden bg-ink-850 ring-1 ring-inset transition sm:h-20 sm:w-[3.4rem]",
+                    i === index ? "ring-2 ring-azure-400" : "opacity-60 ring-bone-50/20 hover:opacity-100",
+                  )}
+                >
+                  {src && (
+                    // eslint-disable-next-line @next/next/no-img-element -- small covers, some external (YouTube)
+                    <img src={src} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         )}
 
         {many && (

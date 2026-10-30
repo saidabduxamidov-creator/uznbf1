@@ -255,6 +255,20 @@
         "podcasts": "Podcasts",
         "interviews": "Interviews",
         "other": "Other videos"
+      },
+      "player": {
+        "play": "Play",
+        "pause": "Pause",
+        "mute": "Mute",
+        "unmute": "Unmute",
+        "fullscreen": "Full screen",
+        "exitFullscreen": "Exit full screen",
+        "back": "Back 10 seconds",
+        "forward": "Forward 10 seconds",
+        "position": "Video position",
+        "replay": "Watch again",
+        "upNext": "All videos",
+        "loading": "Loading video"
       }
     },
     "partners": {

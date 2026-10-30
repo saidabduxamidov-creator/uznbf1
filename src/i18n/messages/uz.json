@@ -255,6 +255,20 @@
         "podcasts": "Podkastlar",
         "interviews": "Intervyular",
         "other": "Boshqa videolar"
+      },
+      "player": {
+        "play": "Ijro etish",
+        "pause": "Pauza",
+        "mute": "Ovozni oʻchirish",
+        "unmute": "Ovozni yoqish",
+        "fullscreen": "Toʻliq ekran",
+        "exitFullscreen": "Toʻliq ekrandan chiqish",
+        "back": "10 soniya orqaga",
+        "forward": "10 soniya oldinga",
+        "position": "Video vaqti",
+        "replay": "Qayta koʻrish",
+        "upNext": "Barcha videolar",
+        "loading": "Video yuklanmoqda"
       }
     },
     "partners": {
